@@ -1,5 +1,7 @@
 # Day 01 · 第一笔模拟扣款
 
+> [打开 DAY1 整合版](../../DAY1/README.md) 获取全天课表、交互手册、Java 练习与备赛项目。下面保留原版 8 小时日课，两个版本共用[当天复盘](review.md)。
+
 [日历](../../README.md)　·　[D02 · 让代码告诉你拒绝原因](../../days/day-02/README.md)
 
 **2026-12-30**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

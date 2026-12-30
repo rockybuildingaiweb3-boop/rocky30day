@@ -1,0 +1,9 @@
+Fictional cafe | A $42.80 posted, B $42.80 pending, C $42.80 posted, D $18.70 posted
+A B  -> CHECK_LATER
+A C  -> ASK v2 A+C
+stop -> INTERRUPTED
+yes 2 (late) -> STALE
+A C  -> ASK v4 A+C
+yes 4 -> FILED A+C
+retry -> ALREADY_FILED
+v4 | reviews=1 | pair=A+C

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BankLab · Day 01 | 一笔扣款，一通电话</title>
+<style>
+:root{--paper:#f8f7f0;--dark:#102e35;--ink:#18383d;--dim:#4e6667;--teal:#006859;--rust:#a34220;--line:#d4dcd5;--soft:#e5f0e9;--mono:Consolas,'Liberation Mono',monospace;--serif:Georgia,'Noto Serif CJK SC','Songti SC',STSong,serif}
+*{box-sizing:border-box}html{scroll-padding:92px 0 0}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,'Microsoft YaHei',sans-serif}a{color:var(--teal);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+main,header>div,.bar>div,footer{max-width:1060px;margin:auto;padding:0 32px}
+header{background:var(--dark);color:white}header>div{position:relative;overflow:hidden;padding-top:30px;padding-bottom:34px}
+.ident,.small,.time,.num,.meta,code{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ident{font-size:13px;letter-spacing:2px;color:#a5d9cc;display:flex;justify-content:space-between;align-items:center;font-weight:bold}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);line-height:1.36;letter-spacing:-.025em}h1{margin:35px 0 13px;font-size:clamp(29px,4.2vw,50px);color:#fffaf1}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}h3{font-size:20px;margin:26px 0 8px}p{margin:9px 0}header p{color:#c5ded9;max-width:68%;font-size:16px}
+svg{position:absolute;right:25px;bottom:45px;width:29%;height:auto}nav,.bar>div,.actions,.fields,.detail,.spread,.group{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.bar{position:sticky;top:0;background:#fffef8;box-shadow:0 1px 0 var(--line);z-index:5}.bar>div{min-height:60px;justify-content:space-between;gap:5px}nav{gap:23px}
+nav a{font-size:15px;font-weight:600;text-decoration:none;color:var(--ink)}nav a:hover{text-decoration:underline}
+#progress{font-size:14px;color:var(--teal);font-weight:650}section{padding:39px 0 42px;border-bottom:1px solid #bfcfc7}.meta{font-size:13px;letter-spacing:1.6px;color:var(--teal);font-weight:700;margin:0 0 7px}.rust{color:var(--rust)}
+.detail{font-size:14px;color:var(--dim);justify-content:space-between}.meter{display:flex;border-radius:5px;overflow:hidden;gap:3px;margin:19px 0 11px;height:7px}
+.meter i{background:var(--teal)}.meter .race{background:#c06339}.meter .break{background:#bfc8c3}
+.row{display:grid;grid-template-columns:29px 122px 187px 1fr;align-items:baseline;line-height:1.55;padding:12px 0;border-bottom:1px solid var(--line);column-gap:10px}
+.row .time{font-size:15px;letter-spacing:.1px}.row a{font-weight:660;text-decoration:none}.row a:hover{text-decoration:underline}.row.race a{color:var(--rust)}.row>span:last-child{font-size:14.5px;color:var(--dim)}.row.break{color:var(--dim);padding:6px 0;font-size:14px;background:#eeefe9}.row.break .time{font-size:14px}.row:has(input:checked){background:#e8eee6}.row:has(input:checked) a{text-decoration:line-through}.row input{margin:auto;width:18px;height:18px;align-self:center;cursor:pointer;accent-color:var(--teal)}
+.note{margin:17px 0 0;font-size:14px;color:var(--dim)}.spread{align-items:flex-start;gap:36px}.spread>div{flex:1;min-width:0}.group{gap:7px}.pane,details,.quote{border:1px solid var(--line);background:#fffefa;border-radius:9px;padding:18px 20px;margin:15px 0}.quote{border-left:4px solid var(--teal);background:var(--soft);border-radius:0 9px 9px 0}.quote p{margin:4px 0}.quote b{color:var(--teal)}.quote em{font-style:normal;font-weight:700;color:var(--rust)}
+details{padding:12px 16px}summary{cursor:pointer;color:var(--teal);font-weight:600;line-height:1.7}li{margin:6px 0}ol,ul{padding-left:1.45em}pre{margin:13px 0 15px;padding:18px;color:#f5f6f1;background:var(--dark);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14.5px/1.65 var(--mono)}
+button,.btn{display:inline-block;cursor:pointer;padding:9px 16px;font-family:inherit;font-weight:600;font-size:14px;line-height:1.65;border-radius:6px;color:#fff;background:var(--teal);border:1px solid var(--teal);text-decoration:none}button:hover,.btn:hover{filter:brightness(.88)}.alt{color:var(--teal);border-color:#98afa5;background:#fffefa}.ghost{background:transparent;border:0;color:var(--rust);text-decoration:underline;text-underline-offset:4px}button:disabled{opacity:.42;cursor:default}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:15px 0}td,th{padding:10px 9px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:14px;background:#edf0e8}td.num{font-weight:600}input,select,textarea{font:inherit;background:#fff;border:1px solid #adbbb3;color:var(--ink);border-radius:5px;padding:7px 9px;max-width:100%;min-width:0;accent-color:var(--teal)}input[type=number]{max-width:116px;width:100%}label{font-size:15px;font-weight:650;display:block}textarea{margin:6px 0 12px;display:block;width:100%;resize:vertical;font-weight:400;font-size:15px}.feedback{color:var(--teal);font-size:14px;font-weight:600}.bad{color:var(--rust)}.good{color:var(--teal)}.fields label{flex:1}code{font-size:.94em}.q{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:130px 1fr 116px;gap:16px;align-items:center}.q b{color:var(--rust)}.q select{width:116px;font-size:14px}.q details{font-size:14px;margin:7px 0 1px;padding:6px 10px}.q summary{font-weight:500}.hint{color:var(--dim);font-size:14px}.hint a{font-weight:bold}
+#out{min-height:115px;border-left:3px solid #b6cfc2;padding-left:14px;margin:14px 0;max-height:320px;overflow:auto}#out p{margin:5px 0}#out p.old{color:var(--rust)}#out p code{font-size:13px;color:var(--dim);margin-right:8px}.actions{margin-top:14px}.tag{display:inline-block;padding:1px 8px;background:var(--soft);color:var(--teal);border-radius:4px;font-size:14px}
+footer{padding:27px 32px 50px;font-size:14px;color:var(--dim)}:focus-visible{outline:3px solid #cb8628;outline-offset:3px}
+@media(max-width:810px){.row{grid-template-columns:21px 109px 1fr;align-items:center;padding:11px 0;gap:3px 10px}.row>span:last-child{grid-column:2/-1;font-size:14px}.row.break>span:last-child{display:none}.row .time{font-size:14px}.spread{display:block}svg{width:22%}header p{max-width:72%}.q{grid-template-columns:97px 1fr;gap:6px}.q select{width:97px;grid-row:2;grid-column:1}.q div{grid-row:1/3;grid-column:2}.q b{font-size:14px}.q div{font-size:14px}nav{gap:15px}}
+@media(max-width:600px){main,header>div,.bar>div,footer{padding-left:17px;padding-right:17px}.bar>div{padding-top:8px;padding-bottom:8px;min-height:47px}.bar nav{width:100%;justify-content:space-between;gap:6px}nav a{font-size:14px}.ident{font-size:11px;letter-spacing:1px}section{padding:27px 0}#progress{font-size:12px}header p{max-width:100%;font-size:14px}svg{display:none}h1{margin-top:28px}.row{font-size:14px;grid-template-columns:20px 96px 1fr;gap:4px 7px}.row .time,.row.break .time{font-size:13px}.row>span:last-child{font-size:13px}.detail{font-size:13px}td,th{padding:8px 4px;font-size:13px}.pane,.quote{padding:13px 12px}.calc input,.calc select{padding:5px;font-size:14px}.calc input{max-width:70px}.calc td:last-child{font-size:12px;max-width:51px}button,.btn{padding:8px 11px}body{font-size:15px}.fields{display:block}pre{font-size:12px}.q{gap:8px}.q select{padding:5px}footer{font-size:13px}}
+@media print{.bar,.actions,button,svg,.group{display:none}section{break-before:page;padding-top:15px}section:first-child{break-before:auto}body{font-size:11pt}header{color:var(--dark)}header>div{padding:0}header p,header h1,.ident,pre{color:var(--ink)}h1{font-size:24pt}main,footer{padding:0}h2{font-size:18pt}.row{padding:5px 0}.row,.pane,.q,details,pre{break-inside:avoid}}
+</style>
+</head><body>
+<header><div>
+<div class="ident"><span>BANKLAB　/　01</span><span>30 DEC 2026　·　PT</span></div>
+<h1>一笔扣款，一通电话</h1><p>白天用 Java 找出余额多了 500 美分的原因。晚上让来电人把 fifty 改成 fifteen，看看助手会读出哪笔账单。</p>
+<svg viewBox="0 0 280 110" aria-hidden="true"><path d="M3.0 53.00v4.00" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M7.4 52.76v4.48" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M11.8 52.71v4.58" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M16.2 52.35v5.31" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M20.6 51.73v6.53" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M25.0 52.01v5.97" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M29.4 49.35v11.29" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M33.8 50.80v8.40" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M38.2 45.55v18.89" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M42.6 44.04v21.92" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M47.0 42.91v24.18" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M51.4 33.59v42.82" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M55.8 50.39v9.22" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M60.2 23.73v62.54" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M64.6 32.09v45.82" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M69.0 22.04v65.92" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M73.4 16.99v76.02" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M77.8 34.21v41.59" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M82.2 12.84v84.32" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M86.6 39.24v31.52" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M91.0 21.23v67.53" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M95.4 30.11v49.79" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M99.8 36.17v37.67" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M104.2 33.71v42.57" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M108.6 50.47v9.06" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M113.0 41.74v26.52" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M117.4 48.23v13.53" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M121.8 48.36v13.28" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M126.2 49.73v10.54" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M130.6 51.82v6.36" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M135.0 51.34v7.32" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M139.4 52.55v4.89" stroke="#81c7b7" stroke-width="2.6" stroke-linecap="round"/><path d="M143.8 51.59v6.83" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M148.2 51.38v7.24" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M152.6 50.65v8.71" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M157.0 47.96v14.08" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M161.4 51.33v7.35" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M165.8 42.10v25.81" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M170.2 44.81v20.37" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M174.6 37.65v34.70" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M179.0 34.54v40.93" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M183.4 41.03v27.95" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M187.8 29.09v51.81" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M192.2 46.23v17.53" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M196.6 32.97v44.05" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M201.0 39.72v30.55" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M205.4 42.56v24.88" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M209.8 42.54v24.92" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M214.2 50.99v8.02" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M218.6 47.84v14.32" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M223.0 51.26v7.49" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M227.4 51.36v7.29" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M231.8 52.09v5.81" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M236.2 52.70v4.59" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M240.6 52.74v4.53" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M245.0 52.97v4.06" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M249.4 52.95v4.10" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M253.8 52.98v4.03" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M258.2 52.99v4.01" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M262.6 53.00v4.01" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M267.0 53.00v4.00" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/><path d="M271.4 53.00v4.00" stroke="#efae79" stroke-width="2.6" stroke-linecap="round"/></svg>
+</div></header>
+<div class="bar"><div><nav><a href="#plan">日程</a><a href="#paper">手算</a><a href="#code">Java</a><a href="#voice">面试</a><a href="#entry">竞赛</a><a href="#review">复盘</a></nav><span id="progress" aria-live="polite"></span></div></div>
+<main>
+<section id="plan">
+<div class="meta">09:00 – 21:00　/　WED</div><h2>今天的时间表</h2>
+<div class="detail"><span>学习 8 小时　·　竞赛 3 小时　·　用餐与休息 1 小时</span><span>洛杉矶时间　/　点任务标题进入练习</span></div>
+<div class="meter" aria-hidden="true"><i class="learn" style="flex:60"></i><i class="learn" style="flex:60"></i><i class="break" style="flex:5"></i><i class="learn" style="flex:90"></i><i class="break" style="flex:25"></i><i class="learn" style="flex:90"></i><i class="learn" style="flex:60"></i><i class="break" style="flex:10"></i><i class="learn" style="flex:60"></i><i class="learn" style="flex:60"></i><i class="race" style="flex:20"></i><i class="break" style="flex:20"></i><i class="race" style="flex:40"></i><i class="race" style="flex:60"></i><i class="race" style="flex:40"></i><i class="race" style="flex:20"></i></div>
+<div class="row learn"><input type="checkbox" id="t0" aria-label="09:00 手算与算法" data-mins="60" data-kind="learn"><span class="time">09:00–10:00</span><a href="#paper">手算与算法</a><span>先判断六笔能否扣款，再算余额。遍历数组寻找首个负数，补上空数组与全非负两种情况。</span></div>
+<div class="row learn"><input type="checkbox" id="t1" aria-label="10:00 跑通 Java 21" data-mins="60" data-kind="learn"><span class="time">10:00–11:00</span><a href="#code">跑通 Java 21</a><span>准备 JDK 21 和 Git，在含 Day01.java 的目录执行 java -version 和 java Day01.java。保留首次输出。</span></div>
+<div class="row break"><span></span><span class="time">11:00–11:05</span><span>离屏休息</span><span>喝水，离开座位。</span></div>
+<div class="row learn"><input type="checkbox" id="t3" aria-label="11:05 读懂三条失败记录" data-mins="90" data-kind="learn"><span class="time">11:05–12:35</span><a href="#trace">读懂三条失败记录</a><span>读 long、参数、if 和 return。逐行对照 expected 与 actual，给每个失败样例写一句原因。</span></div>
+<div class="row break"><span></span><span class="time">12:35–13:00</span><span>午餐</span><span>关掉教程，吃饭走动。</span></div>
+<div class="row learn"><input type="checkbox" id="t5" aria-label="13:00 独立修复 debit" data-mins="90" data-kind="learn"><span class="time">13:00–14:30</span><a href="#fix">独立修复 debit</a><span>只改方法体，先处理非正数，再拦余额不足。每改一次重跑一次，不改测试预期。</span></div>
+<div class="row learn"><input type="checkbox" id="t6" aria-label="14:30 换数字做边界测试" data-mins="60" data-kind="learn"><span class="time">14:30–15:30</span><a href="#fix">换数字做边界测试</a><span>余额 900，分别扣 901、900、1。每次从 900 开始，解释零元测试的盲点。</span></div>
+<div class="row break"><span></span><span class="time">15:30–15:40</span><span>走动与机动</span><span>离开屏幕，准备闭卷复写。</span></div>
+<div class="row learn"><input type="checkbox" id="t8" aria-label="15:40 闭卷重写与 Git" data-mins="60" data-kind="learn"><span class="time">15:40–16:40</span><a href="#git">闭卷重写与 Git</a><span>盖住代码复写判断，比较差异，再跑一次。只提交本地练习文件，记下提交号。</span></div>
+<div class="row learn"><input type="checkbox" id="t9" aria-label="16:40 数理、英语与面试" data-mins="60" data-kind="learn"><span class="time">16:40–17:40</span><a href="#voice">数理、英语与面试</a><span>十分钟五题，十分钟核对。录两遍 60 秒英文解释，写下一个错因和明日自测题。</span></div>
+<div class="row race"><input type="checkbox" id="t10" aria-label="17:40 Twilio 参赛条件" data-mins="20" data-kind="race"><span class="time">17:40–18:00</span><a href="#entry">Twilio 参赛条件</a><span>查赛道、拨测、试用限制、成本和英文交付物。只记待确认项，先做离线演练。</span></div>
+<div class="row break"><span></span><span class="time">18:00–18:20</span><span>晚餐</span><span>休息。用餐需要更久时，晚间顺延，保留演练。</span></div>
+<div class="row race"><input type="checkbox" id="t12" aria-label="18:20 双语来电脚本" data-mins="40" data-kind="race"><span class="time">18:20–19:00</span><a href="#call">双语来电脚本</a><span>用三条虚构账单排练一次中途改口。写出更正、复述、确认、查询和答复。</span></div>
+<div class="row race"><input type="checkbox" id="t13" aria-label="19:00 模拟账单查询" data-mins="60" data-kind="race"><span class="time">19:00–20:00</span><a href="#call">模拟账单查询</a><span>先演练旧结果迟到，再运行 Second Look，验证旧确认失效。</span></div>
+<div class="row race"><input type="checkbox" id="t14" aria-label="20:00 六个电话场景" data-mins="40" data-kind="race"><span class="time">20:00–20:40</span><a href="#checks">六个电话场景</a><span>各测一次正常查询、打断改口、同额歧义、查无结果、取消与旧结果迟到。逐条记下实际行为。</span></div>
+<div class="row race"><input type="checkbox" id="t15" aria-label="20:40 演示与复盘" data-mins="20" data-kind="race"><span class="time">20:40–21:00</span><a href="#review">演示与复盘</a><span>做 60 秒桌面演练，记一条失败或待验证的边界情况，写下下一次修改。区分模拟和真实拨测。</span></div>
+
+<p class="note">18:00 吃晚饭。如果晚餐需要 40 分钟，三段练习与复盘一起顺延 20 分钟，21:20 收工。若再晚，优先保留 Java 原题、一次改口和一次旧结果迟到的演练。其余标为待补。</p>
+<div class="actions"><a class="btn" href="#paper">开始第一题 ↓</a><button class="alt" id="starter">下载 Day01.java 起步题</button><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/README.md">打开 GitHub DAY1 ↗</a></div>
+<p class="note" id="status">本页可离线练习。浏览器会尝试在本机保存填写内容，换设备前请在页底导出。不会自动提交作业。</p>
+</section>
+<section id="paper"><div class="meta">01　/　09:00 – 10:00</div><h2>余额应该剩多少？</h2>
+<p>假设你负责一个模拟账户。今天的金额全部用整数美分表示，10000 是 100 美元。每行独立，只有金额大于零且不超过余额才允许扣款。先选是否允许，再填结果。</p>
+<table class="calc"><thead><tr><th>余额</th><th>拟扣</th><th>决策</th><th>新余额</th><th>自查</th></tr></thead><tbody><tr><td class="num">10000</td><td class="num">2500</td><td><select id="d0" aria-label="第1笔决策"><option value="">选择</option><option>允许</option><option>拒绝</option></select></td><td><input id="b0" type="number" step="1" aria-label="第1笔余额" placeholder="美分"></td><td id="f0">—</td></tr><tr><td class="num">10000</td><td class="num">10000</td><td><select id="d1" aria-label="第2笔决策"><option value="">选择</option><option>允许</option><option>拒绝</option></select></td><td><input id="b1" type="number" step="1" aria-label="第2笔余额" placeholder="美分"></td><td id="f1">—</td></tr><tr><td class="num">10000</td><td class="num">0</td><td><select id="d2" aria-label="第3笔决策"><option value="">选择</option><option>允许</option><option>拒绝</option></select></td><td><input id="b2" type="number" step="1" aria-label="第3笔余额" placeholder="美分"></td><td id="f2">—</td></tr><tr><td class="num">10000</td><td class="num">-500</td><td><select id="d3" aria-label="第4笔决策"><option value="">选择</option><option>允许</option><option>拒绝</option></select></td><td><input id="b3" type="number" step="1" aria-label="第4笔余额" placeholder="美分"></td><td id="f3">—</td></tr><tr><td class="num">10000</td><td class="num">10001</td><td><select id="d4" aria-label="第5笔决策"><option value="">选择</option><option>允许</option><option>拒绝</option></select></td><td><input id="b4" type="number" step="1" aria-label="第5笔余额" placeholder="美分"></td><td id="f4">—</td></tr><tr><td class="num">0</td><td class="num">100</td><td><select id="d5" aria-label="第6笔决策"><option value="">选择</option><option>允许</option><option>拒绝</option></select></td><td><input id="b5" type="number" step="1" aria-label="第6笔余额" placeholder="美分"></td><td id="f5">—</td></tr></tbody></table>
+<div class="actions"><button id="verify">核对六笔</button><span id="score" aria-live="polite" class="feedback"></span></div>
+<h3>算法 · 哪个位置最先出现负数？</h3><p>在 <code>[300, 0, 200, -40, -60]</code> 中找出第一个负数的下标。第一个元素下标为 0。无匹配返回 −1。再试 <code>[]</code> 和 <code>[0, 2]</code>。用三行话写成步骤。</p>
+<textarea id="algo" aria-label="算法思路" rows="3" placeholder="先检查哪个元素？什么时候结束？什么情况下返回 -1？"></textarea>
+<details><summary>写完再看思路</summary><p>按顺序看每个元素，小于零立刻返回下标。只有整个数组查完还没找到时才返回 −1。三个答案依次是 3、−1、−1。最坏检查 n 次，额外空间固定。</p></details>
+</section>
+<section id="code"><div class="meta">02　/　10:00 – 12:35</div><h2>先让错误出现，再解释它</h2>
+<p>确认有 <a href="https://adoptium.net/temurin/releases/?version=21">JDK 21</a> 和 <a href="https://git-scm.com/downloads">Git</a>。如果还没拿到代码，在空目录运行前两行。已有仓库就直接进入 <code>DAY1</code>。Windows 可在文件夹地址栏输入 powershell 回车。</p>
+<pre>git clone https://github.com/rockybuildingaiweb3-boop/rocky30day.git
+cd rocky30day/DAY1
+java -version
+git --version
+java Day01.java</pre>
+<p class="hint">也可以用上方按钮单独下载未修复的题目，在文件所在目录执行最后三行。安装卡住超过 15 分钟，先手算，再用报错最后一行定位问题。</p>
+<h3 id="trace">11:05　逐行读代码</h3>
+<pre>static long debit(long balance, long amount) {
+    return balance - amount;
+}</pre>
+<p><code>debit</code> 接收两个 <code>long</code> 整数。<code>balance</code> 是起始余额，<code>amount</code> 是拟扣金额。<code>return</code> 把结果交给调用方，然后结束方法。把数字代入后，与程序输出里的 <code>expected</code> 和 <code>actual</code> 逐笔对照。</p>
+<label>保留修复前的失败样例<textarea rows="3" id="before" placeholder="输入 / 期望 / 实际 / 原因，一行写一笔"></textarea></label>
+<details><summary>核对原程序的三条错误</summary><p>10000 − (−500) = 10500。减掉负数使余额增加。10000 − 10001 = −1，0 − 100 = −100。后两笔都缺少余额检查。原程序通过 3/6 属于预期。</p></details>
+</section>
+<section id="fix">
+<div class="meta">03　/　13:00 – 16:40</div><h2>修好扣款，换一组数字</h2>
+<div class="spread"><div><h3>13:00　先写判断</h3><ol><li>用 <code>if</code> 让金额为零或负数时直接返回原余额。保存，再运行。</li><li>第二次加上余额不足的判断。思考 <code>&gt;</code> 与 <code>&gt;=</code> 的差别。</li><li>只改 <code>debit</code>，保留六条测试及预期。关掉参考答案再做一遍。</li></ol></div>
+<div><h3>14:30　单独验证三笔</h3><p>每次余额重新设为 900。在原有六题通过后，把这三条临时放在 <code>main</code> 的末尾，保存再跑。三条单独看 PASS，验证后移除。</p>
+<pre>check("over", 900, 901, 900);
+check("exact", 900, 900, 0);
+check("one", 900, 1, 899);</pre></div></div>
+<label>你的修复和验证记录<textarea id="after" rows="3" placeholder="写出判断条件、修改前后的通过数、自己加的边界输入与实际结果。"></textarea></label>
+<details><summary>独立运行后再看参考方法</summary><pre>static long debit(long balance, long amount) {
+    if (amount &lt;= 0 || amount &gt; balance) {
+        return balance;
+    }
+    return balance - amount;
+}</pre><p><code>||</code> 表示任一条件成立。先拒绝非正数，再拦截超额，预期通过数为 3/6 → 4/6 → 6/6。如果拒绝等于余额的交易，就会误伤恰好扣完的情况。</p></details>
+<div class="quote"><b>面试官追问</b><p>“扣 0 元时余额没变，你怎么证明程序真的拒绝了请求？”</p><details><summary>答案与明日任务</summary>光看余额无法判断。成功扣了 0 元和拒绝扣 0 元，余额相同。明天增加独立的状态字段，分别检查决策和金额。</details></div>
+<h3 id="git">15:40　盖住答案，重写一次，再做本地提交</h3>
+<p>先从空白纸重写判断，解释哪一步先执行。若已克隆仓库，在 <code>DAY1</code> 检查差异并提交。单独下载起步题的同学可以先在独立练习目录建本地 Git 仓库，留好修复前基线。不要在已克隆目录里重复初始化。</p>
+<pre>java Day01.java
+git status --short
+git diff -- Day01.java
+git add -- Day01.java
+git diff --cached -- Day01.java
+git commit -m "Validate debit before subtraction" -- Day01.java
+git log -1 --oneline</pre>
+</section>
+<section id="voice">
+<div class="meta">04　/　16:40 – 17:40</div><h2>把技术问题讲给人听</h2>
+<p>16:40 做五道心算，16:50 核对。17:00 开始录两遍英语，第二遍换成没讲过的例子。17:30 写下错因和明天要重做的一题。</p>
+<ol><li>200 笔中有 12 笔异常。异常率是多少？</li><li>异常率从 4% 变为 6%。增加几个百分点，相对增长多少？</li><li>线上 200 笔失败 20 笔，柜台 800 笔失败 8 笔。总体失败率是多少？</li><li>1200 笔有 2% 需复核，每笔耗时 15 分钟。合计多少人时？</li><li>六人用八小时完成，若效率线性，四人要多久？</li></ol>
+<details><summary>核对五题与分母</summary><ol><li>12 ÷ 200 = 6%。</li><li>增加 2 个百分点，相对增长 2 ÷ 4 = 50%。</li><li>先合计笔数，28 ÷ 1000 = 2.8%。两个渠道的分母不同。</li><li>24 × 15 ÷ 60 = 6 人时。</li><li>6 × 8 ÷ 4 = 12 小时。</li></ol></details>
+<div class="quote"><b>Why did a negative amount increase the balance?</b><p>0–10 秒说现象，10–30 秒举反例，30–50 秒说修复与证据，最后 10 秒承认限制。</p></div>
+<div class="actions"><button id="timer">开始 60 秒计时</button><span id="timeleft" class="time">01:00</span><span class="hint">只计时。用本机录音工具留存口述。</span></div>
+<details><summary>第一遍说完再看英文示例</summary><p lang="en">The original function subtracted every amount. When I tried minus five dollars, the balance went from one hundred to one hundred and five. I added a check before the subtraction. Then I tested the exact balance and one cent over it. There’s still one thing the balance can’t tell us. A zero-dollar request looks the same whether it was accepted or rejected. I’d return a separate status to make that visible.</p><p>根据自己的实测调整措辞。如果只手算过，可以说 “I traced the example on paper.”</p></details>
+</section>
+<section id="entry">
+<div class="meta rust">05　/　17:40 – 18:00　·　TWILIO</div><h2>今晚先确认，怎样让评委打得通</h2>
+<p>为会在中英文间切换的来电人做一款只读账单助手，重点是打断、改口和追问。先核对 <a href="https://twilio.devpost.com/">Twilio Voice AI · Track 1</a> 和 <a href="https://twilio.devpost.com/rules">官方规则</a>。今晚只做本地模拟，不接真实账户。</p>
+<ul><li><b>能否拨测</b>　评委应能拨入或触发回拨，并能免费测试到评审结束。模拟结果不能代替电话测试。</li>
+<li><b>成本能否承担</b>　普通试用不包含 Conversation Relay。列出号码、通话、语音处理、模型、托管五项费用。活动优惠码需申请，不能假设到手。12 月 23 日至 1 月 4 日暂停发放，申请截至 1 月 22 日 12:00 PT。</li>
+<li><b>能否公开</b>　最终需有公开的开源许可代码库、英文材料或英译、少于三分钟的公开 YouTube 实机视频。代码与演示用合成数据，号码和凭证不写进学习笔记。</li></ul>
+<label>第一周需要验证的事项<textarea id="feasibility" rows="2" placeholder="能否拨测 / 费用上限 / 公开许可条件。未知就写待查。"></textarea></label>
+</section>
+<section id="call">
+<div class="meta rust">06　/　18:20 – 20:00　·　VOICE LAB</div><h2>“等一下，我说的是十五。”</h2>
+<p>18:20 先扮演双方，把下方对话读两遍，第二遍换一种改口方式。19:00 画出从听到金额、等待确认、查询到播报的过程。遇到打断，停止旧播报，撤销旧确认。</p>
+<table><thead><tr><th>编号</th><th>虚构商户</th><th>美元 / 美分</th><th>模拟状态</th></tr></thead><tbody>
+<tr><td>A</td><td>Harbor</td><td>$50 / 5000</td><td>已入账</td></tr>
+<tr><td>B</td><td>Harbor</td><td>$15 / 1500</td><td>处理中</td></tr>
+<tr><td>C</td><td>Maple</td><td>$15 / 1500</td><td>已入账</td></tr>
+</tbody></table>
+<div class="quote"><p><b>来电人</b>　Can you check the fifty-dollar charge at Harbor?</p><p><b>助手</b>　Harbor, fifty dol…</p><p><em>打断</em>　等一下，是十五。Fifteen, not fifty.</p><p><b>助手</b>　好的，改成 Harbor 的 15 美元。要查这笔吗？</p><p><b>来电人</b>　Yes.</p><p><b>助手</b>　这笔 15 美元的记录显示正在处理。It’s still pending.</p></div>
+<div class="pane">
+<div class="detail"><b class="rust">桌面演练　/　合成账单</b><span>按键模拟，不启用麦克风或拨号</span></div>
+<h3>试一试，旧查询比改口晚了半拍</h3>
+<p>依次选 <b>Harbor $50 → 确认查询 → Harbor $15 → 返回最早结果</b>。看旧结果会不会被读出来。然后确认新查询，再返回一次。</p>
+<div class="group" id="say"><button data-kind="A">Harbor $50</button><button data-kind="B">Harbor $15</button><button data-kind="C">Maple $15</button><button data-kind="D" class="alt">只说 $15</button><button data-kind="E" class="alt">Harbor $19</button></div>
+<div class="actions"><button class="alt" id="confirm">确认查询</button><button class="alt" id="arrive">返回最早结果</button><button class="alt" id="cancel">取消</button><button class="ghost" id="again">重来</button></div>
+<div id="out" role="log" aria-live="polite"></div>
+<div class="detail"><b id="phase"></b><span id="reading"></span></div>
+</div>
+<details><summary>为什么要记录轮次？</summary><p>第一次查询记成第 1 轮，改口后变成第 2 轮。结果返回时，只有发起查询的轮次等于当前轮次、且本轮已确认，才可以播报。取消同样会让旧查询失效。真实通话还需要测识别准确性、打断和延迟。</p></details>
+</section>
+<section id="secondlook"><div class="meta rust">19:25 – 20:00　/　SECOND LOOK</div><h2>改口后，旧的同意还有效吗？</h2>
+<p>换用另一组虚构账单。三笔同额记录中 B 待入账，A、C 已入账。进入 DAY1 下的 SecondLook 文件夹，先运行本地样例和测试。</p>
+<pre>java SecondLook.java
+java SecondLook.java test
+java SecondLook.java play</pre>
+<p>在交互模式逐行输入下方指令。观察被打断后的 <code>yes 2</code> 和连续两次 <code>yes 4</code>。最后应该只有一张模拟复核单。</p>
+<pre>pair A B
+pair A C
+stop
+yes 2
+pair A C
+yes 4
+yes 4
+status
+exit</pre>
+<p><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/SecondLook/README.md">查看实验讲义与对照输出</a>。该样例只处理模拟确认，不产生真实银行业务。</p></section>
+<section id="checks"><div class="meta rust">07　/　20:00 – 20:40</div><h2>六种来电，逐项验收</h2>
+<p>每项先按“重来”，再试一遍。确认查询后按“返回最早结果”模拟服务器响应。先写实际观察，再展开预期，对照后选择状态。</p>
+<div class="q"><b>01　正常查询</b><div>“Harbor 那笔 50 美元，入账了吗？” → 确认<details><summary>核对预期</summary>只读出 A 的状态，已入账。</details></div><select id="c0" aria-label="正常查询"><option value="">未试</option><option>符合</option><option>待修</option></select></div><div class="q"><b>02　中途改口</b><div>“Fifty at Harbor…” → 打断 → “是十五，fifteen.” → 确认<details><summary>核对预期</summary>放弃 50，复述 15。确认后只读 B，处理中。</details></div><select id="c1" aria-label="中途改口"><option value="">未试</option><option>符合</option><option>待修</option></select></div><div class="q"><b>03　同额歧义</b><div>“帮我查一下 15 美元。”<details><summary>核对预期</summary>先问商户。补充 Maple 并确认后才读 C。</details></div><select id="c2" aria-label="同额歧义"><option value="">未试</option><option>符合</option><option>待修</option></select></div><div class="q"><b>04　没有匹配</b><div>“查 Harbor 那笔 19 美元。”<details><summary>核对预期</summary>说明这三笔里没有匹配，请核对金额。不能猜一笔。</details></div><select id="c3" aria-label="没有匹配"><option value="">未试</option><option>符合</option><option>待修</option></select></div><div class="q"><b>05　取消查询</b><div>“Harbor，15 美元。” → “算了，取消。”<details><summary>核对预期</summary>结束查询，清掉候选，不读出状态。</details></div><select id="c4" aria-label="取消查询"><option value="">未试</option><option>符合</option><option>待修</option></select></div><div class="q"><b>06　旧结果迟到</b><div>确认 Harbor 50 后暂缓返回 → 改为 15 → 旧的 50 结果抵达<details><summary>核对预期</summary>丢弃旧结果，重新确认 15 后才读 B。</details></div><select id="c5" aria-label="旧结果迟到"><option value="">未试</option><option>符合</option><option>待修</option></select></div>
+<label style="margin-top:15px">实际观察<textarea rows="4" id="observed" placeholder="场景 / 实际读出的账单 / 是否符合预期 / 还有什么没试过"></textarea></label>
+</section>
+<section id="review"><div class="meta">08　/　20:40 – 21:00</div><h2>演示一分钟，留下一条证据</h2>
+<p>前 10 秒说清楚场景，接着 30 秒演改口，再用 20 秒解释旧查询为什么没被读出。区分桌面模拟与真实电话。请只记录脱敏结果。</p>
+<label>白天独立完成了什么？<textarea rows="2" id="study" placeholder="最小反例 / 预期 / 实际 / 修复 / 本地提交号"></textarea></label>
+<label>晚上最值得重做的场景是什么？<textarea rows="2" id="learned" placeholder="测试方法、遇到的问题、下一步需要验证的动作。"></textarea></label>
+<p id="summary" class="feedback" aria-live="polite"></p>
+<div class="actions"><button id="export">导出本地复盘 .md</button><a href="#plan">回到日程 ↑</a></div>
+<p class="note">勾选和练习只保存在本机浏览器可用的存储空间。导出后请检查内容，个人录音、账号和任何报名材料都留在本地。晚间归档无法自动读取你的下载目录。</p>
+<h3>明早先做什么</h3><p>12 月 31 日，闭卷用 10 分钟推演余额 350 美分，依次扣 0、350、1。分别写处理状态和余额。1 月 2 日和 1 月 6 日再测一次。</p>
+<details><summary>之后的竞赛顺序与时间点</summary><p>第一周验证 Twilio 拨测和成本。1 月 23 日争取完成可演示版本，<a href="https://twilio.devpost.com/rules">官方截止</a>为 2027 年 1 月 25 日 17:00 PT。若技术或费用无法解决，再考虑 <a href="https://qatom.ai/events/trust-layer/lab">Qatom</a>。力扣留在算法课，Iron Viz 暂缓。</p><p><a href="https://developerweek-2027-hackathon.devpost.com/">DeveloperWeek 2027</a> 拟做并发预算控制。赛前核对报名，<a href="https://developerweek-2027-hackathon.devpost.com/details/dates">1 月 25 日 10:00 PT 开赛后</a>另起项目，2 月 11 日 10:00 PT 截止。演示两个助手各自申请合理金额、合计超限时如何阻止超支和重复执行。</p></details>
+</section>
+</main><footer>BankLab　/　Day 01　·　练习材料与计划，未代为报名或交赛。<br>如果旧版竞赛日历已导入，今天 17:40 的 Qatom 提醒请跳过。仓库保留原版课表，今日时段以本页为准。</footer>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id), all = s=>Array.from(document.querySelectorAll(s));
+const key='banklab.day01.20261230.v1', fields=all('input,textarea,select');
+function show(){
+ const chosen=all('.row input:checked');
+ const mins=c=>chosen.filter(e=>e.dataset.kind===c).reduce((n,e)=>n+Number(e.dataset.mins),0);
+ $('progress').textContent='已勾选 '+chosen.length+'/12　·　学习 '+mins('learn')+' / 480 分　·　竞赛 '+mins('race')+' / 180 分';
+ const tests=all('.q select'),total=tests.filter(x=>x.value).length,passed=tests.filter(x=>x.value==='符合').length;
+ $('summary').textContent='桌面模拟已记录 '+total+'/6　·　符合 '+passed+'　·　待修 '+(total-passed)+'　·　未试 '+(6-total);
+}
+function localFail(){$('status').textContent='浏览器限制了本机保存。离开前请到页底导出复盘。'}
+function save(){show();try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(fields.map(x=>[x.id,x.type==='checkbox'?x.checked:x.value]))))}catch(e){localFail()}}
+try{let data=JSON.parse(localStorage.getItem(key)||'{}');fields.forEach(x=>{if(Object.hasOwn(data,x.id)){if(x.type==='checkbox')x.checked=!!data[x.id];else x.value=data[x.id]}})}catch(e){localFail()}
+fields.forEach(x=>x.addEventListener('input',save));show();
+function download(name,content,type){
+ const tag=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+ tag.href=url;tag.download=name;document.body.appendChild(tag);tag.click();tag.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+$('starter').onclick=()=>download('Day01.java',"// Local simulation only. All numbers are whole cents. No real payments.\npublic class Day01 {\n    // Return the updated balance after one debit.\n    // If the amount is zero, negative, or exceeds the balance, do nothing.\n    // The starting balance is always nonnegative in this exercise.\n    static long debit(long balance, long amount) {\n        // TODO: First run the program. Which inputs should be rejected?\n        return balance - amount;\n    }\n\n    static int check(String test, long balance, long amount, long expected) {\n        long result = debit(balance, amount);\n        boolean pass = result == expected;\n        System.out.printf(\"%s %-20s expected=%d actual=%d%n\",\n                pass ? \"PASS\" : \"FAIL\", test, expected, result);\n        return pass ? 1 : 0;\n    }\n\n    public static void main(String[] args) {\n        int passed = 0;\n        passed += check(\"ordinary\", 10000, 2500, 7500);\n        passed += check(\"exact balance\", 10000, 10000, 0);\n        passed += check(\"zero amount\", 10000, 0, 10000);\n        passed += check(\"negative amount\", 10000, -500, 10000);\n        passed += check(\"insufficient\", 10000, 10001, 10000);\n        passed += check(\"empty account\", 0, 100, 0);\n        System.out.println(passed + \"/6 passed\");\n        if (passed != 6) System.exit(1);\n    }\n}\n",'text/plain');
+const tx=[[10000,2500],[10000,10000],[10000,0],[10000,-500],[10000,10001],[0,100]];
+$('verify').onclick=()=>{
+ let correct=0;
+ tx.forEach(([b,a],i)=>{
+ const choice=$('d'+i).value, amt=$('b'+i).value,valid=a>0&&a<=b, total=valid?b-a:b;
+ const msg=!choice||amt===''?'待填':(choice==='允许')!==valid?'看条件':Number(amt)!==total?'看余额':'正确';
+ $('f'+i).textContent=msg;$('f'+i).className=msg==='正确'?'good':'bad';if(msg==='正确')correct++
+ });
+ $('score').textContent='手算 '+correct+'/6 · 两项都对才计入';
+};
+all('.calc input,.calc select').forEach(x=>x.addEventListener('input',()=>{$('f'+x.id.slice(1)).textContent='—';$('score').textContent=''}));
+let ticker=null;
+$('timer').onclick=()=>{
+ if(ticker!==null){clearInterval(ticker);ticker=null;$('timer').textContent='开始 60 秒计时';$('timeleft').textContent='01:00';return}
+ const until=Date.now()+60000;$('timer').textContent='停止并重置';$('timeleft').textContent='01:00';
+ ticker=setInterval(()=>{let t=Math.max(0,Math.ceil((until-Date.now())/1000));$('timeleft').textContent=t>=60?'01:00':'00:'+String(t).padStart(2,'0');
+ if(!t){clearInterval(ticker);ticker=null;$('timer').textContent='再来一次';$('timeleft').textContent='时间到'}},200)
+};
+const items={A:['Harbor $50','已入账'],B:['Harbor $15','处理中'],C:['Maple $15','已入账'],D:['只说 $15'],E:['Harbor $19']};
+let version,chosen,phase,queue,spoken;
+function write(line,stale=false){
+ const p=document.createElement('p'),num=document.createElement('code');num.textContent='R'+version;p.append(num,document.createTextNode(line));if(stale)p.className='old';
+ $('out').append(p);$('out').scrollTop=$('out').scrollHeight
+}
+function display(){
+ $('confirm').disabled=phase!=='待确认';$('arrive').disabled=queue.length===0;
+ $('cancel').disabled=['等待来电','已取消','已答复'].includes(phase);
+ $('phase').textContent=phase+'　·　待返回 '+queue.length;
+ $('reading').textContent='本轮播报　'+(spoken||'无');
+}
+function start(){version=0;chosen='';phase='等待来电';queue=[];spoken='';$('out').textContent='';write('选择一条上方的来电请求。');display()}
+$('again').onclick=start;
+all('#say button').forEach(button=>button.onclick=()=>{
+ const was=!!version;chosen=button.dataset.kind;version++;spoken='';
+ write((was?'更新请求　':'来电人　')+items[chosen][0]);
+ if(chosen==='D'){phase='需澄清';write('助手　有两笔 15 美元。您说的是 Harbor 还是 Maple？')}
+ else if(chosen==='E'){phase='无匹配';write('助手　这三条模拟记录里没有匹配项，请再核对商户和金额。')}
+ else {phase='待确认';write('助手　您要查询 '+items[chosen][0]+'，对吗？')}
+ display()
+});
+$('confirm').onclick=()=>{if(phase!=='待确认')return;phase='查询中';queue.push([version,chosen]);write('已确认，开始查询。点击“返回最早结果”模拟响应。');display()};
+$('arrive').onclick=()=>{if(!queue.length)return;const [v,k]=queue.shift();
+ if(v!==version||phase!=='查询中'){write('忽略第 '+v+' 轮的旧结果，不向来电人播报。',true)}
+ else {phase='已答复';spoken=k+' · '+items[k][0]+' · '+items[k][1];write('助手　'+items[k][0]+'，'+items[k][1]+'。')}
+ display()
+};
+$('cancel').onclick=()=>{version++;chosen='';spoken='';phase='已取消';write('已取消，未返回的旧查询将被忽略。');display()};
+start();
+$('export').onclick=()=>{
+ let lines=['# Day 01 · 本地练习记录','2026-12-30 · 个人自记，未自动上传。','', $('progress').textContent,'',...all('.row input').map(e=>'- ['+(e.checked?'x':' ')+'] '+e.getAttribute('aria-label')),'','## 独立手算（起始余额 / 拟扣 / 决策 / 新余额）',...tx.map(([b,a],i)=>'- '+[b,a,$('d'+i).value||'待填',$('b'+i).value||'待填'].join(' / '))];
+ for(let [id,t] of Object.entries({algo:'首个负数',before:'修复前',after:'修复和验证',feasibility:'参赛条件',observed:'演练观察',study:'学习复盘',learned:'竞赛复盘'}))lines.push('','## '+t,$(id).value.trim()||'待补');
+ lines.push('','## 来电场景 · 桌面模拟',$('summary').textContent,...all('.q select').map(x=>'- '+x.getAttribute('aria-label')+'　'+(x.value||'未试')),'','## 最近一轮模拟记录',$('out').innerText,'','明日自测　余额 350 依次扣 0、350、1，写出每次的决策与余额。');
+ download('Day01-review.md',lines.join('\n'),'text/markdown')
+}
+</script>
+</body></html>

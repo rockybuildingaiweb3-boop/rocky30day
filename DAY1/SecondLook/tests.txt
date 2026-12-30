@@ -1,0 +1,19 @@
+PASS 1 | starts empty
+PASS 2 | no unsolicited approval
+PASS 3 | pending not posted
+PASS 4 | pending cannot be filed
+PASS 5 | pending on left
+PASS 6 | unknown row
+PASS 7 | same row
+PASS 8 | different amounts
+PASS 9 | only ask for review
+PASS 10 | late yes after stop
+PASS 11 | declined
+PASS 12 | decline cancels prior version
+PASS 13 | unrecognized change invalidates prior prompt
+PASS 14 | fresh yes
+PASS 15 | retry deduplicated
+PASS 16 | selection locked after filing
+PASS 17 | new call isolated
+PASS 18 | 32 concurrent confirmations, one in-memory review
+18 checks passed. Scope: one JVM, synthetic inputs.

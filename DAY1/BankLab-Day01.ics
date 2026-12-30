@@ -1,0 +1,214 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BankLab//Day One Practice//ZH
+CALSCALE:GREGORIAN
+X-WR-CALNAME:BankLab · Day 01
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:d01-20261230-0900@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261230T170000Z
+DTEND:20261230T180000Z
+SUMMARY:D01 · 手算与算法
+DESCRIPTION:先判断六笔能否扣款，再算余额。遍历数组寻找
+ 首个负数，补上空数组与全非负两种情况。\nhttps://github.
+ com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/Day01.java
+CATEGORIES:学习
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/D
+ ay01.java
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1000@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261230T180000Z
+DTEND:20261230T190000Z
+SUMMARY:D01 · 跑通 Java 21
+DESCRIPTION:准备 JDK 21 和 Git，在含 Day01.java 的目录执行 java 
+ -version 和 java Day01.java。保留首次输出。\nhttps://github.com/r
+ ockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/Day01.java
+CATEGORIES:学习
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/D
+ ay01.java
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1100@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261230T190000Z
+DTEND:20261230T190500Z
+SUMMARY:D01 · 离屏休息
+DESCRIPTION:喝水，离开座位。
+CATEGORIES:休息
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1105@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261230T190500Z
+DTEND:20261230T203500Z
+SUMMARY:D01 · 读懂三条失败记录
+DESCRIPTION:读 long、参数、if 和 return。逐行对照 expected 与 a
+ ctual，给每个失败样例写一句原因。\nhttps://github.com/rockyb
+ uildingaiweb3-boop/rocky30day/blob/main/DAY1/Day01.java
+CATEGORIES:学习
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/D
+ ay01.java
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1235@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261230T203500Z
+DTEND:20261230T210000Z
+SUMMARY:D01 · 午餐
+DESCRIPTION:关掉教程，吃饭走动。
+CATEGORIES:休息
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1300@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261230T210000Z
+DTEND:20261230T223000Z
+SUMMARY:D01 · 独立修复 debit
+DESCRIPTION:只改方法体，先处理非正数，再拦余额不足。每
+ 改一次重跑一次，不改测试预期。\nhttps://github.com/rockybui
+ ldingaiweb3-boop/rocky30day/blob/main/DAY1/Day01.java
+CATEGORIES:学习
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/D
+ ay01.java
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1430@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261230T223000Z
+DTEND:20261230T233000Z
+SUMMARY:D01 · 换数字做边界测试
+DESCRIPTION:余额 900，分别扣 901、900、1。每次从 900 开始，
+ 解释零元测试的盲点。\nhttps://github.com/rockybuildingaiweb3-boo
+ p/rocky30day/blob/main/DAY1/Day01.java
+CATEGORIES:学习
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/D
+ ay01.java
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1530@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261230T233000Z
+DTEND:20261230T234000Z
+SUMMARY:D01 · 走动与机动
+DESCRIPTION:离开屏幕，准备闭卷复写。
+CATEGORIES:休息
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1540@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261230T234000Z
+DTEND:20261231T004000Z
+SUMMARY:D01 · 闭卷重写与 Git
+DESCRIPTION:盖住代码复写判断，比较差异，再跑一次。只提
+ 交本地练习文件，记下提交号。\nhttps://github.com/rockybuildi
+ ngaiweb3-boop/rocky30day/blob/main/DAY1/Day01.java
+CATEGORIES:学习
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/D
+ ay01.java
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1640@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261231T004000Z
+DTEND:20261231T014000Z
+SUMMARY:D01 · 数理、英语与面试
+DESCRIPTION:十分钟五题，十分钟核对。录两遍 60 秒英文解
+ 释，写下一个错因和明日自测题。\nhttps://github.com/rockybui
+ ldingaiweb3-boop/rocky30day/blob/main/DAY1/Day01.java
+CATEGORIES:学习
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/D
+ ay01.java
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1740@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261231T014000Z
+DTEND:20261231T020000Z
+SUMMARY:D01 · Twilio 参赛条件
+DESCRIPTION:查赛道、拨测、试用限制、成本和英文交付物。
+ 只记待确认项，先做离线演练。\nhttps://twilio.devpost.com/rul
+ es
+CATEGORIES:竞赛
+TRANSP:OPAQUE
+URL:https://twilio.devpost.com/rules
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1800@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261231T020000Z
+DTEND:20261231T022000Z
+SUMMARY:D01 · 晚餐
+DESCRIPTION:休息。用餐需要更久时，晚间顺延，保留演练。
+CATEGORIES:休息
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1820@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261231T022000Z
+DTEND:20261231T030000Z
+SUMMARY:D01 · 双语来电脚本
+DESCRIPTION:用三条虚构账单排练一次中途改口。写出更正、
+ 复述、确认、查询和答复。\nhttps://github.com/rockybuildingaiwe
+ b3-boop/rocky30day/blob/main/DAY1/README.md
+CATEGORIES:竞赛
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/R
+ EADME.md
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-1900@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261231T030000Z
+DTEND:20261231T040000Z
+SUMMARY:D01 · 模拟账单查询
+DESCRIPTION:先演练旧结果迟到，再运行 Second Look，验证旧确
+ 认失效。\nhttps://github.com/rockybuildingaiweb3-boop/rocky30day/blob/
+ main/DAY1/README.md
+CATEGORIES:竞赛
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/R
+ EADME.md
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-2000@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261231T040000Z
+DTEND:20261231T044000Z
+SUMMARY:D01 · 六个电话场景
+DESCRIPTION:各测一次正常查询、打断改口、同额歧义、查无
+ 结果、取消与旧结果迟到。逐条记下实际行为。\nhttps://g
+ ithub.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/README.md
+CATEGORIES:竞赛
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/R
+ EADME.md
+END:VEVENT
+BEGIN:VEVENT
+UID:d01-20261230-2040@banklab.local
+DTSTAMP:20261230T142200Z
+DTSTART:20261231T044000Z
+DTEND:20261231T050000Z
+SUMMARY:D01 · 演示与复盘
+DESCRIPTION:做 60 秒桌面演练，记一条失败或待验证的边界
+ 情况，写下下一次修改。区分模拟和真实拨测。\nhttps://g
+ ithub.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/README.md
+CATEGORIES:竞赛
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY1/R
+ EADME.md
+END:VEVENT
+END:VCALENDAR
