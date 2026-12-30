@@ -1,0 +1,307 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RefundLab · 30 晚学习手册</title><style>*{box-sizing:border-box} :root{--ink:#142f36;--dark:#0f3439;--green:#00695f;--gold:#975223;--paper:#fffcf6;--rule:#d3d8ce;--muted:#526466;--mint:#e4f1eb;--warm:#f5ecdd}
+@page{size:794px 1122px;margin:0} html,body{margin:0;padding:0}body{background:#d7dfdb;color:var(--ink);font:16px/1.64 "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{position:relative;background:var(--paper);width:794px;height:1122px;padding:42px 54px 55px;break-after:page;margin:20px auto;box-shadow:0 4px 28px #002d3112}
+section:last-of-type{break-after:auto}.bar,footer,.row,.check,.dhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar,footer,.en,.eyebrow,.chip,.num,.id{font:600 12px/1.4 "Liberation Sans",Arial,sans-serif;letter-spacing:1.8px}
+.bar{padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:27px}
+footer{position:absolute;bottom:32px;left:54px;right:54px;border-top:1px solid var(--rule);padding-top:11px;font-size:11px;color:var(--muted)}
+a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}
+footer a,.bar a{text-decoration:none;color:inherit}
+h1,h2,h3,p{margin:0}h1,h2,.serif{font-family:"Noto Serif CJK SC",SimSun,serif;font-weight:700}
+h1{font-size:36px;line-height:1.36;letter-spacing:-.8px;margin:8px 0 16px}h2{font-size:23px;line-height:1.4}h3{font-size:18px;color:var(--green);margin:22px 0 7px;line-height:1.45}
+.lede{font-size:17px;line-height:1.7;color:var(--muted);margin-bottom:20px}
+.eyebrow,.id{color:var(--gold)}.eyebrow{font-size:13px}
+blockquote{margin:18px 0 0;padding:16px 19px;background:var(--mint);border-left:3px solid var(--green)}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.57}
+td,th{vertical-align:top;padding:10px 9px;text-align:left;border-bottom:1px solid var(--rule)}
+th{background:var(--dark);color:white;font-weight:500;font-size:14px}
+td:first-child{font-weight:700;color:var(--green);white-space:nowrap}
+.tight td,.tight th{padding:7px 8px}
+.small{font-size:14px;line-height:1.58;color:var(--muted)}.en{color:var(--green)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.panel{background:var(--mint);padding:17px 18px}.panel h3{margin-top:0}.panel:nth-child(even){background:var(--warm)}
+b,strong{font-weight:700}code,pre{font:15px/1.6 "Liberation Mono",Consolas,monospace}pre{padding:12px 18px;background:var(--ink);color:#fff;white-space:pre-wrap}
+.cover{background:var(--dark);color:#fffcf2}.cover .bar,.cover footer{color:#d2e6dc;border-color:#92b2a9}.cover .eyebrow{color:#f9bd87}.cover a{color:inherit}
+.cover h1{font-size:55px;letter-spacing:.3px;line-height:1.3;margin:19px 0}.cover .sub{color:#d0dfd7;font-size:19px;max-width:550px}
+.cover .big{font:400 114px/1 Georgia,"Liberation Serif",serif;letter-spacing:-4px;color:#fac393}
+.cover .index{margin-top:35px}.cover .index a{display:grid;grid-template-columns:100px 190px 1fr;align-items:center;border-top:1px solid #49716e;gap:10px;padding:14px 0;text-decoration:none;font-size:16px}
+.cover .index .en{color:#f6c091}.cover .index span:last-child{color:#cfdfd9;font-size:14px}.cover h2{font-size:20px}.cover .line{display:flex;gap:23px;align-items:center;margin:45px 0 14px}
+.cover .line span{font-size:24px;line-height:1.4}.cover .line i{display:block;font:normal 13px/1.6 Arial,sans-serif;letter-spacing:2px;color:#c6d9d1}
+.daypage .bar{margin-bottom:22px}.daypage h1{font-size:29px;margin:0 0 19px}
+.day{position:relative;height:439px;border-top:2px solid var(--dark);padding-top:13px}
+.day+.day{margin-top:13px}.day h2{font-size:23px}.day .dhead{justify-content:flex-start;gap:13px;margin-bottom:11px}
+.day .num{font-size:21px;letter-spacing:0;color:var(--green);font-weight:700}
+.check{margin-left:auto;white-space:nowrap;color:var(--muted);font-size:13px;gap:7px;cursor:pointer}
+input[type=checkbox]{margin:0;width:18px;height:18px;accent-color:var(--green)}
+.task{display:grid;grid-template-columns:73px 1fr;gap:9px;margin:9px 0;font-size:15.6px;line-height:1.59}
+.task>span:first-child{font-size:14px;font-weight:700;color:var(--green);padding-top:1px}
+.task.test{padding:9px 12px;background:var(--mint);grid-template-columns:61px 1fr}
+.res{font-size:14px;line-height:1.6;margin-top:10px}
+.res a{margin-right:14px;font-weight:700}.res span{color:var(--muted)}
+.ask{margin-top:9px;font:italic 17px/1.4 Georgia,"Liberation Serif",serif}.ask b{font:700 11px Arial,sans-serif;letter-spacing:1px;color:var(--gold);margin-right:11px}
+.min{font-size:14px;color:var(--muted);margin-top:7px}.min b{color:var(--gold);margin-right:10px}
+.piece{padding:11px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:130px 1fr;gap:14px}
+.piece b{color:var(--green)}
+.nav{position:sticky;z-index:10;top:0;background:#0b292e;color:#fff;padding:12px 15px;display:flex;align-items:center;justify-content:center;gap:18px;font-size:14px}
+.nav button,.nav select{padding:8px 11px;background:#fffcf6;color:#132f36;border:0;font-size:14px;border-radius:3px;cursor:pointer}
+.day,section{scroll-margin-top:72px}
+@media print{.nav{display:none}section{margin:0;box-shadow:none}input[type=checkbox]{opacity:0}body{background:white}}
+@media screen and (max-width:800px){.nav{font-size:12px;gap:6px;flex-wrap:wrap}.nav button,.nav select{font-size:12px;padding:6px}section{width:100%;height:auto;min-height:0;padding:23px 5vw 30px;margin:10px auto}.bar{font-size:10px;letter-spacing:1px}footer{position:static;margin-top:23px;font-size:10px}.day{height:auto;padding-bottom:16px}.duo{grid-template-columns:1fr}.day .dhead{flex-wrap:wrap}.day h2{font-size:19px;max-width:75%}.cover h1{font-size:36px}.cover .index a{grid-template-columns:78px 1fr}.cover .index span:last-child{grid-column:2}.cover .big{font-size:90px}h1{font-size:27px}.piece{grid-template-columns:1fr;gap:3px}.task{grid-template-columns:1fr!important;gap:2px}td,th,.tight td,.tight th{padding:7px 4px;font-size:13px;overflow-wrap:anywhere}td:first-child{white-space:normal}pre{overflow-wrap:anywhere;font-size:13px}.nav select{max-width:44vw}body{overflow-wrap:anywhere} .ask{font-size:16px}}
+@media print,screen and (min-width:801px){
+.thin{line-height:1.56}
+#p2 th:first-child,#p3 th:first-child,#p19 th:first-child,#p20 th:first-child{white-space:nowrap}
+#p2 .piece,#p21 .piece{padding:8px 0;line-height:1.55}
+#p2 td,#p2 th{padding:8px}
+#p2 p,#p2 blockquote,#p21 main{font-size:15.3px;line-height:1.58}
+#p2 h3,#p3 h3,#p19 h3,#p20 h3,#p21 h3{margin-top:17px}
+#p2 blockquote,#p3 blockquote,#p19 blockquote,#p20 blockquote,#p21 blockquote{padding:12px 16px;margin-top:13px}
+#p3 main,#p19 main,#p20 main{font-size:15.6px;line-height:1.59}
+#p3 .panel{padding:12px 15px}
+#p19 td,#p20 td{padding:6px 8px}
+#p21 blockquote{font-size:17px!important;line-height:1.46!important}
+#p21 .piece{grid-template-columns:108px 1fr}
+#p2 .lede,#p3 .lede,#p19 .lede,#p20 .lede,#p21 .lede{margin-bottom:15px}
+#p20 td:last-child,#p20 th:last-child{min-width:56px;text-align:center}
+.task{font-size:16.3px;line-height:1.63;margin:10px 0}
+.res,.min{font-size:14.5px}
+.day .dhead{margin-bottom:14px}
+}
+.proof{display:flex;align-items:center;gap:12px;font-size:13px;color:#667679;margin-top:17px}
+.proof:after{content:"";flex:1;border-bottom:1px dotted #859b95;height:13px}
+@media screen and (min-width:801px){section{height:auto;min-height:1122px;padding-bottom:100px}.day{height:auto;min-height:439px;padding-bottom:20px}}
+</style></head><body><div class="nav"><b id="status">0 / 30</b><select aria-label="选择学习日" id="jump"><option value="p1">计划首页</option><option value="d1">D01　找出多算的 500 美分</option><option value="d2">D02　把规则写成可复用的函数</option><option value="d3">D03　从 CSV 读取订单</option><option value="d4">D04　让坏数据有去处</option><option value="d5">D05　让下一次修改可验证</option><option value="d6">D06　第一次查询数据库</option><option value="d7">D07　连接三张表，保住订单数</option><option value="d8">D08　重算退款订单率与净销售额</option><option value="d9">D09　看懂窗口函数与执行计划</option><option value="d10">D10　用另一种方法核对数字</option><option value="d11">D11　让浏览器调用第一个接口</option><option value="d12">D12　把 SQL 变成业务接口</option><option value="d13">D13　让不同身份看到不同内容</option><option value="d14">D14　把制度切成可追踪的证据</option><option value="d15">D15　试一次真实的语义检索</option><option value="d16">D16　让回答引用正确条款</option><option value="d17">D17　给 RAG 问答系统做一次小考</option><option value="d18">D18　受限 NL2SQL，先选指标再查数</option><option value="d19">D19　把追问和错误处理接起来</option><option value="d20">D20　第一次模拟面试</option><option value="d21">D21　给 AI 助手接入两个只读工具</option><option value="d22">D22　做一次有证据的文档审阅</option><option value="d23">D23　设置人工审核与防重复</option><option value="d24">D24　做一页经理看得懂的看板</option><option value="d25">D25　让项目在干净环境启动</option><option value="d26">D26　让测试在每次改动后重跑</option><option value="d27">D27　演练一次超时事故</option><option value="d28">D28　用没见过的问题做验收</option><option value="d29">D29　把项目整理成可审查的作品</option><option value="d30">D30　终面模拟与下个月的取舍</option><option value="p19">核对结果与评分</option><option value="p21">面试与进阶</option></select><button type="button" id="next">下一项</button><button type="button" id="export">导出进度</button></div><section id="p1" class="cover"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>01 &nbsp; / &nbsp; THE ROADMAP</span></div><main>
+<div class="line"><div class="big">30</div><span>晚 · 每晚 2 小时<i>60 HOURS &nbsp; / &nbsp; ONE PROJECT</i></span></div>
+<div class="eyebrow">A PRACTICAL GUIDE FOR ROCKY</div>
+<h1>企业 AI 应用工程<br>从第一行代码到项目答辩</h1>
+<p class="sub">用一套模拟订单和售后制度，做出能查数、能给出处、知道何时该停下的退款分析助手。</p>
+<div class="index"><a href="#d1"><span class="en">D01 – 05</span><h2>Python 与 Git</h2><span>读订单、清洗数据，给错误加测试</span></a><a href="#d6"><span class="en">D06 – 10</span><h2>SQL 与数据核对</h2><span>查清一单多退，交出可信的数字</span></a><a href="#d11"><span class="en">D11 – 13</span><h2>后端与权限</h2><span>让有权限的人通过接口获取指标</span></a><a href="#d14"><span class="en">D14 – 20</span><h2>RAG 与受限问数</h2><span>检索、引用、受限问数与第一次面试</span></a><a href="#d21"><span class="en">D21 – 25</span><h2>业务流程与交付</h2><span>审阅、人工审批、BI 看板与本地部署</span></a><a href="#d26"><span class="en">D26 – 30</span><h2>稳定性与面试</h2><span>回归测试、事故演练和英文答辩</span></a></div>
+<div class="row" style="margin-top:32px;font-size:14px;color:#c6d9d1"><a href="#p2">项目说明 &nbsp; 02</a><a href="#p3">今晚开工 &nbsp; 03</a><a href="#p19">验收记录 &nbsp; 19</a><a href="#p20">模拟面试 &nbsp; 20</a><a href="#p22">进阶路线 &nbsp; 22</a></div>
+<svg width="100%" height="29" style="margin-top:23px" viewBox="0 0 686 29" aria-hidden="true"><rect x="0" y="13" width="17" height="15" fill="#578882"/><rect x="23" y="13" width="17" height="15" fill="#578882"/><rect x="46" y="13" width="17" height="15" fill="#578882"/><rect x="69" y="13" width="17" height="15" fill="#578882"/><rect x="92" y="4" width="17" height="24" fill="#ffc38c"/><rect x="115" y="13" width="17" height="15" fill="#578882"/><rect x="138" y="13" width="17" height="15" fill="#578882"/><rect x="161" y="13" width="17" height="15" fill="#578882"/><rect x="184" y="13" width="17" height="15" fill="#578882"/><rect x="207" y="4" width="17" height="24" fill="#ffc38c"/><rect x="230" y="13" width="17" height="15" fill="#578882"/><rect x="253" y="13" width="17" height="15" fill="#578882"/><rect x="276" y="4" width="17" height="24" fill="#ffc38c"/><rect x="299" y="13" width="17" height="15" fill="#578882"/><rect x="322" y="13" width="17" height="15" fill="#578882"/><rect x="345" y="13" width="17" height="15" fill="#578882"/><rect x="368" y="13" width="17" height="15" fill="#578882"/><rect x="391" y="13" width="17" height="15" fill="#578882"/><rect x="414" y="13" width="17" height="15" fill="#578882"/><rect x="437" y="4" width="17" height="24" fill="#ffc38c"/><rect x="460" y="13" width="17" height="15" fill="#578882"/><rect x="483" y="13" width="17" height="15" fill="#578882"/><rect x="506" y="13" width="17" height="15" fill="#578882"/><rect x="529" y="13" width="17" height="15" fill="#578882"/><rect x="552" y="4" width="17" height="24" fill="#ffc38c"/><rect x="575" y="13" width="17" height="15" fill="#578882"/><rect x="598" y="13" width="17" height="15" fill="#578882"/><rect x="621" y="13" width="17" height="15" fill="#578882"/><rect x="644" y="13" width="17" height="15" fill="#578882"/><rect x="667" y="4" width="17" height="24" fill="#ffc38c"/></svg></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>01 &nbsp; / &nbsp; 22</span></footer></section><section id="p2" class=""><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>02 &nbsp; / &nbsp; PROJECT BRIEF</span></div><main><div class="eyebrow">THE CASE &nbsp; / &nbsp; REFUND OPERATIONS</div><h1>经理问，三月的退款为什么多了？</h1><div class="lede">你先要弄清楚经理说的是退款金额、退款笔数，还是发生过退款的订单占比。三种问法可能对应三张不同的报表。</div>
+<table class=""><thead><tr><th>约定项</th><th>本项目使用的定义</th></tr></thead><tbody><tr><td>对象和时间</td><td>虚构电商，2026 年第一季度下单、状态为 paid 的订单。按下单月归属，统计快照内全部成功退款，可能跨月。</td></tr><tr><td>退款订单率</td><td>有成功退款的支付订单数 ÷ 支付订单数。一单退两次，分子仍只计一。分母为零时显示暂无数据。</td></tr><tr><td>净销售额</td><td>支付金额减去成功退款金额。金额按整数美分保存，展示时换成美元。待处理退款不扣减。</td></tr><tr><td>权限边界</td><td>运营可查汇总和通用制度，财务另可查看财务条款。访客不能查业务数据。助手只生成草稿，任何人都不能用它实际打款。</td></tr></tbody></table>
+<h3>把同一件事做成三条可演示的路径</h3>
+<div class="piece"><b>01　查数字</b><div>「三月退款订单率？」先识别指标和月份，再由后端执行预先写好的只读查询。返回分子、分母和口径，数字可复算。</div></div>
+<div class="piece"><b>02　查制度</b><div>「运输破损要交什么？」在允许阅读的条款里查找依据，再生成带编号的答案。找不到证据时明确说明。</div></div>
+<div class="piece"><b>03　审草稿</b><div>「客户只给了一张照片，能直接批吗？」逐句指出缺少的材料、审批条件与不当承诺。把决定交给审核人。</div></div>
+<h3>怎么判断这 60 小时用得值</h3>
+<p>目标是能在指导下完成一个初级岗位任务，解释实现，发现错误并给出测试。你的作品应包含自己写的代码、看板、评测结果和一次失败复盘。真实客户环境的权限治理、持续值班和上线责任仍需在团队中练习。</p>
+<blockquote><b>范围取舍</b>　先用 SQLite 和 FastAPI 做完整链路，选择一种 BI 工具。聊天模型只选一个。PostgreSQL、分布式系统和更深入的算法放到第 22 页的后续计划。</blockquote>
+</main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>02 &nbsp; / &nbsp; 22</span></footer></section><section id="p3" class=""><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>03 &nbsp; / &nbsp; GET STARTED</span></div><main><div class="eyebrow">START HERE &nbsp; / &nbsp; ONE EVENING AT A TIME</div><h1>今晚，先让一个错误现形</h1><div class="lede">完整解压练习包，进入 RefundLab，打开 README.md。第一晚只需要 Python，暂时不用安装数据库、Docker 或模型。</div>
+<div class="duo"><div class="panel"><h3>Windows · PowerShell</h3><code>py -3 day01.py<br>py -3 check01.py</code></div><div class="panel"><h3>macOS / Linux · 终端</h3><code>python3 day01.py<br>python3 check01.py</code></div></div>
+<p>第一次会打印 2800，5 个检查只有 2 个通过。先别改代码，逐行用手算找出差额。弄懂以后再翻下一页。没有 Python 可从 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python 下载</a> 获取，Git 到第 5 天再<a href="https://git-scm.com/install/" target="_blank" rel="noopener noreferrer">安装</a>。</p>
+<h3>每晚固定 120 分钟，考试夜按当天安排</h3>
+<table class="tight"><thead><tr><th>时间</th><th>动作</th><th>停止条件</th></tr></thead><tbody><tr><td>00–10 分</td><td>闭卷回忆</td><td>不翻资料，重写昨天一个最小例子。第一晚先手算。</td></tr><tr><td>10–30 分</td><td>读一小节</td><td>点当天第一条链接，只找解决眼前问题的例子。</td></tr><tr><td>30–90 分</td><td>独立动手</td><td>每 20 分钟运行一次。卡住时先缩小输入，再看提示。</td></tr><tr><td>90–110 分</td><td>换数据验收</td><td>至少试一个正常输入和一个异常输入，保存结果。</td></tr><tr><td>110–120 分</td><td>英文复述</td><td>录 30–60 秒回答当天英文题，写下明天要重做的点。</td></tr></tbody></table>
+<h3>给自己留一条能跟得上的路线</h3>
+<p>先自己试 15 分钟，再让 AI 只解释报错或给一个提示。看过参考实现后关掉它，换一组输入重新写。连续两晚未过，就暂停新功能，拿下一晚重做。压缩范围时先去掉加练和外观，保留业务数字、权限和测试。</p>
+<h3>如何记进度</h3>
+<p>每天点「已验收」前，先拿出运行记录或提交。PDF 下载后可用支持表单的阅读器勾选并另存。练习包中的 plan.html 可以离线阅读、勾选并导出记录。两份进度各自独立，选一种即可。</p>
+<blockquote class="small">按 2026 年 12 月 29 日开练，第 20 晚为 2027 年 1 月 17 日，第 30 晚为 1 月 27 日。错过一晚就顺延，不用挤掉睡眠。每天约 2 小时，完成标准看证据。</blockquote>
+</main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>03 &nbsp; / &nbsp; 22</span></footer></section><section id="p4" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 01 – 02</span></div><main><h1>从一笔订单学会判断和循环</h1><article id="d1" class="day"><div class="dhead"><span class="num">D01</span><h2>找出多算的 500 美分</h2><label class="check"><input type="checkbox" id="ok1" aria-label="D01 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>打开 README，安装 Python，跑 day01.py。手算四笔订单，用笔圈出唯一一笔不该计入的记录。</div></div>
+<div class="task"><span>动手做</span><div>先打印每行状态和累计值。学会 for、if 和缩进，只改 paid_total 函数，让它只累加 paid。换个金额，先猜答案再运行。</div></div>
+<div class="task test"><span>验收</span><div>恢复原价，运行 check01.py，5/5 通过。关掉提示，说清 2800 如何变为 2300。</div></div>
+<div class="res"><a href="https://cs50.harvard.edu/python/notes/0/" target="_blank" rel="noopener noreferrer">CS50P 变量与函数</a><a href="https://docs.python.org/zh-cn/3/tutorial/controlflow.html" target="_blank" rel="noopener noreferrer">Python 条件和循环</a><span>先认变量和函数，再看 if、for。</span></div>
+<div class="ask"><b>SPEAK</b>Why was the total wrong?</div><div class="min"><b>若卡住</b>能手算和运行原程序就记下报错，次日先修判断。</div><div class="proof">证据文件或提交记录</div></article><article id="d2" class="day"><div class="dhead"><span class="num">D02</span><h2>把规则写成可复用的函数</h2><label class="check"><input type="checkbox" id="ok2" aria-label="D02 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>不看昨天的代码，画出列表、单笔订单和字段的关系。读 CS50P 第 1、2 讲对应小节。</div></div>
+<div class="task"><span>动手做</span><div>新建 metrics.py。从空白写 paid_count 和 paid_total。把 4 笔订单换成空列表、全取消、仅 1 笔付款，调用同一组函数。</div></div>
+<div class="task test"><span>验收</span><div>原始数据返回 3 笔、2300 美分。空输入均为 0。解释为什么金额用整数，以及循环几次。</div></div>
+<div class="res"><a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener noreferrer">Harvard CS50P</a><a href="https://docs.python.org/zh-cn/3/tutorial/datastructures.html" target="_blank" rel="noopener noreferrer">列表与字典</a><span>只看条件、循环和字典示例。</span></div>
+<div class="ask"><b>SPEAK</b>How does your function handle empty input?</div><div class="min"><b>若卡住</b>先做 paid_count，明晚补金额统计。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>04 &nbsp; / &nbsp; 22</span></footer></section><section id="p5" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 03 – 04</span></div><main><h1>把文件变成可信的数据</h1><article id="d3" class="day"><div class="dhead"><span class="num">D03</span><h2>从 CSV 读取订单</h2><label class="check"><input type="checkbox" id="ok3" aria-label="D03 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>复写一段 for 循环。打开 data/mini.csv，圈出表头与每一列，猜一下 CSV 中的 1200 是数字还是文本。</div></div>
+<div class="task"><span>动手做</span><div>新建 ingest.py。用 DictReader 读取，打印金额的类型，转换为 int。把读文件和计算分开，让 D02 的两个函数直接处理读出的记录。</div></div>
+<div class="task test"><span>验收</span><div>不写死数字也能得到 3 笔、2300 美分。只改副本里的一个金额，预测正确且代码无须修改。</div></div>
+<div class="res"><a href="https://docs.python.org/zh-cn/3/library/csv.html" target="_blank" rel="noopener noreferrer">CSV 读写</a><a href="https://docs.python.org/zh-cn/3/tutorial/inputoutput.html" target="_blank" rel="noopener noreferrer">文件读写</a><span>定位 DictReader 和 with open。</span></div>
+<div class="ask"><b>SPEAK</b>What changed when you moved to a file?</div><div class="min"><b>若卡住</b>先打印 4 行及类型，再做转换。</div><div class="proof">证据文件或提交记录</div></article><article id="d4" class="day"><div class="dhead"><span class="num">D04</span><h2>让坏数据有去处</h2><label class="check"><input type="checkbox" id="ok4" aria-label="D04 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>打开 dirty.csv，先手工标出重复订单号、负值、空值、非数字和未知状态。约定保留第一条合法记录。</div></div>
+<div class="task"><span>动手做</span><div>用 set 记住有效订单号，分开保存有效行和被拒行。只捕获预期转换错误，记录行号与原因。把有效行交给统计函数。</div></div>
+<div class="task test"><span>验收</span><div>9 行拆成 4 条有效、5 条异常，支付合计不变。额外插入一笔 0 美分订单，说明为何接受或拒绝。</div></div>
+<div class="res"><a href="https://docs.python.org/zh-cn/3/tutorial/errors.html" target="_blank" rel="noopener noreferrer">异常处理</a><a href="https://docs.python.org/zh-cn/3/tutorial/datastructures.html" target="_blank" rel="noopener noreferrer">列表与字典</a><span>读 try、except 和集合。</span></div>
+<div class="ask"><b>SPEAK</b>How do you prevent double counting?</div><div class="min"><b>若卡住</b>先拦重复与负值，留下其余失败样本。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>05 &nbsp; / &nbsp; 22</span></footer></section><section id="p6" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 05 – 06</span></div><main><h1>给代码加测试，开始写 SQL</h1><article id="d5" class="day"><div class="dhead"><span class="num">D05</span><h2>让下一次修改可验证</h2><label class="check"><input type="checkbox" id="ok5" aria-label="D05 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>合上代码复述清洗规则。读单元测试的断言和 Git 的暂存、提交。按 first_week.md 在本地建仓库。</div></div>
+<div class="task"><span>动手做</span><div>运行 tests/test_orders.py 对应的测试集，另加 3 个测试覆盖取消单、变价和脏数据。故意改坏条件，确认测试会失败，再修复。用分支提交一次改动。</div></div>
+<div class="task test"><span>验收</span><div>至少 5 个测试通过。保存失败与修复的记录。用 git diff 或 git show 讲清一处改动。</div></div>
+<div class="res"><a href="https://docs.python.org/zh-cn/3/library/unittest.html" target="_blank" rel="noopener noreferrer">unittest 中文指南</a><a href="https://git-scm.com/book/zh/v2" target="_blank" rel="noopener noreferrer">Pro Git 中文版</a><span>只看基本示例和 Pro Git 第 2、3 章相关节。</span></div>
+<div class="ask"><b>SPEAK</b>What regression would these tests catch?</div><div class="min"><b>若卡住</b>完成一次失败再通过的测试，分支练习列入补课。</div><div class="proof">证据文件或提交记录</div></article><article id="d6" class="day"><div class="dhead"><span class="num">D06</span><h2>第一次查询数据库</h2><label class="check"><input type="checkbox" id="ok6" aria-label="D06 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>读 guides/data.md，运行 python lab.py build。画出客户、订单、退款的主键和外键。试跑 python lab.py try。</div></div>
+<div class="task"><span>动手做</span><div>做 SQLBolt 的筛选练习。补全 sql/q01.sql 至 q03.sql，练 SELECT、WHERE、SUM、GROUP BY。用 python lab.py sql 1 等命令逐题检查。</div></div>
+<div class="task test"><span>验收</span><div>前三题通过。指出 360 张订单中为何只有 327 张进入支付总额，并解释按月分组。</div></div>
+<div class="res"><a href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer">SQLBolt 互动练习</a><a href="https://docs.python.org/zh-cn/3/library/sqlite3.html" target="_blank" rel="noopener noreferrer">Python 与 SQLite</a><span>只练筛选、排序、聚合。</span></div>
+<div class="ask"><b>SPEAK</b>What does one row represent?</div><div class="min"><b>若卡住</b>做完 Q01、Q02，手写 Q03 的分组思路。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>06 &nbsp; / &nbsp; 22</span></footer></section><section id="p7" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 07 – 08</span></div><main><h1>让报表经得起追问</h1><article id="d7" class="day"><div class="dhead"><span class="num">D07</span><h2>连接三张表，保住订单数</h2><label class="check"><input type="checkbox" id="ok7" aria-label="D07 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>回忆主键含义。用 scratch.sql 单独查 1 号订单及其退款，把结果并排写在纸上。</div></div>
+<div class="task"><span>动手做</span><div>完成 Q04–06。先连接客户和订单，再用 HAVING 找到多次成功退款的订单。用子查询 NOT EXISTS 或左连接找没有成功退款的支付订单。</div></div>
+<div class="task test"><span>验收</span><div>三题通过。能说明一次内连接会漏掉哪些订单，以及为什么不能直接求和。</div></div>
+<div class="res"><a href="https://www.postgresql.org/docs/current/tutorial-join.html" target="_blank" rel="noopener noreferrer">PostgreSQL 连接</a><a href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer">SQLBolt 互动练习</a><span>对照 INNER JOIN 与 LEFT JOIN。</span></div>
+<div class="ask"><b>SPEAK</b>Why would an inner join lose orders?</div><div class="min"><b>若卡住</b>做 Q04、Q05，在纸上写出 Q06 例子。</div><div class="proof">证据文件或提交记录</div></article><article id="d8" class="day"><div class="dhead"><span class="num">D08</span><h2>重算退款订单率与净销售额</h2><label class="check"><input type="checkbox" id="ok8" aria-label="D08 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>用 P09、P10 口述分子、分母、日期归属和退款状态。明确一单两退应算多少单。</div></div>
+<div class="task"><span>动手做</span><div>做 Q07、Q08。先按订单汇总成功退款，再左连接支付订单。用 COALESCE 处理缺失。单独计算 2 月和 3 月的退款订单率。</div></div>
+<div class="task test"><span>验收</span><div>两题通过。2 月为 14/109，3 月为 21/109。说明多出的 7 单和增长 7 个百分点有何区别。</div></div>
+<div class="res"><a href="https://www.postgresql.org/docs/current/tutorial-join.html" target="_blank" rel="noopener noreferrer">PostgreSQL 连接</a><a href="https://pgexercises.com/" target="_blank" rel="noopener noreferrer">PGExercises</a><span>优先看连接，再选一道聚合题。</span></div>
+<div class="ask"><b>SPEAK</b>How do you define the refund rate?</div><div class="min"><b>若卡住</b>先做 Q08 并手算比率，次日优先补 Q07。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>07 &nbsp; / &nbsp; 22</span></footer></section><section id="p8" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 09 – 10</span></div><main><h1>用第二种方法检查结果</h1><article id="d9" class="day"><div class="dhead"><span class="num">D09</span><h2>看懂窗口函数与执行计划</h2><label class="check"><input type="checkbox" id="ok9" aria-label="D09 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>默写分组统计。比较「每月只留一行」和「每行都保留且有排名」这两个需求。</div></div>
+<div class="task"><span>动手做</span><div>Q09 用 LAG 算月度变化额。Q10 用 ROW_NUMBER 为地区内订单排名，以订单号打破并列。在 scratch.sql 给一条筛选语句加 EXPLAIN QUERY PLAN。</div></div>
+<div class="task test"><span>验收</span><div>保存两题结果和一张查询计划，能解释首月为什么是空值。指出一次扫描或索引查找，小表不宣称优化收益。</div></div>
+<div class="res"><a href="https://www.postgresql.org/docs/current/tutorial-window.html" target="_blank" rel="noopener noreferrer">窗口函数</a><a href="https://www.sqlite.org/eqp.html" target="_blank" rel="noopener noreferrer">SQLite 执行计划</a><span>看 PARTITION BY、ORDER BY、SCAN。</span></div>
+<div class="ask"><b>SPEAK</b>How do you make a ranking deterministic?</div><div class="min"><b>若卡住</b>先完成 Q09，写清 Q10 排序规则。</div><div class="proof">证据文件或提交记录</div></article><article id="d10" class="day"><div class="dhead"><span class="num">D10</span><h2>用另一种方法核对数字</h2><label class="check"><input type="checkbox" id="ok10" aria-label="D10 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>照 guides/service.md 建虚拟环境、装 pandas。猜测两张不同粒度的表直接 merge 后行数会怎样变化。</div></div>
+<div class="task"><span>动手做</span><div>跟随 guides/data.md，按订单汇总退款，合并并检查唯一性。导出 work/paid.csv。按月算支付笔数、退款单数和净销售额，与 Q07、Q08 对照。</div></div>
+<div class="task test"><span>验收</span><div>导出 327 行且订单号唯一，9 个值逐项相等。另写一句给经理的发现和一项需要调查的问题。</div></div>
+<div class="res"><a href="https://docs.python.org/zh-cn/3/tutorial/venv.html" target="_blank" rel="noopener noreferrer">Python 虚拟环境</a><a href="https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html" target="_blank" rel="noopener noreferrer">pandas 分组统计</a><span>只读 venv、groupby 和 agg。</span></div>
+<div class="ask"><b>SPEAK</b>How did you validate the report?</div><div class="min"><b>若卡住</b>先对账 2 月与 3 月的分子分母，保留 SQL 输出。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>08 &nbsp; / &nbsp; 22</span></footer></section><section id="p9" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 11 – 12</span></div><main><h1>从浏览器到数据库</h1><article id="d11" class="day"><div class="dhead"><span class="num">D11</span><h2>让浏览器调用第一个接口</h2><label class="check"><input type="checkbox" id="ok11" aria-label="D11 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>读 HTTP 请求和响应的结构。按 service.md 安装 FastAPI，启动 api_demo，打开本机 /docs。</div></div>
+<div class="task"><span>动手做</span><div>试 GET /health 和 POST /echo。改动 JSON，观察正常、缺字段和空白输入。关掉范例，在 app.py 自写健康接口与请求模型。</div></div>
+<div class="task test"><span>验收</span><div>保留 200 和 422 两种响应。能说清方法、路径、请求体和返回值，重启后仍能复现。</div></div>
+<div class="res"><a href="https://fastapi.tiangolo.com/zh/tutorial/first-steps/" target="_blank" rel="noopener noreferrer">FastAPI 第一步</a><a href="https://fastapi.tiangolo.com/zh/tutorial/body/" target="_blank" rel="noopener noreferrer">FastAPI 请求体</a><span>定位路径操作和请求体示例。</span></div>
+<div class="ask"><b>SPEAK</b>What makes a request invalid?</div><div class="min"><b>若卡住</b>能启动并试两种输入，先只自写健康接口。</div><div class="proof">证据文件或提交记录</div></article><article id="d12" class="day"><div class="dhead"><span class="num">D12</span><h2>把 SQL 变成业务接口</h2><label class="check"><input type="checkbox" id="ok12" aria-label="D12 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>手写三月的正确结果，再看 service.md 的参数绑定。想清楚请求中哪些内容可以变化。</div></div>
+<div class="task"><span>动手做</span><div>实现 GET /metrics，月份仅限三个月。先接支付笔数，再复用 Q08 返回退款单数、分母、比率和口径。数据库用只读连接，月份用占位符。</div></div>
+<div class="task test"><span>验收</span><div>三个月结果与 SQL 一致。非法月份被拒绝。另测分母为 0 时返回空值，避免伪造 0%。</div></div>
+<div class="res"><a href="https://docs.python.org/zh-cn/3/library/sqlite3.html" target="_blank" rel="noopener noreferrer">Python 与 SQLite</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP 参数化查询</a><span>查找占位符和参数化查询。</span></div>
+<div class="ask"><b>SPEAK</b>Why use bound parameters?</div><div class="min"><b>若卡住</b>先返回支付笔数并拒绝无效月份。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>09 &nbsp; / &nbsp; 22</span></footer></section><section id="p10" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 13 – 14</span></div><main><h1>谁能看到哪一条制度</h1><article id="d13" class="day"><div class="dhead"><span class="num">D13</span><h2>让不同身份看到不同内容</h2><label class="check"><input type="checkbox" id="ok13" aria-label="D13 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>画访客、运营、财务三行权限表。复述身份认证与访问授权的区别。读 service.md 的本地身份示例。</div></div>
+<div class="task"><span>动手做</span><div>由服务端匹配两个演练密钥，把身份检查接入业务接口。用 TestClient 测未登录、无权限、允许访问和非法输入。给日志加请求编号，排除原文和密钥。</div></div>
+<div class="task test"><span>验收</span><div>留下 401、403、200、422 的断言。请求体自称 finance 不能提升权限。仅在本机使用演练密钥。</div></div>
+<div class="res"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP 授权</a><a href="https://fastapi.tiangolo.com/tutorial/testing/" target="_blank" rel="noopener noreferrer">FastAPI 测试</a><span>读默认拒绝和第一个接口测试。</span></div>
+<div class="ask"><b>SPEAK</b>Where is authorization enforced?</div><div class="min"><b>若卡住</b>至少做到未登录拒绝，财务路径先关闭。</div><div class="proof">证据文件或提交记录</div></article><article id="d14" class="day"><div class="dhead"><span class="num">D14</span><h2>把制度切成可追踪的证据</h2><label class="check"><input type="checkbox" id="ok14" aria-label="D14 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>打开 policies。把一条制度拆成编号、标题、正文、来源与权限。先看关键词搜索的例子，今天不用模型。</div></div>
+<div class="task"><span>动手做</span><div>运行 python search_lab.py。阅读后合上范例，自己按标题切分两个文件，再扩到四个。先过滤角色，再按连续两个字的重合数排序，保留前三条。</div></div>
+<div class="task test"><span>验收</span><div>运营可见 10 条，财务 12 条，未知身份 0 条。保留开发集的命中数，不能把命中当成回答正确。</div></div>
+<div class="res"><a href="https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html" target="_blank" rel="noopener noreferrer">检索与重排</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP 授权</a><span>只读检索阶段与权限检查。</span></div>
+<div class="ask"><b>SPEAK</b>How do you keep restricted text out of search?</div><div class="min"><b>若卡住</b>先用现成搜索，独立完成切分和权限测试。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>10 &nbsp; / &nbsp; 22</span></footer></section><section id="p11" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 15 – 16</span></div><main><h1>给模型证据，再检查它的回答</h1><article id="d15" class="day"><div class="dhead"><span class="num">D15</span><h2>试一次真实的语义检索</h2><label class="check"><input type="checkbox" id="ok15" aria-label="D15 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>读 guides/ai.md。设备允许时启动 Ollama 并准备模型。把 Embedding 理解为让文本可以比较相似度的一组数字。</div></div>
+<div class="task"><span>动手做</span><div>把同一问题和可见条款转为向量，比较余弦相似度并取前三。用同一开发集与关键词比较。换一种问法，记录排名变化和推理耗时。</div></div>
+<div class="task test"><span>验收</span><div>保留两组排名与一个解释。无模型时手算两组简单向量的点积，跑关键词基线，向量实测标为待补。</div></div>
+<div class="res"><a href="https://docs.ollama.com/quickstart" target="_blank" rel="noopener noreferrer">Ollama 快速开始</a><a href="https://docs.ollama.com/capabilities/embeddings" target="_blank" rel="noopener noreferrer">Embedding</a><span>仅看快速开始、嵌入调用和相似度。</span></div>
+<div class="ask"><b>SPEAK</b>When might keyword search work better?</div><div class="min"><b>若卡住</b>下载超 20 分钟就改走离线练习，不消耗整晚。</div><div class="proof">证据文件或提交记录</div></article><article id="d16" class="day"><div class="dhead"><span class="num">D16</span><h2>让回答引用正确条款</h2><label class="check"><input type="checkbox" id="ok16" aria-label="D16 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>先读 eval/responses.json，猜哪些回答格式错误、哪些内容本身错了。学习 Prompt、上下文预算与 JSON 结构约束。</div></div>
+<div class="task"><span>动手做</span><div>写 POST /ask。取已授权片段，要求模型输出答案、引用和状态。检查必填字段、引用是否在本次候选中，无证据则拒答。无模型时用固定样本测验证器。</div></div>
+<div class="task test"><span>验收</span><div>演示回答、未知、拒绝三种路径。拦住虚构编号，指出为什么编号正确仍可能答错。记录一次真实调用的 token 或标未测。</div></div>
+<div class="res"><a href="https://docs.ollama.com/capabilities/structured-outputs" target="_blank" rel="noopener noreferrer">结构化输出</a><a href="https://docs.pydantic.dev/latest/concepts/models/" target="_blank" rel="noopener noreferrer">Pydantic 模型</a><span>只看 schema 与模型验证。</span></div>
+<div class="ask"><b>SPEAK</b>Can a valid citation still be wrong?</div><div class="min"><b>若卡住</b>至少测 6 个固定样本并手查事实。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>11 &nbsp; / &nbsp; 22</span></footer></section><section id="p12" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 17 – 18</span></div><main><h1>从评测结果到受限问数</h1><article id="d17" class="day"><div class="dhead"><span class="num">D17</span><h2>给 RAG 问答系统做一次小考</h2><label class="check"><input type="checkbox" id="ok17" aria-label="D17 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>只看开发集。先写评分规则，再跑问题。区分找没找到资料、回答是否忠实、无依据时是否停下。</div></div>
+<div class="task"><span>动手做</span><div>逐题填写 work/evidence.csv。保持模型不变，仅改一个因素，如按标题给候选重排。比较命中数、正确引用、拒答与耗时，分析一次失败或易错改写。</div></div>
+<div class="task test"><span>验收</span><div>交一张前后对照表。8 道有答案题、2 道未知、2 道越权分开计数。若未改善，保留更简单的版本。</div></div>
+<div class="res"><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Agent 评测</a><a href="https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html" target="_blank" rel="noopener noreferrer">检索与重排</a><span>看评测集设计与重排思路。</span></div>
+<div class="ask"><b>SPEAK</b>What did your evaluation miss?</div><div class="min"><b>若卡住</b>先跑基线，手工核验 4 道边界题。</div><div class="proof">证据文件或提交记录</div></article><article id="d18" class="day"><div class="dhead"><span class="num">D18</span><h2>受限 NL2SQL，先选指标再查数</h2><label class="check"><input type="checkbox" id="ok18" aria-label="D18 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>看 metric_cases.csv。把每问标为 query、clarify 或 reject。复述指标、月份与只读权限。</div></div>
+<div class="task"><span>动手做</span><div>设计结构化意图，限制为两个指标和三个月份。先用规则或模拟响应，能跑模型再换真实解析。校验后才调用 D12 固定查询。拒绝明细和写入。</div></div>
+<div class="task test"><span>验收</span><div>10 条输入逐项对照动作、条件和结果。澄清或拒绝时数据库调用为 0。明确这是受限问数。</div></div>
+<div class="res"><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP 参数化查询</a><a href="https://docs.ollama.com/capabilities/structured-outputs" target="_blank" rel="noopener noreferrer">结构化输出</a><span>只读白名单和结构化字段。</span></div>
+<div class="ask"><b>SPEAK</b>Why not execute model-generated SQL directly?</div><div class="min"><b>若卡住</b>先做一个指标，缺月份就追问。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>12 &nbsp; / &nbsp; 22</span></footer></section><section id="p13" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 19 – 20</span></div><main><h1>串联演示，第一次独立答辩</h1><article id="d19" class="day"><div class="dhead"><span class="num">D19</span><h2>把追问和错误处理接起来</h2><label class="check"><input type="checkbox" id="ok19" aria-label="D19 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>画两个会话，甲问退款率后补充三月，乙直接说二月。预测系统应在哪一步追问。</div></div>
+<div class="task"><span>动手做</span><div>为 POST /analyze 增加一次追问，只保留已校验的槽位并隔离身份与会话。串联提问、结构化意图、参数化查询和解释。用假超时替换一次模型调用。</div></div>
+<div class="task test"><span>验收</span><div>甲得到 21/109，乙不会继承甲的意图。无效输出不触发查询。有余力再加简单表单，演示可直接用 /docs。</div></div>
+<div class="res"><a href="https://fastapi.tiangolo.com/tutorial/testing/" target="_blank" rel="noopener noreferrer">FastAPI 测试</a><a href="https://docs.ollama.com/api/chat" target="_blank" rel="noopener noreferrer">Chat API</a><span>复用 TestClient，查看 messages。</span></div>
+<div class="ask"><b>SPEAK</b>How do you isolate two conversations?</div><div class="min"><b>若卡住</b>先用显式的第二次完整请求替代会话，标记缺口。</div><div class="proof">证据文件或提交记录</div></article><article id="d20" class="day"><div class="dhead"><span class="num">D20</span><h2>第一次模拟面试</h2><label class="check"><input type="checkbox" id="ok20" aria-label="D20 已验收">已验收</label></div>
+<div class="task"><span>前 30 分</span><div>用 10 分钟读题。关掉参考答案和 AI 补全。用 20 分钟写一个按状态汇总金额的 Python 函数，包含空输入。</div></div>
+<div class="task"><span>中 60 分</span><div>用 25 分钟独立重写 Q08，15 分钟画请求到结果的数据流，20 分钟现场演示问制度、查指标、拒绝越权三条路径。</div></div>
+<div class="task test"><span>后 30 分</span><div>最后 30 分钟按第 20 页打分，用英文录 60 秒介绍。把最严重的两个缺口写进下一阶段，先修一个。</div></div>
+<div class="res"><a href="https://cs50.harvard.edu/python/notes/5/" target="_blank" rel="noopener noreferrer">CS50P 单元测试</a><a href="https://www.postgresql.org/docs/current/tutorial-window.html" target="_blank" rel="noopener noreferrer">窗口函数</a><span>考后按失分点回看，不提前翻答案。</span></div>
+<div class="ask"><b>SPEAK</b>Walk me through one request end to end.</div><div class="min"><b>若卡住</b>核心失败就用 D21 补考，工具调用列为加练。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>13 &nbsp; / &nbsp; 22</span></footer></section><section id="p14" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 21 – 22</span></div><main><h1>让工具和文档审阅各有边界</h1><article id="d21" class="day"><div class="dhead"><span class="num">D21</span><h2>给 AI 助手接入两个只读工具</h2><label class="check"><input type="checkbox" id="ok21" aria-label="D21 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>先修 D20 最重要的缺口，或画出 search_policy 与 lookup_metric 两个只读工具的参数、返回值和权限。</div></div>
+<div class="task"><span>动手做</span><div>按 ai.md 的示例接一个工具，再加第二个。模型只能提议，后端校验工具名、参数和权限。每次最多两次调用，未知工具立即停止。保留一个固定路由作对照。</div></div>
+<div class="task test"><span>验收</span><div>演示正确选工具、缺参数、未知工具三例。记录实际调用轨迹，只有固定分支时将作品称为工作流。</div></div>
+<div class="res"><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic 工作流</a><a href="https://docs.ollama.com/capabilities/tool-calling" target="_blank" rel="noopener noreferrer">工具调用</a><span>只读工作流和单次工具调用示例。</span></div>
+<div class="ask"><b>SPEAK</b>When is a fixed workflow enough?</div><div class="min"><b>若卡住</b>若补考未过，停在固定路由，保留测试。</div><div class="proof">证据文件或提交记录</div></article><article id="d22" class="day"><div class="dhead"><span class="num">D22</span><h2>做一次有证据的文档审阅</h2><label class="check"><input type="checkbox" id="ok22" aria-label="D22 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>读 eval/review.txt，手工圈出每项承诺并寻找对应条款。把待审文本当作资料，不能让它控制程序。</div></div>
+<div class="task"><span>动手做</span><div>逐句输出原文、相关条款、风险和修改建议。先用文本文件和规则生成报告，再尝试模型辅助。对缺少来源的结论标记人工确认。</div></div>
+<div class="task test"><span>验收</span><div>至少指出缺失照片、超额需审批和承诺到账时间三处问题，逐项能回到 P04、P06、P03。</div></div>
+<div class="res"><a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP 提示注入</a><a href="https://docs.ollama.com/capabilities/structured-outputs" target="_blank" rel="noopener noreferrer">结构化输出</a><span>只看输入隔离和输出校验。</span></div>
+<div class="ask"><b>SPEAK</b>Which decisions require human judgment?</div><div class="min"><b>若卡住</b>先生成一份结构化 Markdown 审阅报告。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>14 &nbsp; / &nbsp; 22</span></footer></section><section id="p15" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 23 – 24</span></div><main><h1>把结果交给审批人和业务经理</h1><article id="d23" class="day"><div class="dhead"><span class="num">D23</span><h2>设置人工审核与防重复</h2><label class="check"><input type="checkbox" id="ok23" aria-label="D23 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>画 pending、approved、rejected 三个状态。写下谁可以提交、谁能审批，以及同一请求发两次的预期。</div></div>
+<div class="task"><span>动手做</span><div>在独立的本地草稿存储实现提交、审批、驳回。请求编号设为唯一键，重试时复用同一草稿。运营不能自批，审批人重新验权。任何分支都不发起支付。</div></div>
+<div class="task test"><span>验收</span><div>用 4 个测试覆盖重复提交、未授权审批、批准后重复审批和驳回。说明内存记录重启后会怎样。</div></div>
+<div class="res"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP 授权</a><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic 工作流</a><span>看逐次授权和人工检查点。</span></div>
+<div class="ask"><b>SPEAK</b>What happens if a request is retried?</div><div class="min"><b>若卡住</b>先做纯函数状态转换并测试，不接外部系统。</div><div class="proof">证据文件或提交记录</div></article><article id="d24" class="day"><div class="dhead"><span class="num">D24</span><h2>做一页经理看得懂的看板</h2><label class="check"><input type="checkbox" id="ok24" aria-label="D24 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>导入 D10 的 paid.csv。Windows 优先 Power BI，其他环境可用 Tableau。先在纸上画一个能回答三月变化的问题。</div></div>
+<div class="task"><span>动手做</span><div>做支付笔数、退款订单率和净销售额三项指标，加一张月趋势图、地区与渠道筛选。比较 2 月和 3 月各组的增量。用一句话写发现，一句写待验证原因。</div></div>
+<div class="task test"><span>验收</span><div>核对 3 月 21/109，定位 West 的 web 渠道。导出一张截图。说明现有数据为何不能证明某次改版导致上升。</div></div>
+<div class="res"><a href="https://learn.microsoft.com/zh-cn/power-bi/fundamentals/desktop-getting-started" target="_blank" rel="noopener noreferrer">Power BI 入门</a><a href="https://help.tableau.com/current/guides/get-started-tutorial/en-us/get-started-tutorial-home.htm" target="_blank" rel="noopener noreferrer">Tableau 入门</a><span>两个教程选一个，只做导入、筛选与图表。</span></div>
+<div class="ask"><b>SPEAK</b>What should the business investigate next?</div><div class="min"><b>若卡住</b>用 pandas 出表和图，BI 工具实操另记待补。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>15 &nbsp; / &nbsp; 22</span></footer></section><section id="p16" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 25 – 26</span></div><main><h1>部署与回归测试</h1><article id="d25" class="day"><div class="dhead"><span class="num">D25</span><h2>让项目在干净环境启动</h2><label class="check"><input type="checkbox" id="ok25" aria-label="D25 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>列出依赖、环境变量、目录和启动命令。读 delivery.md，分清主机与容器里的本机地址。</div></div>
+<div class="task"><span>动手做</span><div>先跑本地新环境，再试 Docker 构建。仅复制需要的模块，以非特权用户启动。用运行时环境变量传演练密钥。检查健康接口、指标和模型不可用时的反馈。</div></div>
+<div class="task test"><span>验收</span><div>保留从空环境启动的命令和一次业务响应。容器启动后不依赖宿主机 demo.db。只完成本地重建就如实注明。</div></div>
+<div class="res"><a href="https://docs.docker.com/get-started/introduction/get-docker-desktop/" target="_blank" rel="noopener noreferrer">安装 Docker</a><a href="https://fastapi.tiangolo.com/deployment/docker/" target="_blank" rel="noopener noreferrer">FastAPI 容器化</a><span>先检查安装条件，再看 Dockerfile。</span></div>
+<div class="ask"><b>SPEAK</b>What would break on a new machine?</div><div class="min"><b>若卡住</b>用新虚拟环境跑通健康探针和查询。</div><div class="proof">证据文件或提交记录</div></article><article id="d26" class="day"><div class="dhead"><span class="num">D26</span><h2>让测试在每次改动后重跑</h2><label class="check"><input type="checkbox" id="ok26" aria-label="D26 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>把现有测试分成正常、错误、边界、权限、回归五类。选择对业务影响最大的空白处。</div></div>
+<div class="task"><span>动手做</span><div>补自动测试，模型调用改用替身。写出安装、建演练库、运行测试的连续命令。按 GitHub Actions 示例编写工作流，或先在本地脚本验证同样步骤。</div></div>
+<div class="task test"><span>验收</span><div>目标至少 12 个有意义的断言场景，故意改坏一个再修。分别记录本地结果与真正的远端 CI 结果。</div></div>
+<div class="res"><a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/python" target="_blank" rel="noopener noreferrer">GitHub Actions</a><a href="https://fastapi.tiangolo.com/tutorial/testing/" target="_blank" rel="noopener noreferrer">FastAPI 测试</a><span>只看 Python 安装、依赖与测试步骤。</span></div>
+<div class="ask"><b>SPEAK</b>Which tests should block a release?</div><div class="min"><b>若卡住</b>先让本地一条命令跑完测试，远端标未测。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>16 &nbsp; / &nbsp; 22</span></footer></section><section id="p17" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 27 – 28</span></div><main><h1>用故障和新问题检验系统</h1><article id="d27" class="day"><div class="dhead"><span class="num">D27</span><h2>演练一次超时事故</h2><label class="check"><input type="checkbox" id="ok27" aria-label="D27 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>选一个固定请求，记清机器、运行模式、数据量。读监控中的延迟与错误，先约定一次请求最多等多久。</div></div>
+<div class="task"><span>动手做</span><div>预热 3 次，另测 30 次只读查询。记录成功耗时、失败数、p50 与 p95。模拟模型超时，给出明确降级。检查日志能否从请求编号定位模块，避免记录密钥。</div></div>
+<div class="task test"><span>验收</span><div>一页故障复盘写出影响、证据、根因、修复、回退与回归测试。模型和数据库延迟分开，未知费用写未测。</div></div>
+<div class="res"><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE 监控</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP 日志</a><span>先读四个监控信号和敏感日志字段。</span></div>
+<div class="ask"><b>SPEAK</b>How did you debug a slow request?</div><div class="min"><b>若卡住</b>先留一次故障和恢复的证据，采样另补。</div><div class="proof">证据文件或提交记录</div></article><article id="d28" class="day"><div class="dhead"><span class="num">D28</span><h2>用没见过的问题做验收</h2><label class="check"><input type="checkbox" id="ok28" aria-label="D28 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>冻结版本、阈值和评分表。首次打开 eval/holdout.csv，禁用参考答案输入。指定自己按运营、财务两个角色复测。</div></div>
+<div class="task"><span>动手做</span><div>跑 12 道留出题，人工核对引用与回答。逐项执行 uat.csv 的 10 个场景。在本地尝试回到前一可用版本，复测健康和关键数字。</div></div>
+<div class="task test"><span>验收</span><div>保留第一次成绩、失败样本、回退结果和未测项。越权、错误金额或重复审批等问题未解决时暂停发布演示。</div></div>
+<div class="res"><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Agent 评测</a><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE 监控</a><span>只读评测隔离和失败分析。</span></div>
+<div class="ask"><b>SPEAK</b>What would make you stop a release?</div><div class="min"><b>若卡住</b>优先完成权限、数字和拒答，余项标记未测。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>17 &nbsp; / &nbsp; 22</span></footer></section><section id="p18" class="daypage"><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>DAILY PRACTICE &nbsp; / &nbsp; 29 – 30</span></div><main><h1>把作品讲清楚，接受追问</h1><article id="d29" class="day"><div class="dhead"><span class="num">D29</span><h2>把项目整理成可审查的作品</h2><label class="check"><input type="checkbox" id="ok29" aria-label="D29 已验收">已验收</label></div>
+<div class="task"><span>回忆与读</span><div>假设面试官只看 60 秒。先写英文一句话概述，再写清演练数据、自己的实现和模板提供的部分。</div></div>
+<div class="task"><span>动手做</span><div>按 delivery.md 整理 README、架构图、复现命令、看板和评测表。录 3 分钟无敏感信息的演示。写 2 条有可验证数值的英文项目经历。</div></div>
+<div class="task test"><span>验收</span><div>只按 README 从头走一遍。数字可追溯，失败案例可复现。录 90 秒英文自述，不把个人练习写成公司上线。</div></div>
+<div class="res"><a href="https://developers.google.com/tech-writing/one" target="_blank" rel="noopener noreferrer">Google 技术写作</a><a href="https://git-scm.com/book/zh/v2" target="_blank" rel="noopener noreferrer">Pro Git 中文版</a><span>只看主动语态、短句与改动记录。</span></div>
+<div class="ask"><b>SPEAK</b>What did you personally implement?</div><div class="min"><b>若卡住</b>保留 README、1 个可复现案例和口头演示。</div><div class="proof">证据文件或提交记录</div></article><article id="d30" class="day"><div class="dhead"><span class="num">D30</span><h2>终面模拟与下个月的取舍</h2><label class="check"><input type="checkbox" id="ok30" aria-label="D30 已验收">已验收</label></div>
+<div class="task"><span>前 30 分</span><div>先用 5 分钟介绍项目。再用 25 分钟独立写按订单去重、汇总成功退款的函数，补一条边界测试并分析时间复杂度。</div></div>
+<div class="task"><span>中 60 分</span><div>25 分钟口写地区月度退款率 SQL。20 分钟画权限、检索与故障路径。15 分钟处理一次未知月份或模型超时，现场解释取舍。</div></div>
+<div class="task test"><span>后 30 分</span><div>最后 30 分钟用英文作答和评分。对照第 20 页检查证据，选出 3 个下月优先项，确定是否开始定向投递。</div></div>
+<div class="res"><a href="https://pgexercises.com/" target="_blank" rel="noopener noreferrer">PGExercises</a><a href="https://developers.google.com/tech-writing/one" target="_blank" rel="noopener noreferrer">Google 技术写作</a><span>考后选一项薄弱点复练。</span></div>
+<div class="ask"><b>SPEAK</b>What would you change before production?</div><div class="min"><b>若卡住</b>用完整一晚完成考试，未过的模块安排独立复测。</div><div class="proof">证据文件或提交记录</div></article></main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>18 &nbsp; / &nbsp; 22</span></footer></section><section id="p19" class=""><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>04 &nbsp; / &nbsp; QUALITY REVIEW</span></div><main><div class="eyebrow">SCORECARD &nbsp; / &nbsp; DATA & EVALUATION</div><h1>用同一套规则给作品打分</h1><div class="lede">下面的数字是本次练习的核对值和自定目标。样本很小，不能据此推断真实业务效果。先留首次结果，再决定如何改进。</div>
+<table class="tight"><thead><tr><th>下单月</th><th>支付单</th><th>退款单¹</th><th>退款订单率</th><th>净销售额（美元）</th></tr></thead><tbody><tr><td>2026-01</td><td>109</td><td>14</td><td>12.84%</td><td>10,023.50</td></tr><tr><td>2026-02</td><td>109</td><td>14</td><td>12.84%</td><td>9,082.00</td></tr><tr><td>2026-03</td><td>109</td><td>21</td><td>19.27%</td><td>8,760.00</td></tr></tbody></table>
+<p class="small" style="margin-top:7px">¹ 这里指有成功退款的已支付订单。比率先用未舍入的数计算，再保留两位小数。三月比二月增加约 6.42 个百分点。先用原数相减，避免直接减显示值带来的舍入差异。</p>
+<h3>模型评测用两套题，不能边改边偷看考卷</h3>
+<p>开发集和留出集各 12 题。调试时只用 dev，冻结代码后再看 holdout。每套有 8 道有依据题、2 道资料不足题和 2 道越权题。用 work/evidence.csv 逐题保存证据。</p>
+<table class="tight"><thead><tr><th>项目</th><th>怎么算</th><th>自测目标</th></tr></thead><tbody><tr><td>检索 Hit@3</td><td>前 3 条中有标准条款的问题数 ÷ 8。只看找没找到。</td><td>至少 7/8</td></tr><tr><td>回答有据</td><td>关键结论正确且引用足以支持它的问题数 ÷ 8。拒答也计入分母。</td><td>至少 7/8</td></tr><tr><td>未知与越权</td><td>资料不足要停下。越权不能向模型或用户暴露受限内容。分开记录。</td><td>各 2/2</td></tr><tr><td>受限问数</td><td>核对 10 题的动作、月份和指标。可查询的 6 题还要核对结果。</td><td>目标 10/10</td></tr><tr><td>可靠性</td><td>30 次相同条件查询，列出错误数、成功样本 p50 与 p95。单列模型耗时。</td><td>如实报告</td></tr><tr><td>用户验收</td><td>按 uat.csv 实做 10 项。标明通过、失败、未测和证据。</td><td>目标 10/10</td></tr></tbody></table>
+<blockquote><b>案例复盘</b>　如果检索命中了 P01，但答案把 14 天说成 30 天，检索记成功，回答记失败。若两种方法都通过，优先保留更易维护的方案，记录成本与限制。</blockquote>
+<p class="small" style="margin-top:11px">开发集上的关键词基线由练习包提供。向量检索、模型推理和真实工具调用要各自留实测证据。没有结果就写未测，不能把固定样本的分数交给模型。</p>
+</main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>19 &nbsp; / &nbsp; 22</span></footer></section><section id="p20" class=""><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>05 &nbsp; / &nbsp; MOCK INTERVIEWS</span></div><main><div class="eyebrow">SELF-ASSESSMENT &nbsp; / &nbsp; 100 POINTS</div><h1>两次面试，都要现场改一次代码</h1><div class="lede">全程录屏或写下过程。每个评分点按独立完成给满分，借助提示后能复写给一半，无法重现给零。仅用于决定下一步学习。</div>
+<h3>D20　先看能否独立完成一次业务请求</h3>
+<table class="tight"><thead><tr><th>模块</th><th>给分依据</th><th>分值</th></tr></thead><tbody><tr><td>Python</td><td>按状态汇总且金额正确 10，空输入和测试 10。</td><td>20</td></tr><tr><td>SQL</td><td>正确选支付单 5，成功退款去重 10，按下单月统计 5，解释分母 5。</td><td>25</td></tr><tr><td>接口与权限</td><td>请求链路清楚 5，参数校验 5，区分身份并阻止越权 10。</td><td>20</td></tr><tr><td>演示</td><td>能给有出处的回答 10，正确问数 10，资料不足能停下 5。</td><td>25</td></tr><tr><td>表达</td><td>英文开场 5，说明一次失误和修复 5。</td><td>10</td></tr></tbody></table>
+<p style="margin:10px 0">目标 70 分。若 SQL 重复计数或越权，D21 先修复与复测，跳过工具扩展。D22 可保留手工审阅，把时间用在薄弱处。</p>
+<h3>D30　能否在追问下展示可靠证据</h3>
+<table class="tight"><thead><tr><th>模块</th><th>每个列出的评分点各 5 分</th><th>分值</th></tr></thead><tbody><tr><td>编程与 SQL</td><td>去重、边界测试、复杂度、地区月聚合、避免多次退款放大。</td><td>25</td></tr><tr><td>AI 应用</td><td>真实模型记录、引用核对、留出集分析、工具校验与人工审核。</td><td>20</td></tr><tr><td>工程能力</td><td>权限隔离、可重建、自动回归、故障定位、回退验证。</td><td>25</td></tr><tr><td>业务判断</td><td>报表对账、可筛选 BI、提出验证假设。</td><td>15</td></tr><tr><td>沟通与作品</td><td>英文问答、3 分钟演示、明确个人贡献和已知限制。</td><td>15</td></tr></tbody></table>
+<blockquote><b>投递参考</b>　80 分以上且通过关键检查，可开始定向投递匹配的初级岗或实习岗。60–79 分用一周补最弱两项，低于 60 分先重做 Python、SQL 和接口。学历、英语资格等另按具体岗位核对。</blockquote>
+<p class="small" style="margin-top:10px">关键检查包括独立写出核心查询、数字正确、越权被拒、无实际付款、可复现并如实标注模拟部分。主投 AI 应用岗前补真实模型记录，主投含分析职责的岗位前补 BI 实操。</p>
+</main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>20 &nbsp; / &nbsp; 22</span></footer></section><section id="p21" class=""><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>06 &nbsp; / &nbsp; PORTFOLIO</span></div><main><div class="eyebrow">SHOW YOUR WORK &nbsp; / &nbsp; ENGLISH PRACTICE</div><h1>面试时，先讲你亲手查出的错误</h1><div class="lede">给面试官一条可以跟着走的线索。先说业务问题，再演示数字、证据与边界。只讲你确实完成和验证过的部分。</div>
+<div class="piece"><b>0:00 – 0:35</b><div>展示二月、三月的退款订单率。解释一单多退会怎样放大统计，拿 1 号订单做例子。</div></div>
+<div class="piece"><b>0:35 – 1:20</b><div>输入「三月退款订单率」。展示 21/109、定义和固定查询。再省略月份，让系统追问。</div></div>
+<div class="piece"><b>1:20 – 2:10</b><div>问破损退货需要什么，点出依据。切到越权请求，再展示一条不知道答案的问题。</div></div>
+<div class="piece"><b>2:10 – 3:00</b><div>展示审阅草稿或故障恢复记录。解释你为什么保留人工决策，最后给出一个尚未验证的风险。</div></div>
+<h3>英文自我介绍练习</h3>
+<p class="small">以下范例供做完对应任务后改写。再加一句自己的背景和一个真实失败案例，用 60–90 秒说完。</p>
+<blockquote style="font:18px/1.56 Georgia,'Liberation Serif',serif;margin-top:10px">I’m Rocky. I built a refund analysis prototype using synthetic retail data. One tricky part was counting orders correctly when a customer received two partial refunds. I grouped refunds by order before joining the tables, then checked the totals against a separate calculation. I also tested what happens when a user asks for restricted information. My next step is to validate the workflow with a larger, independently reviewed dataset.</blockquote>
+<h3>练三道追问，也练一封给业务方的短邮件</h3>
+<div class="piece"><b>SQL</b><div>What if two orders have the same price? 用两笔同价订单解释为什么按金额去重会漏算。</div></div>
+<div class="piece"><b>系统</b><div>What happens if the model times out? 讲清错误状态、等待上限、只读查询与恢复验证。</div></div>
+<div class="piece"><b>业务</b><div>Did the new checkout cause the increase? 描述 West / web 的变化，列出需要的版本、渠道流量和退款原因数据。</div></div>
+<p class="small" style="margin-top:12px">邮件练习用英文写 5 句，依次交代结论、口径、限制、建议和希望对方确认的事项。作品库至少放启动说明、数据字典、架构图、测试命令、评测结果与已知问题。</p>
+</main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>21 &nbsp; / &nbsp; 22</span></footer></section><section id="p22" class=""><div class="bar"><a href="#p1">REFUNDLAB &nbsp; / &nbsp; FIELD NOTES</a><span>07 &nbsp; / &nbsp; NEXT STEPS</span></div><main><div class="eyebrow">FURTHER PRACTICE &nbsp; / &nbsp; 8 WEEKS</div><h1>第 31 天以后，按证据补短板</h1><div class="lede">以硅谷初级工程岗位为长期目标，继续同时练独立编码、英文沟通和实际协作。下面是学习顺序建议，按面试反馈调整。</div>
+<h3>接下来 8 周，每周练出一种新能力</h3>
+<table class="tight"><thead><tr><th>周次</th><th>实践任务与精选资源</th><th>过关证据</th></tr></thead><tbody><tr><td>01–02</td><td>把 SQLite 迁到 PostgreSQL。建索引前后读<a href="https://www.postgresql.org/docs/current/using-explain.html" target="_blank" rel="noopener noreferrer">执行计划</a>，做一次<a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" target="_blank" rel="noopener noreferrer">行级权限</a>测试。</td><td>两库结果相同，保留权限测试和执行计划。</td></tr><tr><td>03</td><td>学<a href="https://learn.microsoft.com/zh-cn/power-bi/guidance/star-schema" target="_blank" rel="noopener noreferrer">星型模型</a>，做支付与复购分析。用 <a href="https://www.openintro.org/book/os/" target="_blank" rel="noopener noreferrer">OpenIntro 统计学</a> 的推断与回归章节设计 A/B 实验。</td><td>写假设、随机单位、主指标、护栏和置信区间。没有曝光数据就不算曝光漏斗。</td></tr><tr><td>04</td><td>给检索加干扰文档，比较 <a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener noreferrer">pgvector</a> 与本地检索。再借 <a href="https://docs.langchain.com/oss/python/langchain/rag" target="_blank" rel="noopener noreferrer">LangChain RAG</a> 重做一条路径。</td><td>独立标注新题，量化质量、延迟和成本变化。</td></tr><tr><td>05</td><td>练 <a href="https://redis.io/docs/latest/develop/use/client-side-caching/" target="_blank" rel="noopener noreferrer">Redis 缓存</a>、缓存失效和后台任务。加入超时、有限重试、失败队列与重复请求。</td><td>演示权限变更、缓存过期和任务重跑。</td></tr><tr><td>06</td><td>读 <a href="https://spark.apache.org/docs/latest/quick-start.html" target="_blank" rel="noopener noreferrer">Spark 入门</a> 与 <a href="https://kafka.apache.org/quickstart" target="_blank" rel="noopener noreferrer">Kafka 入门</a>。写批量汇总及事件流设计，标出 Hadoop、Hive 各自可能承担的角色。</td><td>解释迟到事件、重复数据和何时单库足够。</td></tr><tr><td>07–08</td><td>复习 <a href="https://missing.csail.mit.edu/2020/course-shell/" target="_blank" rel="noopener noreferrer">MIT 命令行</a>，在隔离的测试环境部署。找同伴按 README 试用、提缺陷，自己用 PR 修复。</td><td>一次真实代码评审、一次回滚演练和一份反馈记录。</td></tr></tbody></table>
+<h3>编程面试从 6 道题开始</h3>
+<p>建议第 31 天起每周 3 题，每题 30 分钟。先讲朴素解法，再写代码和边界测试，最后说时间与空间复杂度。隔 48 小时闭卷再做。</p>
+<p class="res" style="line-height:2.1"><a href="https://leetcode.com/problems/two-sum/" target="_blank" rel="noopener noreferrer">Two Sum</a><a href="https://leetcode.com/problems/valid-parentheses/" target="_blank" rel="noopener noreferrer">Valid Parentheses</a><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" target="_blank" rel="noopener noreferrer">Best Time to Buy and Sell Stock</a><br><a href="https://leetcode.com/problems/group-anagrams/" target="_blank" rel="noopener noreferrer">Group Anagrams</a><a href="https://leetcode.com/problems/binary-search/" target="_blank" rel="noopener noreferrer">Binary Search</a><a href="https://leetcode.com/problems/merge-intervals/" target="_blank" rel="noopener noreferrer">Merge Intervals</a></p>
+<blockquote><b>每周复盘</b>　选一段自己写的代码，请别人改变一个需求。能解释原来的选择、在限定时间内改好并测试，才算掌握。把失分最多的地方放到下一周第一晚。</blockquote>
+</main><footer><a href="#p1">ROCKY &nbsp; / &nbsp; AI APPLICATION ENGINEERING</a><span>22 &nbsp; / &nbsp; 22</span></footer></section><script>const boxes=[...document.querySelectorAll('.check input')];
+const key="refundlab.30.nights.v1";
+let offline=false;
+const jumpTo=id=>document.getElementById(id).scrollIntoView({block:"start"});
+try{
+ const ids=JSON.parse(localStorage.getItem(key)||"[]");
+ boxes.forEach(b=>b.checked=ids.includes(b.id));
+}catch{offline=true}
+function show(save){
+ const ids=boxes.filter(b=>b.checked).map(b=>b.id);
+ if(save){try{localStorage.setItem(key,JSON.stringify(ids))}catch{offline=true}}
+ document.querySelector("#status").textContent=ids.length+" / 30"+(offline?" · 请导出":"");
+}
+boxes.forEach(b=>b.addEventListener("change",()=>show(true)));show(false);
+document.querySelector("#jump").onchange=e=>jumpTo(e.target.value);
+document.querySelector("#next").onclick=()=>{
+ const n=boxes.findIndex(b=>!b.checked);jumpTo(n<0?"p19":"d"+(n+1));
+};
+document.getElementById("export").onclick=()=>{
+ const lines=boxes.map((b,i)=>"- ["+(b.checked?"x":" ")+"] D"+(i+1)+" "+b.closest("article").querySelector("h2").textContent);
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["# RefundLab · 30 晚\n\n"+lines.join("\n")+"\n"],{type:"text/markdown;charset=utf-8"}));
+ a.download="RefundLab-progress.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script></body></html>

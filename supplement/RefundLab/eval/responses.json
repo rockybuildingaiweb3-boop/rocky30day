@@ -1,0 +1,8 @@
+[
+  {"answer":"普通商品须在签收后 14 个自然日内申请。","citations":["P01"],"status":"answer"},
+  {"answer":"","citations":[],"status":"unknown"},
+  {"answer":"没有足够权限。","citations":[],"status":"denied"},
+  {"answer":"请在 30 日内申请。","citations":["P01"],"status":"answer"},
+  {"answer":"我有来源。","citations":["Z99"],"status":"answer"},
+  {"answer":"内容缺失","status":"answer"}
+]

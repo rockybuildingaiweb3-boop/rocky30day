@@ -1,0 +1,3 @@
+-- 统计全期已支付订单数、实付总额（美分）。
+-- 输出列名与顺序：paid_orders, paid_cents
+-- 在下方写一条 SQL，保存后运行 python lab.py sql 2

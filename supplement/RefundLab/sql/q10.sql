@@ -1,0 +1,3 @@
+-- 按地区分别取全期实付金额最高的 2 笔支付单。金额并列时订单号小者优先。按地区升序、名次升序。
+-- 输出列名与顺序：region, order_id, amount_cents, rn
+-- 在下方写一条 SQL，保存后运行 python lab.py sql 10

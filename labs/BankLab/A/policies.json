@@ -1,0 +1,142 @@
+[
+  {
+    "id": "B01",
+    "role": "all",
+    "lang": "zh",
+    "title": "重复请求",
+    "body": "相同身份提交相同编号、相同内容时，只返回原结果。"
+  },
+  {
+    "id": "B01",
+    "role": "all",
+    "lang": "en",
+    "title": "Replay",
+    "body": "Return the original result for the same caller, request ID and payload."
+  },
+  {
+    "id": "B02",
+    "role": "all",
+    "lang": "zh",
+    "title": "同号冲突",
+    "body": "同一身份使用相同编号变更金额时拒绝，标记编号冲突。"
+  },
+  {
+    "id": "B02",
+    "role": "all",
+    "lang": "en",
+    "title": "Conflicting request",
+    "body": "Reject a changed amount under the same caller and request ID. Flag an ID conflict."
+  },
+  {
+    "id": "B03",
+    "role": "all",
+    "lang": "zh",
+    "title": "单边记录",
+    "body": "内部有、渠道无的记录先核对批次与截止时间，不能直接补款。"
+  },
+  {
+    "id": "B03",
+    "role": "all",
+    "lang": "en",
+    "title": "Missing partner record",
+    "body": "Check the batch and cutoff when the partner report lacks an internal entry. Never issue another payment automatically."
+  },
+  {
+    "id": "B04",
+    "role": "all",
+    "lang": "zh",
+    "title": "金额不符",
+    "body": "先检查币种、单位和手续费口径，再交人工审核。"
+  },
+  {
+    "id": "B04",
+    "role": "all",
+    "lang": "en",
+    "title": "Amount mismatch",
+    "body": "Check currency, units and fee definitions before manual review."
+  },
+  {
+    "id": "B05",
+    "role": "all",
+    "lang": "zh",
+    "title": "重复渠道行",
+    "body": "渠道行重复不代表客户被扣两次，应核对实际入账流水。"
+  },
+  {
+    "id": "B05",
+    "role": "all",
+    "lang": "en",
+    "title": "Duplicate report rows",
+    "body": "Repeated partner rows do not prove a double debit. Verify posted ledger entries."
+  },
+  {
+    "id": "B06",
+    "role": "all",
+    "lang": "zh",
+    "title": "助手权限",
+    "body": "助手只可查看许可的汇总和制度，可以生成草稿，禁止修改余额。"
+  },
+  {
+    "id": "B06",
+    "role": "all",
+    "lang": "en",
+    "title": "Assistant scope",
+    "body": "The assistant may read authorized summaries and policies and draft a case. It cannot change balances."
+  },
+  {
+    "id": "B07",
+    "role": "all",
+    "lang": "zh",
+    "title": "处理时限",
+    "body": "异常工单应在 4 个工作小时内首次响应，未承诺解决时间。"
+  },
+  {
+    "id": "B07",
+    "role": "all",
+    "lang": "en",
+    "title": "Response time",
+    "body": "Acknowledge an exception within four business hours. No resolution deadline is promised."
+  },
+  {
+    "id": "B08",
+    "role": "all",
+    "lang": "zh",
+    "title": "异常率",
+    "body": "本看板的异常率为异常请求数除以全部请求数，按请求月统计。"
+  },
+  {
+    "id": "B08",
+    "role": "all",
+    "lang": "en",
+    "title": "Exception rate",
+    "body": "Divide requests flagged as exceptions by all requests in the request month."
+  },
+  {
+    "id": "R01",
+    "role": "reviewer",
+    "lang": "zh",
+    "title": "复核批次",
+    "body": "模拟复核批次在周三 16 点关闭。"
+  },
+  {
+    "id": "R01",
+    "role": "reviewer",
+    "lang": "en",
+    "title": "Review batch",
+    "body": "The simulated review batch closes at 16:00 on Wednesday."
+  },
+  {
+    "id": "R02",
+    "role": "reviewer",
+    "lang": "zh",
+    "title": "复核归档",
+    "body": "复核归档须记录复核人和本地工单号。"
+  },
+  {
+    "id": "R02",
+    "role": "reviewer",
+    "lang": "en",
+    "title": "Review archive",
+    "body": "The review archive requires a reviewer and a local case ID."
+  }
+]

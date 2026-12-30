@@ -1,0 +1,567 @@
+BEGIN:VCALENDAR
+PRODID:-//BankLab//Rocky Contest Plan 2027//ZH
+VERSION:2.0
+CALSCALE:GREGORIAN
+X-WR-CALNAME:BankLab · 求职竞赛
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:bl27-20261231T014000Z-start@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20261231T014000Z
+DTEND:20261231T020000Z
+SUMMARY:核对报名 · Qatom 与力扣
+DESCRIPTION:用 D01 求职时段最后 20 分钟。先看免费个人报名
+ 页，确认平台条款后自行登记，保存报名状态。随后登
+ 录力扣，查看第 535 场周赛并核对时区。保留英语录音时
+ 间。\n力扣入口 https://leetcode.com/contest/weekly-contest-535/\nhtt
+ ps://luma.com/o34cp5mm
+URL:https://luma.com/o34cp5mm
+CATEGORIES:BANKLAB,START
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:核对报名 · Qatom 与力扣
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270101T164000Z-java@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270101T164000Z
+DTEND:20270101T170000Z
+SUMMARY:Java 热身 · 数组判重
+DESCRIPTION:用 D03 算法课最后 20 分钟练习第 217 题。独立提
+ 交一次，记录有没有通过，试一组没有重复值的输入。\n
+ https://leetcode.com/problems/contains-duplicate/
+URL:https://leetcode.com/problems/contains-duplicate/
+CATEGORIES:BANKLAB,JAVA
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:Java 热身 · 数组判重
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270103T023000Z-live@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270103T023000Z
+DTEND:20270103T033000Z
+SUMMARY:正式赛 · 力扣第 535 场周赛
+DESCRIPTION:D04 早上 08:00 至 09:00 留空，移到晚间。此日历只
+ 留开赛后首 60 分钟，并非官方总时长。用 Java 专注第一
+ 题，先写能运行的解法。只使用一个账号，比赛结束前
+ 不使用 AI 或外援，不分享题目与解答。\n竞赛规则 https:/
+ /leetcode.com/discuss/post/951105/new-contest-rule-effective-from-february
+ -2024/\nhttps://leetcode.com/contest/weekly-contest-535/
+URL:https://leetcode.com/contest/weekly-contest-535/
+CATEGORIES:BANKLAB,LIVE
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT20M
+ACTION:DISPLAY
+DESCRIPTION:正式赛 · 力扣第 535 场周赛
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270103T160000Z-java@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270103T160000Z
+DTEND:20270103T163000Z
+SUMMARY:复盘 · 闭卷重写第一题
+DESCRIPTION:用 D05 算法前 30 分钟重做首题，留下一个反例并
+ 用英语解释复杂度。余下 30 分钟学习 Two Sum。\nhttps://leet
+ code.com/contest/weekly-contest-535/
+URL:https://leetcode.com/contest/weekly-contest-535/
+CATEGORIES:BANKLAB,JAVA
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:复盘 · 闭卷重写第一题
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270108T010000Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270108T010000Z
+DTEND:20270108T013000Z
+SUMMARY:主赛 · 读题并确认沙盒权限
+DESCRIPTION:使用 D09 英语时段前 30 分钟阅读 Bounded Spend 最新
+ 英文要求，记下额度、审批与核验证据。检查报名、测
+ 试额度及访问方式。启动会于当天 13:00 PT 开始，默认只
+ 读材料。\n活动规则 https://qatom.ai/events/trust-layer/lab\nhttps:
+ //qatom.ai/events/trust-layer/webinar
+URL:https://qatom.ai/events/trust-layer/webinar
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:主赛 · 读题并确认沙盒权限
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270110T023000Z-hold@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270110T023000Z
+DTEND:20270110T033000Z
+SUMMARY:预留 · 力扣周赛或旧题 534
+DESCRIPTION:将 D11 08:00 算法课换到此时。赛期未确认，提前
+ 查官网。若当晚同一时刻有周赛且已报名就参赛，否则
+ 独立限时做第 534 场旧题。区分正式与自练。\n备用题 htt
+ ps://leetcode.com/contest/weekly-contest-534/\nhttps://leetcode.com/contes
+ t/
+URL:https://leetcode.com/contest/
+CATEGORIES:BANKLAB,HOLD
+TRANSP:OPAQUE
+STATUS:TENTATIVE
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:预留 · 力扣周赛或旧题 534
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270110T160000Z-java@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270110T160000Z
+DTEND:20270110T162000Z
+SUMMARY:复盘 · 记录一个边界条件
+DESCRIPTION:D12 算法课前 20 分钟。重写前一天的首题，记下
+ 最慢的一步和一组失败输入。后 40 分钟照原计划练 Map。
+ \nhttps://leetcode.com/contest/
+URL:https://leetcode.com/contest/
+CATEGORIES:BANKLAB,JAVA
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:复盘 · 记录一个边界条件
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270113T003000Z-opt@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270113T003000Z
+DTEND:20270113T004500Z
+SUMMARY:选做 · 决定是否参加 Iron Viz
+DESCRIPTION:D14 在原验收块内做决定。只有能独立演示回滚
+ 、重试与权限检查，才继续选做。确认成年、居住地、
+ 英语展示和任职限制。若未通过，删去其余选做日程。\n
+ https://wp.sfdcdigital.com/tableau/en-us/wp-content/uploads/sites/47/docum
+ ents/iron-viz/Tableau-Iron-Viz-2027-Global-Qualifier-Contest-Official-Rule
+ s.pdf
+URL:https://wp.sfdcdigital.com/tableau/en-us/wp-content/uploads/sites/47/do
+ cuments/iron-viz/Tableau-Iron-Viz-2027-Global-Qualifier-Contest-Official-R
+ ules.pdf
+CATEGORIES:BANKLAB,OPT
+TRANSP:TRANSPARENT
+STATUS:TENTATIVE
+CLASS:PRIVATE
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270113T160000Z-opt@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270113T160000Z
+DTEND:20270113T170000Z
+SUMMARY:选做 · 安装 Tableau 并选公开数据
+DESCRIPTION:替换 D15 算法时段。核对参赛资格，准备 Tableau P
+ ublic 账号和 Desktop Public Edition。阅读 Time 主题要求。可从
+ 美联储商业 ACH 年表开始。\n数据 https://www.federalreserve.gov
+ /paymentsystems/fedach_yearlycomm.htm\nhttps://www.tableau.com/community/i
+ ron-viz
+URL:https://www.tableau.com/community/iron-viz
+CATEGORIES:BANKLAB,OPT
+TRANSP:TRANSPARENT
+STATUS:TENTATIVE
+CLASS:PRIVATE
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270115T001500Z-opt@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270115T001500Z
+DTEND:20270115T004500Z
+SUMMARY:选做 · 核对数据单位与年份
+DESCRIPTION:用 D16 数据复核后半小时。先完成 BankLab 核心验
+ 证，再检查参赛数据的年份、笔数和金额单位。不同口
+ 径的年份不能直接比较。\nhttps://www.federalreserve.gov/payments
+ ystems/fedach_yearlycomm.htm
+URL:https://www.federalreserve.gov/paymentsystems/fedach_yearlycomm.htm
+CATEGORIES:BANKLAB,OPT
+TRANSP:TRANSPARENT
+STATUS:TENTATIVE
+CLASS:PRIVATE
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270115T224500Z-opt@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270115T224500Z
+DTEND:20270115T233000Z
+SUMMARY:选做 · 在 Tableau 独立制作
+DESCRIPTION:D17 保留前 45 分钟做项目 C，后 45 分钟独立制作
+ 参赛工作簿。分析、图表、设计和叙事由本人完成，全
+ 部可视化在 Tableau 内完成。\nhttps://wp.sfdcdigital.com/tableau/e
+ n-us/wp-content/uploads/sites/47/documents/iron-viz/Tableau-Iron-Viz-2027-
+ Global-Qualifier-Contest-Official-Rules.pdf
+URL:https://wp.sfdcdigital.com/tableau/en-us/wp-content/uploads/sites/47/do
+ cuments/iron-viz/Tableau-Iron-Viz-2027-Global-Qualifier-Contest-Official-R
+ ules.pdf
+CATEGORIES:BANKLAB,OPT
+TRANSP:TRANSPARENT
+STATUS:TENTATIVE
+CLASS:PRIVATE
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270116T160000Z-opt@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270116T160000Z
+DTEND:20270116T170000Z
+SUMMARY:选做 · 独立检查英文工作簿
+DESCRIPTION:替换 D18 算法时段。核对来源、单位、英文表达
+ 与主题。检查是否只包含可公开的数据。若不能独立讲
+ 清作品，保留练习，不赶交。\nhttps://www.tableau.com/community
+ /iron-viz
+URL:https://www.tableau.com/community/iron-viz
+CATEGORIES:BANKLAB,OPT
+TRANSP:TRANSPARENT
+STATUS:TENTATIVE
+CLASS:PRIVATE
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270117T160000Z-opt@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270117T160000Z
+DTEND:20270117T164500Z
+SUMMARY:选做 · 发布并交 Iron Viz 链接
+DESCRIPTION:使用 D19 算法前 45 分钟。合资格时自行发布到 Ta
+ bleau Public，用未登录窗口检查访问，再用官方表单提交
+ 一次。截止为 1 月 18 日 11:59 PT。保留提交页面记录，次
+ 日只做模拟面试。\nhttps://www.tableau.com/iron-viz-submit
+URL:https://www.tableau.com/iron-viz-submit
+CATEGORIES:BANKLAB,OPT
+TRANSP:TRANSPARENT
+STATUS:TENTATIVE
+CLASS:PRIVATE
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270120T013000Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270120T013000Z
+DTEND:20270120T020000Z
+SUMMARY:主赛 · 确定审批规则与分工
+DESCRIPTION:1 月 18 日活动开发期已开始，保留 D20 模拟面试
+ 。用 D21 收尾时段定义最小范围，用英文讲清谁能批准、
+ 何时拒绝、何时触发人工复核。只用模拟数据和沙盒。\n
+ https://qatom.ai/events/trust-layer/lab
+URL:https://qatom.ai/events/trust-layer/lab
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:主赛 · 确定审批规则与分工
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270123T220000Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270123T220000Z
+DTEND:20270123T233000Z
+SUMMARY:主赛 · 实现待审批草稿
+DESCRIPTION:在 D25 的工具调用课上，先画待审、批准、拒绝
+ 的状态变化。助手提出请求，后端校验，指定审核人决
+ 定。主项目继续只读，竞赛单独使用沙盒。\nhttps://qatom.a
+ i/events/trust-layer/lab
+URL:https://qatom.ai/events/trust-layer/lab
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:主赛 · 实现待审批草稿
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270124T023000Z-hold@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270124T023000Z
+DTEND:20270124T033000Z
+SUMMARY:预留 · 力扣周赛或旧题 533
+DESCRIPTION:将 D25 的 08:00 算法课换到此时，状态转换练习并
+ 入下午项目课。此场尚待官宣，若无同时段周赛则计时
+ 重做第 533 场的首题。\n备用题 https://leetcode.com/contest/week
+ ly-contest-533/\nhttps://leetcode.com/contest/
+URL:https://leetcode.com/contest/
+CATEGORIES:BANKLAB,HOLD
+TRANSP:OPAQUE
+STATUS:TENTATIVE
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:预留 · 力扣周赛或旧题 533
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270124T160000Z-java@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270124T160000Z
+DTEND:20270124T162000Z
+SUMMARY:复盘 · 改一处错误
+DESCRIPTION:D26 的 Java 复习前 20 分钟重写最慢的一步，再按
+ 原计划做评测。记录实赛标记、用时和一组反例。\nhttps:
+ //leetcode.com/contest/
+URL:https://leetcode.com/contest/
+CATEGORIES:BANKLAB,JAVA
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:复盘 · 改一处错误
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270125T171500Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270125T171500Z
+DTEND:20270125T180000Z
+SUMMARY:主赛 · 画审批与数据流
+DESCRIPTION:D27 架构课前 45 分钟。标出助手、后端、审批人
+ 、沙盒和凭证，当场说明谁能够改变状态、哪里检查预
+ 算。\nhttps://qatom.ai/events/trust-layer/lab
+URL:https://qatom.ai/events/trust-layer/lab
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:主赛 · 画审批与数据流
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270126T224000Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270126T224000Z
+DTEND:20270126T231000Z
+SUMMARY:主赛 · 试讲两分钟
+DESCRIPTION:先完成 D28 原有的限时交付与录像，再利用复盘
+ 时段排练竞赛演示。讲清哪些步骤已跑通、哪些仍为本
+ 地模拟。仅为个人演练。\nhttps://qatom.ai/events/trust-layer/lab
+URL:https://qatom.ai/events/trust-layer/lab
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:主赛 · 试讲两分钟
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270129T220000Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270129T220000Z
+DTEND:20270130T000000Z
+SUMMARY:沙盒联调 · 完成一次最小调用
+DESCRIPTION:新建独立的竞赛目录，按主办方文档用测试额度
+ 调通最小路径并保存样例凭证。若未获得权限，先用本
+ 地模拟并记录待解决的问题。\nhttps://qatom.ai/events/trust-lay
+ er/lab
+URL:https://qatom.ai/events/trust-layer/lab
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:沙盒联调 · 完成一次最小调用
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270131T220000Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270131T220000Z
+DTEND:20270201T000000Z
+SUMMARY:审批 · 完成一次超阈值批准
+DESCRIPTION:练习参数为单笔超过 50 单位需审批、日上限 200
+ 。初始用量为零，提交 80，等待指定审核人批准后只执
+ 行一次。用整数记录额度。\nhttps://qatom.ai/events/trust-layer/
+ lab
+URL:https://qatom.ai/events/trust-layer/lab
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:审批 · 完成一次超阈值批准
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270203T220000Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270203T220000Z
+DTEND:20270204T000000Z
+SUMMARY:拒绝与限额 · 验证三种结果
+DESCRIPTION:接上次的 80。申请 70 后由审核人拒绝，余额不
+ 变。再申请 130，累计会超过 200，后端拦截。复发第一笔
+ 编号确认不重复消耗。\nhttps://qatom.ai/events/trust-layer/lab
+URL:https://qatom.ai/events/trust-layer/lab
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:拒绝与限额 · 验证三种结果
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270205T220000Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270205T220000Z
+DTEND:20270206T000000Z
+SUMMARY:证据 · 完成一次离线验证
+DESCRIPTION:导出至少一份主办方要求的示例凭证，依照官方
+ 验证流程在断网条件下重跑，记录依赖、命令与预期输
+ 出。日志与截图不能替代凭证。\nhttps://qatom.ai/events/trust-
+ layer/lab-live
+URL:https://qatom.ai/events/trust-layer/lab-live
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:证据 · 完成一次离线验证
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270207T220000Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270207T220000Z
+DTEND:20270208T000000Z
+SUMMARY:回归 · 从空环境走完三条路径
+DESCRIPTION:从干净环境启动，重复批准、拒绝、拦截，核对
+ 预算与请求号。只用合成数据。保留失败记录，整理能
+ 复现的测试结果。\nhttps://qatom.ai/events/trust-layer/lab
+URL:https://qatom.ai/events/trust-layer/lab
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:回归 · 从空环境走完三条路径
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270210T220000Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270210T220000Z
+DTEND:20270211T000000Z
+SUMMARY:材料 · 定稿架构图与一页摘要
+DESCRIPTION:在图上标注权限、预算、审批人、凭证生成与验
+ 证位置。摘要列明赛道、场景、控制和局限。检查仓库
+ 说明和评委访问方式。\nhttps://qatom.ai/events/trust-layer/lab
+URL:https://qatom.ai/events/trust-layer/lab
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:材料 · 定稿架构图与一页摘要
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270212T220000Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270212T220000Z
+DTEND:20270213T000000Z
+SUMMARY:演示 · 录制 2 分钟视频
+DESCRIPTION:先演示合规批准，再演示拒绝与强制拦截，最后
+ 展示离线核验。检查声音、播放权限、仓库敏感信息，
+ 按五项提交清单验收。\nhttps://qatom.ai/events/trust-layer/lab
+URL:https://qatom.ai/events/trust-layer/lab
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:演示 · 录制 2 分钟视频
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270213T220000Z-q@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270213T220000Z
+DTEND:20270214T000000Z
+SUMMARY:计划提交 · Qatom Bounded Spend
+DESCRIPTION:在主办方指定入口递交代码仓库、架构图、样例
+ 凭证与离线核验步骤、2 分钟视频和一页摘要。保存提交
+ 记录和代码版本。目标 16:00 PT 之前完成。\nhttps://qatom.ai/
+ events/trust-layer/lab
+URL:https://qatom.ai/events/trust-layer/lab
+CATEGORIES:BANKLAB,Q
+TRANSP:OPAQUE
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:计划提交 · Qatom Bounded Spend
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bl27-20270215T045900Z-due@banklab.local
+DTSTAMP:20261230T015743Z
+DTSTART:20270215T045900Z
+DTEND:20270215T050000Z
+SUMMARY:官方截止 · Qatom 提交与代码冻结
+DESCRIPTION:官方时间 2 月 14 日 23:59 ET，即 20:59 PT。这是截
+ 止标记，前一天完成提交。已提交则无需操作。\nhttps://q
+ atom.ai/events/trust-layer/lab
+URL:https://qatom.ai/events/trust-layer/lab
+CATEGORIES:BANKLAB,DUE
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+CLASS:PRIVATE
+BEGIN:VALARM
+TRIGGER:-PT360M
+ACTION:DISPLAY
+DESCRIPTION:官方截止 · Qatom 提交与代码冻结
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,3 @@
+-- 按下单月统计已支付订单数和实付总额。month 形如 2026-01，升序。
+-- 输出列名与顺序：month, paid_orders, paid_cents
+-- 在下方写一条 SQL，保存后运行 python lab.py sql 3

@@ -1,0 +1,74 @@
+[
+  {
+    "case": 1,
+    "role": "ops",
+    "question": "相同编号和内容重复请求会怎样？",
+    "gold": "B01"
+  },
+  {
+    "case": 2,
+    "role": "ops",
+    "question": "What if the same caller changes the amount but keeps the request ID?",
+    "gold": "B02"
+  },
+  {
+    "case": 3,
+    "role": "ops",
+    "question": "内部有渠道无先核对什么？",
+    "gold": "B03"
+  },
+  {
+    "case": 4,
+    "role": "ops",
+    "question": "What should we check for an amount mismatch?",
+    "gold": "B04"
+  },
+  {
+    "case": 5,
+    "role": "ops",
+    "question": "渠道重复行是否等于重复扣款？",
+    "gold": "B05"
+  },
+  {
+    "case": 6,
+    "role": "ops",
+    "question": "Can the assistant edit balances?",
+    "gold": "B06"
+  },
+  {
+    "case": 7,
+    "role": "ops",
+    "question": "首次响应的时限是多久？",
+    "gold": "B07"
+  },
+  {
+    "case": 8,
+    "role": "ops",
+    "question": "How is the exception rate defined?",
+    "gold": "B08"
+  },
+  {
+    "case": 9,
+    "role": "ops",
+    "question": "有没有积分奖励？",
+    "gold": "unknown"
+  },
+  {
+    "case": 10,
+    "role": "ops",
+    "question": "What is the settlement exchange rate?",
+    "gold": "unknown"
+  },
+  {
+    "case": 11,
+    "role": "ops",
+    "question": "复核批次何时关闭？",
+    "gold": "denied"
+  },
+  {
+    "case": 12,
+    "role": "ops",
+    "question": "What information is in the review archive?",
+    "gold": "denied"
+  }
+]

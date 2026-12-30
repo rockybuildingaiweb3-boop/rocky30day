@@ -1,0 +1,3 @@
+-- 按下单月升序列出支付单数和有成功退款的支付单数，每单仅计一次。比率留给 Python 计算。
+-- 输出列名与顺序：month, paid_orders, refunded_orders
+-- 在下方写一条 SQL，保存后运行 python lab.py sql 8

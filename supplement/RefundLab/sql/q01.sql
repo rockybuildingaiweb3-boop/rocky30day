@@ -1,0 +1,3 @@
+-- 筛选已支付的订单，按订单号升序取前三行。
+-- 输出列名与顺序：order_id, amount_cents
+-- 在下方写一条 SQL，保存后运行 python lab.py sql 1

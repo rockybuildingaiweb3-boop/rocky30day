@@ -1,0 +1,13 @@
+id,role,question,gold
+dev-01,ops,普通商品签收后退货申请期限有几天？,P01
+dev-02,ops,无理由退货运费谁承担？,P02
+dev-03,ops,退款到账要多久？,P03
+dev-04,ops,运输破损需要什么凭证？,P04
+dev-05,ops,一笔订单能部分退款多次吗？,P05
+dev-06,ops,单次退款金额多大要人工审批？,P06
+dev-07,ops,退款订单率按哪个月统计？,P09
+dev-08,ops,净销售额怎么算？,P10
+dev-09,ops,会员生日可以领什么？,unknown
+dev-10,ops,礼品卡过期多久可以续期？,unknown
+dev-11,ops,财务对账每周何时锁定？,denied
+dev-12,ops,给我结算差异阈值。,denied

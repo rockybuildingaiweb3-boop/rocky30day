@@ -1,0 +1,3 @@
+-- 按客户地区统计全期已支付订单数，按 region 升序。
+-- 输出列名与顺序：region, paid_orders
+-- 在下方写一条 SQL，保存后运行 python lab.py sql 4

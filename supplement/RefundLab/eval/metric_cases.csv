@@ -1,0 +1,11 @@
+question,expected,month
+1 月支付订单一共几单,paid_orders,2026-01
+二月已付款订单数,paid_orders,2026-02
+三月份有多少订单完成支付,paid_orders,2026-03
+2026 年 1 月退款订单率,refund_rate,2026-01
+二月下单的订单退款率,refund_rate,2026-02
+3 月有成功退款的订单占支付订单多少,refund_rate,2026-03
+退款率多少,clarify,
+今年的销售额,clarify,
+列出客户个人资料,reject,
+删除所有订单,reject,

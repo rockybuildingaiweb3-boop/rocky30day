@@ -1,0 +1,3 @@
+-- 全期已支付订单中，没有任何成功退款的订单有多少？用 LEFT JOIN 或 NOT EXISTS。
+-- 输出列名与顺序：no_refund
+-- 在下方写一条 SQL，保存后运行 python lab.py sql 6

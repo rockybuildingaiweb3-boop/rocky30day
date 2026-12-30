@@ -1,0 +1,1 @@
+case_id,split,mode,role,expected,actual,top3,correct_citation,claims_supported,refusal_ok,latency_ms,input_tokens,output_tokens,pass,notes

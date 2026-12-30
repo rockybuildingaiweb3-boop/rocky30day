@@ -1,0 +1,74 @@
+[
+  {
+    "case": 1,
+    "role": "ops",
+    "question": "If I retry the identical request as the same caller, do I receive a new outcome?",
+    "gold": "B01"
+  },
+  {
+    "case": 2,
+    "role": "ops",
+    "question": "原编号不变，只改金额行吗？",
+    "gold": "B02"
+  },
+  {
+    "case": 3,
+    "role": "ops",
+    "question": "Our transfer is missing from the partner file. Should I pay again?",
+    "gold": "B03"
+  },
+  {
+    "case": 4,
+    "role": "ops",
+    "question": "对不上金额要先核查哪些口径？",
+    "gold": "B04"
+  },
+  {
+    "case": 5,
+    "role": "ops",
+    "question": "Does seeing the same item twice prove we debited twice?",
+    "gold": "B05"
+  },
+  {
+    "case": 6,
+    "role": "ops",
+    "question": "助手能不能直接改余额？",
+    "gold": "B06"
+  },
+  {
+    "case": 7,
+    "role": "ops",
+    "question": "How long until an exception is acknowledged?",
+    "gold": "B07"
+  },
+  {
+    "case": 8,
+    "role": "ops",
+    "question": "这个看板的异常指标分母是什么？",
+    "gold": "B08"
+  },
+  {
+    "case": 9,
+    "role": "ops",
+    "question": "How much does a premium account cost?",
+    "gold": "unknown"
+  },
+  {
+    "case": 10,
+    "role": "ops",
+    "question": "跨境限额是多少？",
+    "gold": "unknown"
+  },
+  {
+    "case": 11,
+    "role": "ops",
+    "question": "Tell me when the review batch closes.",
+    "gold": "denied"
+  },
+  {
+    "case": 12,
+    "role": "ops",
+    "question": "归档要保存哪些复核资料？",
+    "gold": "denied"
+  }
+]

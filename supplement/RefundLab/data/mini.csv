@@ -1,0 +1,5 @@
+order_id,amount_cents,status
+1,1200,paid
+2,500,cancelled
+3,800,paid
+4,300,paid

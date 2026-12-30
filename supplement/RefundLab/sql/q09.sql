@@ -1,0 +1,3 @@
+-- 按下单月升序列出支付金额和相对上月的变化额（美分）。用 LAG，首月变化额为 NULL。
+-- 输出列名与顺序：month, paid_cents, delta_cents
+-- 在下方写一条 SQL，保存后运行 python lab.py sql 9

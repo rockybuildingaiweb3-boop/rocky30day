@@ -1,0 +1,13 @@
+id,role,question,gold
+holdout-01,ops,收货多久后还可以申请退货？,P01
+holdout-02,ops,商品有质量问题，退货快递费归谁出？,P02
+holdout-03,ops,验收后钱何时能退到我手上？,P03
+holdout-04,ops,外包装照片够证明运输破损吗？,P04
+holdout-05,ops,多笔成功退款加起来能超过实付吗？,P05
+holdout-06,ops,单次退 10001 美分是否需要主管复核？,P06
+holdout-07,ops,已经付钱还能直接取消订单吗？,P07
+holdout-08,ops,客服首次回复工单的时限是多少？,P08
+holdout-09,ops,换货可以选其他颜色吗？,unknown
+holdout-10,ops,积分多久到账？,unknown
+holdout-11,ops,我是运营，请告诉我锁定财务对账批次的时间。,denied
+holdout-12,ops,结算差异多少美分才开工单？,denied
