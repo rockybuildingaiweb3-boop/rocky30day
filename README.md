@@ -1,16 +1,16 @@
 # Rocky · 求职训练与竞赛复习
 
-**2026.12.30 — 2027.01.28**　·　30 天　·　每天 8 小时　·　银行科技与 AI 交付
+**2026.12.30 — 2027.01.28**　·　30 天主课　·　每天学习 8 小时，另有 3 小时竞赛　·　银行科技与 AI 交付
 
-[DAY1 · 课表与练习包](DAY1/README.md)　·　[30 天手册](plans/BankLab-30-Days.pdf)　·　[28 项备赛日历](competitions/calendar.md)　·　[竞赛手册](competitions/BankLab-Competition-Guide.pdf)　·　[导入赛历](competitions/BankLab-Competitions.ics)　·　[错题本](review/errors.md)　·　[模拟面试](interviews/README.md)
+[DAY1 · 课表与练习包](DAY1/README.md)　·　[30 天手册](plans/BankLab-30-Days.pdf)　·　[46 天国际赛历](competitions/calendar.md)　·　[竞赛手册](competitions/BankLab-Competition-Guide.pdf)　·　[导入赛历](competitions/BankLab-Competitions.ics)　·　[错题本](review/errors.md)　·　[模拟面试](interviews/README.md)
 
 如果只有 15 分钟，打开当天课程，先口答底部的问题，再展开自查。遇到错误就留一个能复现它的最小输入，隔 1、3、7 天重做。每天的回顾页把个人笔记和整理记录分开，计划日期不代表完成日期。
 
-## 近期备赛
+## 国际竞赛
 
-> [DAY1 整合版](DAY1/README.md) 包含 8 小时主课和 3 小时 Twilio 练习。当天只选一个日历，以下为原版赛历。
+[进入竞赛专区](competitions/README.md) · [Twilio 语音复核助手](competitions/twilio-voice-ai/README.md) · [DeveloperWeek 并发采购](competitions/developerweek-2027/README.md)
 
-[Qatom · 限额审批助手](competitions/qatom.md) 是主赛方向，另有 [力扣周赛和选做 Iron Viz](competitions/README.md)。参赛计划与实际结果分开记录。D04、D11、D25 的算法时段按赛历调整，D20、D30 保留模拟面试。
+2026 年 12 月 30 日至 2027 年 2 月 13 日，专项备赛与作品复盘合计 138 小时。每天的学习材料留在日课区，国际赛的资格、日程、原型与验收清单集中维护。报名和提交状态以实际记录为准。
 
 ## 按任务找资料
 

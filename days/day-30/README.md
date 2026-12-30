@@ -10,8 +10,6 @@
 
 用前 10 分钟合上资料，重答这些日期的自测题。[D29 · 咨询案例与英文申请材料](../../days/day-29/README.md) · [D27 · 客户现场与云部署演练](../../days/day-27/README.md) · [D23 · 让不同说法找到同一条款](../../days/day-23/README.md)
 
-**[备赛提醒](../../competitions/README.md)**　主赛正式截止日在课程后，检查后续进度与内部交付日。
-
 ## 今日安排
 
 | 太平洋时间 | 动手任务 |
@@ -23,7 +21,7 @@
 | 15:45–16:45 | 为最匹配的两个岗位各写一段匹配说明，记录真实差距。 |
 | 17:00–18:00 | 用英文复盘本月，选择接下来四周的一个主攻缺口。 |
 
-**练习**　[限时交付](../../competitions/hackathon.md) · [模拟面试](../../interviews/README.md)
+**练习**　[限时交付](../day-28/delivery.md) · [模拟面试](../../interviews/README.md)
 
 **阅读**　[面试方法](https://www.mckinsey.com/careers/interviewing) · [Google 技术写作](https://developers.google.com/tech-writing/one)
 

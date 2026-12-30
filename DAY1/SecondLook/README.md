@@ -1,6 +1,6 @@
 # Second Look · 来电者改口之后
 
-[返回 DAY1](../README.md) · [起步程序](SecondLook.java) · [运行示例](sample.txt) · [测试对照](tests.txt) · [项目设计](BUILD.md) · [12 条电话脚本](CALLS.md)
+[返回 DAY1](../README.md) · [起步程序](../../competitions/twilio-voice-ai/SecondLook.java) · [运行示例](../../competitions/twilio-voice-ai/sample.txt) · [测试对照](../../competitions/twilio-voice-ai/tests.txt) · [项目设计](../../competitions/twilio-voice-ai/BUILD.md) · [12 条电话脚本](../../competitions/twilio-voice-ai/CALLS.md)
 
 **DAY1 用 35 分钟验证一件事。** 当来电人打断旧问题时，即使之前说的“同意”晚到，也不能创建复核单。此处是 Twilio 赛道的离线教学样例，无需账号、话费、模型或数据库。
 
@@ -8,10 +8,10 @@
 
 ## 19:25　先看演示，再跑检查
 
-从仓库根目录运行，若已在 DAY1 目录则先执行 `cd SecondLook`，跳过第一行。
+代码和测试统一放在 [Twilio 项目目录](../../competitions/twilio-voice-ai/README.md)。从仓库根目录执行下方命令。若当前位于 DAY1，先执行 `cd ..`。
 
 ```sh
-cd DAY1/SecondLook
+cd competitions/twilio-voice-ai
 java -version
 java SecondLook.java
 java SecondLook.java test

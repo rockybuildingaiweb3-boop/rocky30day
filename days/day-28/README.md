@@ -10,10 +10,6 @@
 
 用前 10 分钟合上资料，重答这些日期的自测题。[D27 · 客户现场与云部署演练](../../days/day-27/README.md) · [D25 · 工具调用与人工审核](../../days/day-25/README.md) · [D21 · 周复盘 03 · 只修已有问题](../../days/day-21/README.md)
 
-**[备赛提醒](../../competitions/calendar.md) · 14:40–15:10　主赛 · 试讲两分钟**
-
-先完成 D28 原有的限时交付与录像，再利用复盘时段排练竞赛演示。讲清哪些步骤已跑通、哪些仍为本地模拟。仅为个人演练。
-
 ## 今日安排
 
 | 太平洋时间 | 动手任务 |
@@ -25,7 +21,7 @@
 | 15:45–16:45 | 整理提交记录、复现说明与可展示截图，余时缓冲。 |
 | 17:00–18:00 | 模拟客户质疑。英文回答取舍和未完成项，回听并修订。 |
 
-**练习**　[限时交付](../../competitions/hackathon.md) · [模拟面试](../../interviews/README.md)
+**练习**　[限时交付](../day-28/delivery.md) · [模拟面试](../../interviews/README.md)
 
 **阅读**　[React 入门](https://react.dev/learn) · [Bain 案例练习](https://www.bain.com/careers/hiring-process/case-interview/)
 

@@ -10,8 +10,6 @@
 
 用前 10 分钟合上资料，重答这些日期的自测题。[D28 · 周复盘 04 · 限时交付](../../days/day-28/README.md) · [D26 · 评测和故障演练](../../days/day-26/README.md) · [D22 · 项目 A · 双语制度问答](../../days/day-22/README.md)
 
-**[备赛提醒](../../competitions/README.md)**　Qatom Lab Live 09:00 为选做，若与案例练习重叠，先保留案例演示。
-
 ## 今日安排
 
 | 太平洋时间 | 动手任务 |
@@ -23,7 +21,7 @@
 | 15:45–16:45 | 核对目标岗位的地区、届别、资格与截止日，记录岗位原链接。 |
 | 17:00–18:00 | 完成 5 分钟英文提案，练团队分歧、失败、主动性三段 STAR。 |
 
-**练习**　[限时交付](../../competitions/hackathon.md) · [模拟面试](../../interviews/README.md)
+**练习**　[限时交付](../day-28/delivery.md) · [模拟面试](../../interviews/README.md)
 
 **阅读**　[Bain 案例练习](https://www.bain.com/careers/hiring-process/case-interview/) · [Google 技术写作](https://developers.google.com/tech-writing/one)
 

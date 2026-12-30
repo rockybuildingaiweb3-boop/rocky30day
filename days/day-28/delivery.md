@@ -1,8 +1,8 @@
 # D28 · 120 分钟交付训练
 
-[回到 D28](../days/day-28/README.md) · [赛后复盘](retrospective.md)
+[回到 D28](README.md) · [赛后复盘](../../competitions/retrospective.md)
 
-任务是为运营人员添加一个只读异常筛选与汇总界面。用 [模拟请求](../labs/BankLab/C/operations.csv)，不连接任何客户系统。
+任务是为运营人员添加一个只读异常筛选与汇总界面。用 [模拟请求](../../labs/BankLab/C/operations.csv)，不连接任何客户系统。
 
 | 时间 | 交付 |
 |---|---|

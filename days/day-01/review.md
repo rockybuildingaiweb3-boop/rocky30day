@@ -37,5 +37,5 @@
 
 **复习安排**　12 月 31 日 [D02](../day-02/README.md) 补状态字段，1 月 2 日 [D04](../day-04/README.md) 和 1 月 6 日 [D08](../day-08/README.md) 闭卷重答。
 
-**竞赛**　按 [日历](../../competitions/calendar.md) 核对 Qatom 和周赛规则。下一项是 1 月 1 日的数组判重热身。
+**竞赛**　按 [国际赛历](../../competitions/calendar.md) 核对 Twilio 的拨测与费用条件，排练一次改口。模拟结果与真实通话记录分开。
 <!-- archive:end -->

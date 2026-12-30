@@ -10,10 +10,6 @@
 
 用前 10 分钟合上资料，重答这些日期的自测题。[D14 · 周复盘 02 · 从干净环境重跑](../../days/day-14/README.md) · [D12 · 重试与并发](../../days/day-12/README.md) · [D08 · 启动 Spring Boot 服务](../../days/day-08/README.md)
 
-**[备赛提醒](../../competitions/calendar.md) · 08:00–09:00　选做 · 安装 Tableau 并选公开数据**
-
-替换 D15 算法时段。核对参赛资格，准备 Tableau Public 账号和 Desktop Public Edition。阅读 Time 主题要求。可从美联储商业 ACH 年表开始。
-
 ## 今日安排
 
 | 太平洋时间 | 动手任务 |

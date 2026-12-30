@@ -144,8 +144,4 @@ git log -1 --oneline
 ## 下一个节点
 
 - 12 月 31 日先闭卷重做 350 分依次扣 0、350、1。写清余额和状态。之后把语音助手的更正、确认、取消分别写成状态。
-- 第一周争取打通一次测试电话，核实能否持续开放到评审结束。条件未解决时，把 [Qatom Bounded Spend](https://qatom.ai/events/trust-layer/lab) 作为备选。算法仍用白天的训练时间，Iron Viz 暂缓。
-- Twilio 的内部目标是 2027 年 1 月 23 日完成可评测版本，官方截止为 1 月 25 日 17:00 PT。
-- [DeveloperWeek 2027](https://developerweek-2027-hackathon.devpost.com/) 拟做并发预算控制。赛前确认报名，按[赛程](https://developerweek-2027-hackathon.devpost.com/details/dates)于 1 月 25 日 10:00 PT 开赛后另起项目，2 月 11 日 10:00 PT 截止。届时用两个同时到达的请求演示总额不会超限。首日只留题意。
-
-以上均为备赛计划，时间以主办方近期开列的太平洋时间为准。
+- 第一周争取打通一次测试电话，核实费用和评审期可用性。后续赛程、官方链接与交付清单统一查看[国际竞赛专区](../competitions/README.md)。

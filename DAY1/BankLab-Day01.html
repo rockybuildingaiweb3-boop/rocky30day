@@ -147,7 +147,7 @@ git log -1 --oneline</pre>
 <details><summary>为什么要记录轮次？</summary><p>第一次查询记成第 1 轮，改口后变成第 2 轮。结果返回时，只有发起查询的轮次等于当前轮次、且本轮已确认，才可以播报。取消同样会让旧查询失效。真实通话还需要测识别准确性、打断和延迟。</p></details>
 </section>
 <section id="secondlook"><div class="meta rust">19:25 – 20:00　/　SECOND LOOK</div><h2>改口后，旧的同意还有效吗？</h2>
-<p>换用另一组虚构账单。三笔同额记录中 B 待入账，A、C 已入账。进入 DAY1 下的 SecondLook 文件夹，先运行本地样例和测试。</p>
+<p>换用另一组虚构账单。三笔同额记录中 B 待入账，A、C 已入账。从仓库根目录进入 competitions/twilio-voice-ai 文件夹，先运行本地样例和测试。</p>
 <pre>java SecondLook.java
 java SecondLook.java test
 java SecondLook.java play</pre>
@@ -175,9 +175,9 @@ exit</pre>
 <div class="actions"><button id="export">导出本地复盘 .md</button><a href="#plan">回到日程 ↑</a></div>
 <p class="note">勾选和练习只保存在本机浏览器可用的存储空间。导出后请检查内容，个人录音、账号和任何报名材料都留在本地。晚间归档无法自动读取你的下载目录。</p>
 <h3>明早先做什么</h3><p>12 月 31 日，闭卷用 10 分钟推演余额 350 美分，依次扣 0、350、1。分别写处理状态和余额。1 月 2 日和 1 月 6 日再测一次。</p>
-<details><summary>之后的竞赛顺序与时间点</summary><p>第一周验证 Twilio 拨测和成本。1 月 23 日争取完成可演示版本，<a href="https://twilio.devpost.com/rules">官方截止</a>为 2027 年 1 月 25 日 17:00 PT。若技术或费用无法解决，再考虑 <a href="https://qatom.ai/events/trust-layer/lab">Qatom</a>。力扣留在算法课，Iron Viz 暂缓。</p><p><a href="https://developerweek-2027-hackathon.devpost.com/">DeveloperWeek 2027</a> 拟做并发预算控制。赛前核对报名，<a href="https://developerweek-2027-hackathon.devpost.com/details/dates">1 月 25 日 10:00 PT 开赛后</a>另起项目，2 月 11 日 10:00 PT 截止。演示两个助手各自申请合理金额、合计超限时如何阻止超支和重复执行。</p></details>
+<details><summary>之后的竞赛顺序与时间点</summary><p>第一周验证 Twilio 拨测和成本。1 月 23 日争取完成可演示版本，<a href="https://twilio.devpost.com/rules">官方截止</a>为 2027 年 1 月 25 日 17:00 PT。参赛条件、作品和材料见<a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/tree/main/competitions">国际竞赛专区</a>。</p><p><a href="https://developerweek-2027-hackathon.devpost.com/">DeveloperWeek 2027</a> 拟做并发预算控制。赛前核对报名，<a href="https://developerweek-2027-hackathon.devpost.com/details/dates">1 月 25 日 10:00 PT 开赛后</a>另起项目，2 月 11 日 10:00 PT 截止。演示两个助手各自申请合理金额、合计超限时如何阻止超支和重复执行。</p></details>
 </section>
-</main><footer>BankLab　/　Day 01　·　练习材料与计划，未代为报名或交赛。<br>如果旧版竞赛日历已导入，今天 17:40 的 Qatom 提醒请跳过。仓库保留原版课表，今日时段以本页为准。</footer>
+</main><footer>BankLab　/　Day 01　·　练习材料与计划，未代为报名或交赛。<br>首日练习与竞赛日历共用五个项目时段，导入后请勿重复计算。</footer>
 <script>
 'use strict';
 const $ = id=>document.getElementById(id), all = s=>Array.from(document.querySelectorAll(s));
