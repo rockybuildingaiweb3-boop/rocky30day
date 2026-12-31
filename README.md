@@ -2,7 +2,7 @@
 
 **2026.12.30 — 2027.01.28**　·　30 天主课　·　每天学习 8 小时，另有 3 小时竞赛　·　银行科技与 AI 交付
 
-[DAY1 · 课表与练习包](DAY1/README.md)　·　[30 天手册](plans/BankLab-30-Days.pdf)　·　[46 天国际赛历](competitions/calendar.md)　·　[竞赛手册](competitions/BankLab-Competition-Guide.pdf)　·　[导入赛历](competitions/BankLab-Competitions.ics)　·　[错题本](review/errors.md)　·　[模拟面试](interviews/README.md)
+[DAY1 · 课表与练习包](DAY1/README.md)　·　[DAY2 · 扣款判断与语音复核](DAY2/README.md)　·　[30 天手册](plans/BankLab-30-Days.pdf)　·　[46 天国际赛历](competitions/calendar.md)　·　[竞赛手册](competitions/BankLab-Competition-Guide.pdf)　·　[导入赛历](competitions/BankLab-Competitions.ics)　·　[错题本](review/errors.md)　·　[模拟面试](interviews/README.md)
 
 如果只有 15 分钟，打开当天课程，先口答底部的问题，再展开自查。遇到错误就留一个能复现它的最小输入，隔 1、3、7 天重做。每天的回顾页把个人笔记和整理记录分开，计划日期不代表完成日期。
 
@@ -29,7 +29,7 @@
 | 日期 | 课程与复习卡 | 笔记 |
 |---|---|---|
 | 2026-12-30 | [DAY1 · 第一笔模拟扣款与双语来电](DAY1/README.md) | [回顾](days/day-01/review.md) |
-| 2026-12-31 | [D02 · 让代码告诉你拒绝原因](days/day-02/README.md) | [回顾](days/day-02/review.md) |
+| 2026-12-31 | [DAY2 · 让代码告诉你拒绝原因](DAY2/README.md) | [回顾](days/day-02/review.md) |
 | 2027-01-01 | [D03 · 从一笔扣款到两边记账](days/day-03/README.md) | [回顾](days/day-03/review.md) |
 | 2027-01-02 | [D04 · 给重复请求一个明确结果](days/day-04/README.md) | [回顾](days/day-04/review.md) |
 | 2027-01-03 | [D05 · 查出多算的金额](days/day-05/README.md) | [回顾](days/day-05/review.md) |

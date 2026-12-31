@@ -6,6 +6,8 @@
 
 > 过关标准　状态和金额分别核对，测试包含恰好扣完。
 
+[DAY2 完整时间表](../../DAY2/README.md) · [逐步练习](../../DAY2/lesson.md) · [晚间实验](../../competitions/twilio-voice-ai/day02.md)
+
 ## 课前回忆
 
 用前 10 分钟合上资料，重答这些日期的自测题。[D01 · 第一笔模拟扣款](../../days/day-01/README.md)
@@ -21,7 +23,7 @@
 | 15:45–16:45 | 加 4 个边界测试。读 Git diff，自己写一句提交说明。 |
 | 17:00–18:00 | 算成功率、失败率和百分点差。用英语解释一次输入验证。 |
 
-**练习**　[起步代码](../../labs/BankLab/Day01.java) · [安装与运行](../../labs/BankLab/README.md)
+**练习**　[DAY2 起步代码](../../DAY2/Day02.java) · [十笔请求](../../DAY2/requests.csv) · [安装与运行](../../labs/BankLab/README.md)
 
 **阅读**　[Java 语法](https://dev.java/learn/language/constructs/basics/) · [Pro Git 中文版](https://git-scm.com/book/zh/v2)
 

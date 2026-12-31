@@ -1,0 +1,14 @@
+reset
+pair A C
+pair A X
+yes 1
+yes 2
+pair A C
+no 3
+yes 3
+pair C A
+yes 4
+yes 5
+yes 5
+status
+exit
