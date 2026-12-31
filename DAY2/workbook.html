@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BankLab · DAY 02 ｜ 互动练习册</title>
+<style>
+:root{--navy:#112e37;--green:#00675d;--mint:#b4efcf;--dim:#50696e;--paper:#f7f6f0;--rule:#d9dfda;--orange:#ae492a;--serif:Georgia,"Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:91px}
+body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.88 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}
+main,.frame{width:min(1190px,92%);margin:auto}a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}p{margin:14px 0}b,strong{font-weight:650}
+button,.btn,select,input,textarea{font:inherit;color:inherit}
+button,.btn{border:1px solid var(--green);border-radius:7px;background:var(--green);color:white;font-size:14px;font-weight:600;padding:9px 15px;cursor:pointer;line-height:1.55;display:inline-block;text-decoration:none}
+button:hover,.btn:hover{filter:brightness(1.11)}.alt{background:white;color:var(--green);border:1px solid #8eb6ac}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e19139;outline-offset:3px}
+.head{background:var(--paper);position:sticky;z-index:20;top:0;border-bottom:1px solid #c9d3cd}
+.head .frame,.row,.brand,.tools,.split,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.head .frame{height:66px}.brand{font:700 25px var(--serif);text-decoration:none;color:var(--navy);letter-spacing:-1px}
+.brand small{font:600 12px var(--mono);letter-spacing:1px;color:var(--dim);border-left:1px solid #bbc9c4;padding-left:13px}.tools{gap:17px;font-size:14px}.tools a{text-decoration:none}
+#bar{position:absolute;bottom:-1px;left:0;background:var(--green);height:3px;width:0;transition:width .2s}
+.hero{display:grid;grid-template-columns:1.26fr 1fr;gap:5%;align-items:center;padding:52px 0 40px}
+.eyebrow,.num, .time{font:600 12px/1.5 var(--mono);color:var(--green);letter-spacing:1.3px}.eyebrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--orange)}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.03em;line-height:1.33;margin:12px 0 18px}h1{font-size:clamp(42px,4.65vw,68px);font-weight:650;margin-top:22px}h1 em{font-style:normal;color:var(--green)}.intro p{max-width:490px;font-size:16px;color:var(--dim)}
+.start{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px}.start .btn{padding:12px 22px}
+.card{background:var(--navy);color:white;padding:26px 30px 22px;border-radius:17px;box-shadow:0 13px 24px #0d2c3210;min-width:0}
+.card .num,.card .time{color:var(--mint)}.card .num{font-size:13px}.slip{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px dashed #648085;margin:22px 0 17px;padding:19px 0}.slip>div+div{border-left:1px solid #58787a;padding-left:23px}.slip span{font:13px var(--mono);color:#c0d7d7}.slip strong{display:block;font:500 44px/1.4 var(--serif);font-variant-numeric:tabular-nums}.slip strong:after{content:' ¢';font-size:.55em;color:var(--mint)}.card p{font-size:14px;color:#d5e5e4}.card button{background:#eff8f5;color:var(--navy);border:0;flex-grow:1}
+.card button:hover,.card button.next{background:var(--mint)}.card .row{flex-wrap:wrap;gap:8px}.card #quickMsg{min-height:54px;margin-bottom:0;line-height:1.65}.card .link{background:transparent;color:#c5dedf;padding:0;font-weight:400;font-size:12px;flex-grow:0;text-decoration:underline}
+.rail{display:grid;grid-template-columns:repeat(3,1fr) 1.28fr;border:1px solid #c9d5cf;border-radius:11px;margin:0 0 32px;overflow:hidden}.rail div{padding:13px 20px;border-right:1px solid #d1dbd6;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.rail div:last-child{border:0;background:#e8f0e9}.rail b{font:600 19px var(--mono);letter-spacing:-1px}.rail a{font-weight:bold}
+#materials{margin-bottom:30px;background:#fff;border-color:var(--rule)}
+details{margin:20px 0;border:1px solid #c6dbd4;border-radius:10px;padding:15px 20px;background:#f0f6f3}summary{font-weight:650;cursor:pointer;color:var(--green);font-size:15px}details[open]>summary{margin-bottom:12px}details>p:last-child{margin-bottom:2px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.muted,small{font-size:13px;color:var(--dim)}.layout{display:grid;grid-template-columns:273px minmax(0,1fr);gap:30px;align-items:start}
+aside{position:sticky;top:82px;max-height:calc(100vh - 96px);overflow:auto;padding-right:5px;scrollbar-width:thin}aside .row{padding:4px 8px 12px;border-bottom:1px solid #c6d3cd}aside .row span{font-size:12px;color:var(--dim)}nav a{display:flex;align-items:center;gap:11px;text-decoration:none;padding:9px 8px;line-height:1.35;border-radius:7px;color:var(--navy);margin:3px 0;font-size:14px;min-height:53px}nav b{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;border:1px solid #bccdc6;font:14px var(--mono);color:var(--green)}nav i{font:12px/1.7 var(--mono);display:block;color:var(--dim)}nav a.active,nav a:hover{background:#e1ece6}nav a.done b{font-size:0;background:var(--green);color:white;border:0}nav a.done b:after{content:'✓';font-size:18px}.pause{font-size:11px;color:var(--dim);margin:0 0 0 23px;padding-left:26px;border-left:1px dashed #aac2b7;line-height:1.45}.pause.meal{color:var(--orange);font-size:12px;font-weight:bold}
+article{background:white;border:1px solid var(--rule);border-radius:13px;padding:clamp(18px,3.1vw,44px);margin-bottom:24px;min-width:0;overflow-wrap:anywhere}h2{font-size:clamp(26px,2.5vw,36px)}h3{font-size:22px;letter-spacing:0}article>.line{justify-content:flex-start;flex-wrap:wrap;gap:13px}.line .num{background:#e0f0e9;padding:4px 9px;border-radius:4px}.line .time{color:var(--dim);letter-spacing:.6px}article strong{color:#0b6259}
+article.night{border-top:4px solid #ae5838}.night .line .num{color:#973d20;background:#fff0e7}.night strong{color:#943f24}.target{color:var(--dim);font-size:15px;padding-bottom:18px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:left}th,td{border-bottom:1px solid var(--rule);padding:9px 10px;line-height:1.6}thead{background:#edf3ef}th{font-weight:650;white-space:nowrap}.tbl{overflow:auto;margin:18px 0}code,pre{font:14px/1.65 var(--mono);font-variant-ligatures:none}code{background:#ecf1ed;border-radius:4px;color:#04584c;padding:2px 4px}pre{background:#102f38;border-radius:9px;padding:18px;overflow:auto;color:#ebf5f1}pre code{background:transparent;color:inherit;padding:0}blockquote{border-left:3px solid #cc876c;padding:2px 20px;margin:20px 0;font-family:var(--serif);background:#fcf8f3;line-height:1.8}
+li{margin:6px 0}ol,ul{padding-left:24px}.practice{margin:22px 0;padding:20px;background:#f6f6ef;border-radius:10px}.practice h3{margin-top:0}.practice p{font-size:14px}.practice table{background:white}.practice td{padding:7px}.practice input,.practice select,textarea{border:1px solid #b6c7c3;border-radius:5px;padding:8px 10px;max-width:100%;background:white}select{font-size:14px}input[type=number]{width:94px}textarea{font-size:15px;resize:vertical;width:100%;min-height:84px;line-height:1.55;display:block;margin-top:8px}.yes{color:var(--green);font-weight:bold}.no{color:#9f3816;font-weight:bold}
+.notes{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);font-size:14px;font-weight:600}.complete{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}.complete label{display:flex;align-items:center;gap:9px;cursor:pointer;color:var(--green)}input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font:14px var(--mono);padding:10px}.log{max-height:300px;white-space:pre-wrap;margin-bottom:0;line-height:1.9}.stat{background:white;border:1px solid var(--rule);border-radius:7px;margin:14px 0;padding:10px 12px;font:14px/2 var(--mono)}#saveMsg{font-size:12px;color:var(--dim);margin:12px 7px;line-height:1.6}.timer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}.clock{font:26px var(--mono);min-width:91px}.timer button{padding:7px 12px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:30px 0 48px;font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:990px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;overflow:visible;padding:0}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.pause{display:none}.hero{gap:24px}.card{padding:20px}.rail{grid-template-columns:repeat(2,1fr)}.rail div{border-bottom:1px solid #d1dbd6}.rail div:nth-child(2){border-right:0}.rail div:nth-child(3){border-bottom:0}.tools{gap:12px}.layout{gap:18px}nav a{border-bottom:1px solid var(--rule)}}
+@media(max-width:740px){body{font-size:15px}.head .frame{height:57px}.hero{grid-template-columns:1fr;padding:27px 0 22px;gap:25px}.brand{font-size:21px}.brand small,.tools>a{display:none}.tools{font-size:12px}.tools button{font-size:13px;padding:7px 10px}.rail{margin-bottom:20px}.rail div{padding:12px;display:grid;gap:4px;font-size:13px}.rail b{font-size:16px}h1{margin:16px 0}.card .row button{padding:10px;font-size:13px}.slip{margin:12px 0;padding:10px 0}.slip strong{font-size:36px}.card #quickMsg{min-height:32px}nav{display:block}.pause{display:block}nav a{border:none}.practice{padding:13px;margin-inline:-6px}.tbl table{min-width:435px}details{padding:13px}pre{padding:13px}article>.line{gap:7px}.time,.num{font-size:11px}article{padding:17px}.eyebrow{font-size:11px;letter-spacing:.8px}.card .num{font-size:12px}h2{font-size:25px}.start{gap:14px;margin-top:15px}main,.frame{width:92%}table{font-size:13px}blockquote{padding:1px 13px}}
+@media(min-width:741px) and (max-width:990px){nav{display:block;column-count:2;column-gap:20px}nav a,.pause{break-inside:avoid}.pause{display:block}}
+@media(max-width:600px){
+#s3 .practice table{min-width:0;display:block}#s3 .practice thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}#entry{display:grid;gap:8px;background:#f6f6ef}
+#entry tr{display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px;border:1px solid #d6ddd7;align-items:center;border-radius:8px;background:white;gap:6px 3px}
+#entry td{border:0;padding:1px;white-space:nowrap;text-align:center;font-family:var(--mono)}
+#entry td:first-child{text-align:left;color:var(--green);font-weight:bold}#entry td:nth-child(2):before{content:"余额 ";color:var(--dim);font-size:11px}#entry td:nth-child(3):before{content:"拟扣 ";color:var(--dim);font-size:11px}
+#entry td:nth-child(4){grid-column:span 2;text-align:left}#entry td:nth-child(5){grid-column:span 1}#entry td:last-child{grid-column:span 3;text-align:left;font-family:inherit}#entry td:last-child:before{content:"核对结果　";font-size:11px;color:var(--dim);font-weight:normal}
+#entry select,#entry input{width:100%;padding:7px 3px;line-height:1.5;min-width:0;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.head,aside,.tools,.start,.btn,button,.complete,#materials,.card,.timer,.practice,#saveMsg{display:none!important}body{font-size:11pt;background:white}.hero,.layout,.rail{display:block}.hero{padding:0}h1{font-size:24pt}h1 br{display:none}article{break-before:page;border:none;padding:0}p,tr,pre{break-inside:avoid}.tbl,pre{overflow:visible}pre,code{white-space:pre-wrap;color:#123;background:#f3f3f3}details{background:white}h2{font-size:18pt}textarea{min-height:110px}a{color:inherit}}
+</style></head>
+<body id="top">
+<header class="head"><div class="frame"><a href="#top" class="brand">BankLab<small>FIELD NOTES　/　02</small></a><div class="tools"><a href="#schedule">时间表</a><a href="#s7">竞赛实验</a><span id="progress">0 / 8 完成</span><button id="export">导出复盘 ↓</button></div></div><div id="bar"></div></header>
+<main>
+<div class="hero"><div class="intro"><div class="eyebrow">DAY 02　/　2026.12.31　周四　·　洛杉矶时间</div><h1>同样是<em>零</em>，<br>扣款成功了吗？</h1><p>白天，向一位客户解释余额为什么归零。晚上，模拟一通中途改口的电话，判断一句「同意」何时才能生效。</p>
+<div class="start"><a class="btn" id="go" href="#s1">开始第一课　↓</a><a href="#materials" id="getFiles">查看配套材料</a></div></div>
+<div class="card"><div class="row"><span class="num">开场练习　/　连续三笔</span><button id="restart" class="link">重新推演</button></div>
+<div class="slip"><div><span>当前余额</span><strong id="bal">350</strong></div><div><span>本次拟扣</span><strong id="amt">0</strong></div></div>
+<p id="quickTitle">第 1 笔　·　先判断，再看余额。</p><div class="row" id="choices"></div><p id="quickMsg" aria-live="polite">三次请求共用一个账户。金额以美分计。</p></div></div>
+<div class="rail"><div>主课学习 <b>8 小时</b></div><div>竞赛训练 <b>3 小时</b></div><div>餐休与走动 <b>3 小时 15 分</b></div><div>08:00 — 22:15 <a href="#schedule">查看日程 ↘</a></div></div>
+<details id="materials"><summary>配套讲义与程序　·　GitHub</summary>
+<p>这份练习册可离线使用。讲义、答案、代码和竞赛脚本在仓库中，点下面的链接在线阅读或下载。进度和笔记留在本机。</p>
+<div class="actions"><a class="btn" href="https://github.com/rockybuildingaiweb3-boop/rocky30day/tree/17e875551137b24d0221d40b4fca21df3c9cdbe4/DAY2" target="_blank" rel="noopener">DAY2 课程 ↗</a>
+<a class="btn alt" href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/17e875551137b24d0221d40b4fca21df3c9cdbe4/DAY2/Day02.java" target="_blank" rel="noopener">Java 起步版 ↗</a>
+<a class="btn alt" href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/17e875551137b24d0221d40b4fca21df3c9cdbe4/DAY2/answers.md" target="_blank" rel="noopener">参考答案 ↗</a>
+<a class="btn alt" href="https://github.com/rockybuildingaiweb3-boop/rocky30day/tree/17e875551137b24d0221d40b4fca21df3c9cdbe4/competitions/twilio-voice-ai" target="_blank" rel="noopener">Second Look ↗</a></div></details>
+<div class="layout"><aside id="schedule"><div class="row"><strong>今天的八个时段</strong><span>太平洋时间</span></div><nav><a href="#s1" id="nav1"><b>01</b><span><i>08:00–09:00</i>从 350 美分开始</span></a><div class="pause ">09:00–09:15　离屏休息</div><a href="#s2" id="nav2"><b>02</b><span><i>09:15–11:15</i>Java 的三种判断</span></a><div class="pause meal">11:15–11:30　走动与加餐</div><a href="#s3" id="nav3"><b>03</b><span><i>11:30–13:00</i>手算十笔请求</span></a><div class="pause meal">13:00–14:00　午餐与散步</div><a href="#s4" id="nav4"><b>04</b><span><i>14:00–15:30</i>找出两个边界错误</span></a><div class="pause ">15:30–15:45　离屏休息</div><a href="#s5" id="nav5"><b>05</b><span><i>15:45–16:45</i>写四个测试</span></a><div class="pause ">16:45–17:00　短休息</div><a href="#s6" id="nav6"><b>06</b><span><i>17:00–18:00</i>数理与英文面试</span></a><div class="pause meal">18:00–19:00　晚餐与放松</div><a href="#s7" id="nav7"><b>07</b><span><i>19:00–20:30</i>同额交易与双语来电</span></a><div class="pause ">20:30–20:45　离屏休息</div><a href="#s8" id="nav8"><b>08</b><span><i>20:45–22:15</i>过期确认与重试</span></a></nav><div id="saveMsg" role="status">进度只在当前浏览器保存，请在收工前导出。</div></aside>
+<div id="sections"><article id="s1" class=""><div class="line"><span class="num">学习　01 / 08</span><span class="time">08:00 – 09:00　·　60 MIN</span></div>
+<h2>用一个反例读懂“零”</h2><p class="target">从 350 连续扣 0、350、1。修好空数组与全负数，scan 达到 4/4。</p><p>用初始余额 350 连续扣 0、350、1。再求空数组、[0]、[-7,-2,-9] 和 [4,-2,8,8] 各自的和与最大值。</p><p><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/17e875551137b24d0221d40b4fca21df3c9cdbe4/DAY2/lesson.md" target="_blank" rel="noopener">打开本节讲义 ↗</a></p><div class="notes"><label for="note1">留一句自己的解释</label><textarea id="note1" placeholder="同样都是零，客户为什么会听到两种答复？"></textarea><div class="complete"><label><input type="checkbox" id="done1">本节已完成</label><a href="#s2">下一节　↓</a></div></div></article><article id="s2" class=""><div class="line"><span class="num">学习　02 / 08</span><span class="time">09:15 – 11:15　·　120 MIN</span></div>
+<h2>从一个数字到两个可以检验的结论</h2><p class="target">写三行判断表，读懂 enum、record、布尔值、字符串和提前返回。给客服写三句提示。</p><p>用 500 分分别扣 120、0、501。给三种结果写客服提示。再用一组输入推翻“扣完后余额非零就代表成功”。</p><p><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/17e875551137b24d0221d40b4fca21df3c9cdbe4/DAY2/lesson.md" target="_blank" rel="noopener">打开本节讲义 ↗</a></p><div class="notes"><label for="note2">留一句自己的解释</label><textarea id="note2" placeholder="用一句话解释两个返回字段。"></textarea><div class="complete"><label><input type="checkbox" id="done2">本节已完成</label><a href="#s3">下一节　↓</a></div></div></article><article id="s3" class=""><div class="line"><span class="num">学习　03 / 08</span><span class="time">11:30 – 13:00　·　90 MIN</span></div>
+<h2>十笔请求，交出可复核的报表</h2><p class="target">逐笔判状态与新余额。按状态汇总笔数和金额，用余额差复核实扣。</p><p>每行独立，金额用整数美分。按状态汇总请求金额与实扣金额，检查实扣是否等于原余额列减去新余额列的总和。</p><div class="practice"><h3>填一遍，再核对</h3><p>下方十行彼此独立。先判断，再填写整数美分。点核对只会标出错在哪个字段，完整答案在本节下方。</p><div class="tbl"><table><thead><tr><th>编号</th><th>余额</th><th>拟扣</th><th>你的判断</th><th>新余额</th><th>反馈</th></tr></thead><tbody id="entry"></tbody></table></div><div class="actions"><button id="checkRows">核对十笔</button><button class="alt" id="clearRows">清空本表</button></div><div id="score" aria-live="polite"></div></div><p><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/17e875551137b24d0221d40b4fca21df3c9cdbe4/DAY2/lesson.md" target="_blank" rel="noopener">打开本节讲义 ↗</a></p><div class="notes"><label for="note3">留一句自己的解释</label><textarea id="note3" placeholder="写下三组笔数和两种算法得出的实扣总额。"></textarea><div class="complete"><label><input type="checkbox" id="done3">本节已完成</label><a href="#s4">下一节　↓</a></div></div></article><article id="s4" class=""><div class="line"><span class="num">学习　04 / 08</span><span class="time">14:00 – 15:30　·　90 MIN</span></div>
+<h2>把一次失败变成一次修复</h2><p class="target">从 7/10 找到三条失败。每次只改一个判断，保留修复前后的输出，目标 10/10。</p><p>运行 java Day02.java。抄写三行失败记录，分别查状态和余额。先定位无效输入，再调恰好足额的判断。</p><p><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/17e875551137b24d0221d40b4fca21df3c9cdbe4/DAY2/lesson.md" target="_blank" rel="noopener">打开本节讲义 ↗</a></p><div class="notes"><label for="note4">留一句自己的解释</label><textarea id="note4" placeholder="保留一次失败的输入、预期、实际、首次走错的条件。"></textarea><div class="complete"><label><input type="checkbox" id="done4">本节已完成</label><a href="#s5">下一节　↓</a></div></div></article><article id="s5" class=""><div class="line"><span class="num">学习　05 / 08</span><span class="time">15:45 – 16:45　·　60 MIN</span></div>
+<h2>自己设计四个边界测试</h2><p class="target">固定余额 1，试扣 -1、0、1、2。让坏条件触发测试，再还原，核对改动。</p><p>给 edge() 增加四个检查。每行原余额为 1，分别扣 -1、0、1、2。改坏一个边界，确认测试能抓到，再恢复。</p><p><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/17e875551137b24d0221d40b4fca21df3c9cdbe4/DAY2/lesson.md" target="_blank" rel="noopener">打开本节讲义 ↗</a></p><div class="notes"><label for="note5">留一句自己的解释</label><textarea id="note5" placeholder="写下独立测试结果、哪条能抓住错误、你的提交说明。"></textarea><div class="complete"><label><input type="checkbox" id="done5">本节已完成</label><a href="#s6">下一节　↓</a></div></div></article><article id="s6" class=""><div class="line"><span class="num">学习　06 / 08</span><span class="time">17:00 – 18:00　·　60 MIN</span></div>
+<h2>数理测评与英文面试</h2><p class="target">10 分钟做五题，解释分母与百分点。录两遍 60 秒英文回答。</p><p>先完成限时数理题，再用 60 秒英语解释为何余额为零不足以判定扣款成功。只写下需要改进的一句。</p><div class="timer" data-clock="6"><span class="clock">00:00</span><button class="alt" data-sec="600">计时 10 分钟</button><button class="alt" data-sec="60">计时 60 秒</button><button class="tog" disabled>暂停</button></div><p><strong>17:00–17:10｜限时五题。</strong> 每题先写分母和单位。第 4、5 题换了一批数据。</p>
+<ol type="1">
+<li>十笔请求里，成功率和总拒绝率各是多少？</li>
+<li>若只看正金额，成功率是多少？保留两位小数。</li>
+<li>只看被拒请求，余额不足占多少？它占全部请求的比例又是多少？</li>
+<li>成功率由 40% 提升到 55%，增加几个百分点？相对增长百分之几？</li>
+<li>渠道甲 20 笔成功 18 笔，渠道乙 80 笔成功 32 笔。总体成功率是多少？为什么不能直接平均两个百分比？</li>
+</ol>
+<p><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/17e875551137b24d0221d40b4fca21df3c9cdbe4/DAY2/lesson.md" target="_blank" rel="noopener">打开本节讲义 ↗</a></p><div class="notes"><label for="note6">留一句自己的解释</label><textarea id="note6" placeholder="记下曾选错的分母和英文复述里想改的一句话。"></textarea><div class="complete"><label><input type="checkbox" id="done6">本节已完成</label><a href="#s7">下一节　↓</a></div></div></article><article id="s7" class="night"><div class="line"><span class="num">竞赛　07 / 08</span><span class="time">19:00 – 20:30　·　90 MIN</span></div>
+<h2>先辨认交易，再读程序</h2><p class="target">标注 A、B、C，加入 D 做对照。运行 Java 示例和 18 项检查，演练五条短路径。</p><p>A 和 C 是已入账的 42.80 美元交易，B 同额待入账，D 是已入账的 18.70 美元交易。预测 A+B、A+A、A+D、A+C 和 A+C 被打断五组结果。</p><p><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/17e875551137b24d0221d40b4fca21df3c9cdbe4/competitions/twilio-voice-ai/day02.md" target="_blank" rel="noopener">打开本节讲义 ↗</a></p><div class="notes"><label for="note7">留一句自己的解释</label><textarea id="note7" placeholder="哪些组合能询问？哪些情况必须等待或澄清？记录 Java 实测。"></textarea><div class="complete"><label><input type="checkbox" id="done7">本节已完成</label><a href="#s8">下一节　↓</a></div></div></article><article id="s8" class="night"><div class="line"><span class="num">竞赛　08 / 08</span><span class="time">20:45 – 22:15　·　90 MIN</span></div>
+<h2>改口、拒绝、迟到和重试</h2><p class="target">手写状态表，重放改口、拒绝、迟到和重试。录两遍 30 秒英文开场，导出复盘。</p><p>按步骤预测下一条命令的回复。观察哪一步首次产生人工复核单。再试一次拒绝分支，用 30 秒英文说明差异。</p><div class="practice"><h3>重放一通电话</h3><p>先在纸上预测，点「下一步」逐行重放。选择拒绝分支会将第一次 yes 5 换成 no 5。网页按 Java 规则模拟，未联网、未实拨。</p><div class="actions"><button id="step">下一步</button><button id="again" class="alt">从头重放</button><button class="alt" id="decline">换成拒绝分支</button></div><div class="stat" id="state" aria-live="polite"></div><pre class="log" id="log"></pre></div><div class="timer" data-clock="8"><span class="clock">00:00</span><button class="alt" data-sec="30">计时 30 秒</button><button class="tog" disabled>暂停</button></div><p><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/17e875551137b24d0221d40b4fca21df3c9cdbe4/competitions/twilio-voice-ai/day02.md" target="_blank" rel="noopener">打开本节讲义 ↗</a></p><div class="notes"><label for="note8">留一句自己的解释</label><textarea id="note8" placeholder="首次建单在哪一步？改成拒绝后怎样？明天先验证什么？"></textarea><div class="complete"><label><input type="checkbox" id="done8">本节已完成</label><a href="#end">收工复盘　↓</a></div></div></article><article id="end"><div class="num">22:05 – 22:15　/　REVIEW</div><h2>合上代码，还能讲清楚吗？</h2><ul>
+<li>不看答案从 350 连续扣 0、350、1，解释两次余额为 0 的区别。</li>
+<li>能让错误的比较符触发测试，恢复后重新检查数组、十笔扣款和四个独立边界。</li>
+<li>能演示一次迟到同意的拒绝、一次有效建单和一次重试，指出首次建单的位置。</li>
+</ul>
+<label for="wrap">今天最有说服力的证据与明天的第一步</label><textarea id="wrap" placeholder="记录一个具体反例、一处代码修复、一次未验证的能力。"></textarea><p>复习卡</p><div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>日期</th>
+<th>先闭卷做，再看提示</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2027-01-01 · D+1</td>
+<td>余额 80，连续扣 81、80、0。写状态和余额，再问转给另一个人时还要验证什么。</td>
+</tr>
+<tr class="even">
+<td>2027-01-03 · D+3</td>
+<td>用 0、1、2 三个请求证明“只断言余额”的盲区。自选起始余额。</td>
+</tr>
+<tr class="odd">
+<td>2027-01-07 · D+7</td>
+<td>设计一段先取消、再收到旧确认、最后有效确认的对话，画出每一轮版本。</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>自查提示</summary>
+
+<ol type="1">
+<li>余额不足 / 80，成功 / 0，非法金额 / 0。DAY3 除了两边总额还要查付款人、收款人和双方变化量。</li>
+<li>初始余额各为 1，三次新余额分别为 1、0、1。第一次和第三次余额相同，原因不同。</li>
+<li><code>pair A C</code> → <code>no 1</code> → <code>yes 1</code> → <code>pair A C</code> → <code>yes 3</code>，版本依次为 1、2、2、3、3。仅最后一步建单。</li>
+</ol>
+</details>
+<button id="lastExport">导出 Markdown 复盘 ↓</button><p class="muted">仅在本机记录，笔记不会上传 GitHub。浏览器对本地文件的存储支持可能不同，请及时导出。</p></article></div></div>
+<footer><span>BankLab　/　02　　练习仅使用合成数据</span><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/17e875551137b24d0221d40b4fca21df3c9cdbe4/days/day-03/README.md">下一课　从一笔扣款到两边记账 ↗</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<script>const rows=[["R01", 10000, 2500], ["R02", 350, 350], ["R03", 0, 1], ["R04", 350, 0], ["R05", 350, -50], ["R06", 350, 351], ["R07", 1000, 1], ["R08", 0, 0], ["R09", 2400, 3000], ["R10", 5000, 149]];
+const times=[["08:00", "09:00", "数组与 DAY1 闭卷复习"], ["09:15", "11:15", "Java 如何表达拒绝原因"], ["11:30", "13:00", "十笔独立请求与对账"], ["14:00", "15:30", "修复 Day02.java"], ["15:45", "16:45", "四条边界测试与 Git"], ["17:00", "18:00", "五道数理与英文面试"], ["19:00", "20:30", "Second Look · 同额交易"], ["20:45", "22:15", "Second Look · 旧确认与重试"]];
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+function node(tag,msg){const x=document.createElement(tag);x.textContent=msg;return x}
+function saveFile(name,bytes,type='application/octet-stream'){
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([bytes],{type}));
+ link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+$('getFiles').onclick=()=>$('materials').open=true;
+const labels=['扣款成功','金额无效','余额不足'],codes=['APPROVED','INVALID_AMOUNT','INSUFFICIENT_FUNDS'];
+function debit(b,a){return a<=0?[1,b]:a>b?[2,b]:[0,b-a]}
+const amounts=[0,350,1],reasons=['金额必须为正。拒绝后，余额仍是 350 分。','刚好足额，扣完剩 0 分。下一笔从这个余额开始。','没有足够的余额。最后两笔都剩 0 分，处理结果却不同。'];
+function quick(i,b){
+ const a=amounts[i],[s,left]=debit(b,a);
+ $('bal').textContent=b;$('amt').textContent=a;
+ $('quickTitle').textContent='第 '+(i+1)+' 笔　·　先判断，再看余额。';
+ $('quickMsg').textContent=i?'接着上一笔的余额，继续判断。':'三次请求共用一个账户。金额以美分计。';
+ $('choices').replaceChildren();
+ labels.forEach((v,j)=>{const t=node('button',v);t.onclick=()=>{
+   $('quickMsg').textContent=(j===s?'答对了。':'再想一想。')+reasons[i];
+   $('quickTitle').textContent=codes[s]+'　/　新余额 '+left+' 分';
+   const next=node('button',i<2?'继续下一笔　→':'进入第一课　↓');next.className='next';next.onclick=()=>{if(i<2)quick(i+1,left);else location.hash='s1'};
+   $('choices').replaceChildren(next)
+ };$('choices').append(t)})
+}
+$('restart').onclick=()=>quick(0,350);quick(0,350);
+for(const [id,b,a] of rows){
+ const tr=document.createElement('tr');for(const x of [id,b,a])tr.append(node('td',x));
+ const s=document.createElement('select');s.id='status'+id;s.setAttribute('aria-label',id+' 状态');
+ s.add(new Option('请选择',''));labels.forEach((l,i)=>s.add(new Option(l,String(i))));
+ const inp=document.createElement('input');inp.type='number';inp.min='0';inp.step='1';inp.placeholder='新余额';inp.id='value'+id;inp.setAttribute('aria-label',id+' 新余额');
+ for(const control of [s,inp]){const td=document.createElement('td');td.append(control);tr.append(td);control.oninput=()=>{$('fb'+id).textContent='—';$('score').textContent='答案已更新，请重新核对。'}}
+ const fb=node('td','—');fb.id='fb'+id;tr.append(fb);$('entry').append(tr)
+}
+function check(){
+ let n=0,bal=0,status=0,submitted=0;
+ for(const [id,b,a] of rows){
+   const [s,t]=debit(b,a),v=$('value'+id).value,u=$('status'+id).value,fb=$('fb'+id);
+   const so=u===String(s),bo=v!==''&&Number(v)===t;
+   if(so)status++;if(bo)bal++;if(so&&bo)n++;
+   if(v!==''&&u!=='')submitted++;
+   fb.textContent=v===''||u===''?'未填全':so&&bo?'通过':!so&&!bo?'两项都错':!so?'查状态':'查余额';
+   fb.className=so&&bo?'yes':'no'
+ }
+ const result='填完 '+submitted+'/10　·　状态正确 '+status+'　·　余额正确 '+bal+'　·　两项通过 '+n+'/10';
+ $('score').textContent=result+(n===10?'。下一步，按状态分组并独立复核实扣总额。':'');
+ return result
+}
+$('checkRows').onclick=check;
+$('clearRows').onclick=()=>{if(!confirm('清空这十行的手算结果？其他笔记会保留。'))return;for(const [id] of rows){$('value'+id).value='';$('status'+id).value='';$('fb'+id).textContent='—'}$('score').textContent='';persist()};
+const trace=["pair A C", "pair A X", "yes 1", "yes 2", "pair A C", "no 3", "yes 3", "pair C A", "yes 4", "yes 5", "yes 5"];let v,pair,review,neg=false,ix,hist=[],runs=[];
+function state(){
+ $('state').textContent='v'+v+'　待确认 '+(pair||'—')+'　已建单 '+(review||'—')+'　共 '+Number(!!review)+' 单';
+ $('log').textContent=hist.join('\n')||'从新会话 v0 开始。预测下一步会返回什么。';$('log').scrollTop=$('log').scrollHeight;
+ $('step').textContent=ix===trace.length?'已完成本次回放':'执行 '+(neg&&ix===9?'no 5':trace[ix])+'　→';
+ $('step').disabled=ix===trace.length;
+ $('decline').textContent=neg?'换成同意分支':'换成拒绝分支'
+}
+function reset(){v=0;pair=review='';ix=0;hist=[];state()}
+$('again').onclick=reset;$('decline').onclick=()=>{neg=!neg;reset()};
+$('step').onclick=()=>{
+ if(ix>=trace.length)return;const cmd=neg&&ix===9?'no 5':trace[ix]; const [c,x,y]=cmd.split(' ');let result;
+ if(c==='pair'){
+   v++;pair='';
+   if(y==='X')result='UNKNOWN';else{pair=x+'+'+y;result='ASK v'+v+' '+pair}
+ }else if(+x!==v)result='STALE';
+ else if(review)result='ALREADY_FILED';
+ else if(!pair)result='NOT_READY';
+ else if(c==='no'){v++;pair='';result='NO_CONSENT'}
+ else{review=pair;pair='';result='FILED '+review}
+ hist.push(cmd+' → '+result+'  |  v'+v+'  |  '+Number(!!review)+' 单');ix++;state();
+ if(ix===trace.length){runs[neg?1:0]=hist.slice();persist()}
+};reset();
+document.querySelectorAll('.timer').forEach(t=>{
+ let active=false,remaining=0,end=0,handle;const label=t.querySelector('.clock'),toggle=t.querySelector('.tog');
+ function paint(){
+  const sec=Math.ceil(remaining/1000);label.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+ }
+ function tick(){remaining=Math.max(0,end-Date.now());paint();if(!remaining){clearInterval(handle);toggle.disabled=true;toggle.textContent='时间到';active=false}}
+ function run(){clearInterval(handle);toggle.disabled=false;end=Date.now()+remaining;active=true;toggle.textContent='暂停';tick();handle=setInterval(tick,200)}
+ t.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{remaining=Number(b.dataset.sec)*1000;run()});
+ toggle.onclick=()=>{if(active){clearInterval(handle);tick();active=false;if(remaining)toggle.textContent='继续'}else if(remaining)run()}
+});
+const key='banklab.day02.v1',fields=all('textarea,select,input');
+function refresh(){
+ const done=fields.filter(f=>f.type==='checkbox'&&f.checked).length;
+ $('progress').textContent=done+' / 8 完成';$('bar').style.width=done*12.5+'%';let first=null;
+ for(let i=1;i<=8;i++){
+   $('nav'+i).classList.toggle('done',$('done'+i).checked);
+   if(!first&&!$('done'+i).checked)first=i
+ }
+ $('go').href=first?'#s'+first:'#end';$('go').textContent=!first?'查看复盘　↓':first===1?'开始第一课　↓':'继续第 '+first+' 课　↓';
+}
+function warn(){$('saveMsg').textContent='当前环境无法保存进度。关闭前请导出复盘。'}
+function persist(){
+ refresh();const values={};
+ for(const f of fields)values[f.id]=f.type==='checkbox'?f.checked:f.value;
+ try{localStorage.setItem(key,JSON.stringify({values,runs}))}catch{warn()}
+}
+try{
+ const obj=JSON.parse(localStorage.getItem(key)||'{}');
+ if(obj.values)for(const f of fields){if(!(f.id in obj.values))continue;if(f.type==='checkbox')f.checked=!!obj.values[f.id];else f.value=obj.values[f.id]}
+ if(Array.isArray(obj.runs))runs=obj.runs
+}catch{warn()}
+fields.forEach(f=>f.addEventListener('input',persist));refresh();
+function exportWork(){
+ let out=['# DAY2 · 2026-12-31 · 个人复盘','', $('progress').textContent,'','## 时段笔记',''];
+ times.forEach(([a,b,n],j)=>{let i=j+1;out.push('- ['+($('done'+i).checked?'x':' ')+'] '+a+'–'+b+' '+n,'  '+($('note'+i).value.trim()||'未填写').replace(/\n/g,'\n  '),'')});
+ out.push('## 十笔手算（网页练习）','',check(),'','| 编号 | 余额 | 金额 | 我的状态 | 新余额 | 核对 |','|---|---:|---:|---|---:|---|');
+ for(const [id,b,a] of rows)out.push('| '+[id,b,a,codes[$('status'+id).value]||'未填写',$('value'+id).value||'未填写',$('fb'+id).textContent].join(' | ')+' |');
+ out.push('','## Second Look · 浏览器模拟，独立于 Java 与实拨','');
+ for(let i=0;i<2;i++)out.push('### '+(i?'拒绝':'同意')+'分支','',...(runs[i]||['尚未完整回放']).map(line=>'    '+line),'');
+ out.push('## 收工回看','', $('wrap').value.trim()||'待补','','复习日 2027-01-01、01-03、01-07。','');
+ saveFile('BankLab-Day02-Review.md',out.join('\n'),'text/markdown;charset=utf-8')
+}
+$('export').onclick=$('lastExport').onclick=exportWork;
+function locate(){
+ let here=1;for(let i=1;i<=8;i++)if($('s'+i).getBoundingClientRect().top<160)here=i;
+ for(let i=1;i<=8;i++)$('nav'+i).classList.toggle('active',i===here);
+}
+addEventListener('scroll',locate,{passive:true});locate();
+</script></body></html>
