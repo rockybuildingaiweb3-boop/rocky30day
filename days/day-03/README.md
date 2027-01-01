@@ -1,5 +1,7 @@
 # Day 03 · 从一笔扣款到两边记账
 
+[本周学习资料](../../resources/README.md#week1) · [对应练习与讲解](../../resources/java/README.md) · [DAY3 完整离线课堂](../../DAY3/BankLab-Day03.html)
+
 [D02 · 让代码告诉你拒绝原因](../../days/day-02/README.md)　·　[日历](../../README.md)　·　[D04 · 给重复请求一个明确结果](../../days/day-04/README.md)
 
 **2027-01-01**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

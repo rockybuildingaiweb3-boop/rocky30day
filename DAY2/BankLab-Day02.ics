@@ -1,0 +1,210 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BankLab//Rocky Day 02//ZH
+CALSCALE:GREGORIAN
+X-WR-CALNAME:BankLab · DAY2 · 全天
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:banklab-day02-20261231-0800@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20261231T160000Z
+DTEND:20261231T170000Z
+CATEGORIES:STUDY
+SUMMARY:D02 / 01 · 数组与 DAY1 闭卷复习
+DESCRIPTION:从 350 连续扣 0、350、1。修好空数组与全负数，s
+ can 达到 4/4。\nhttps://github.com/rockybuildingaiweb3-boop/rocky30day/
+ blob/main/DAY2/lesson.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/l
+ esson.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:banklab-day02-20261231-0900@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20261231T170000Z
+DTEND:20261231T171500Z
+CATEGORIES:BREAK
+SUMMARY:休息 · 离屏休息
+DESCRIPTION:喝水、走动，保留刚才的纸面轨迹。\nhttps://githu
+ b.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/README.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/R
+ EADME.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:banklab-day02-20261231-0915@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20261231T171500Z
+DTEND:20261231T191500Z
+CATEGORIES:STUDY
+SUMMARY:D02 / 02 · Java 如何表达拒绝原因
+DESCRIPTION:写三行判断表，读懂 enum、record、布尔值、字符
+ 串和提前返回。给客服写三句提示。\nhttps://github.com/rocky
+ buildingaiweb3-boop/rocky30day/blob/main/DAY2/lesson.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/l
+ esson.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:banklab-day02-20261231-1115@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20261231T191500Z
+DTEND:20261231T193000Z
+CATEGORIES:BREAK
+SUMMARY:休息 · 走动与加餐
+DESCRIPTION:合上代码，准备纸笔。\nhttps://github.com/rockybuildin
+ gaiweb3-boop/rocky30day/blob/main/DAY2/README.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/R
+ EADME.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:banklab-day02-20261231-1130@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20261231T193000Z
+DTEND:20261231T210000Z
+CATEGORIES:STUDY
+SUMMARY:D02 / 03 · 十笔独立请求与对账
+DESCRIPTION:逐笔判状态与新余额。按状态汇总笔数和金额，
+ 用余额差复核实扣。\nhttps://github.com/rockybuildingaiweb3-boop/r
+ ocky30day/blob/main/DAY2/lesson.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/l
+ esson.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:banklab-day02-20261231-1300@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20261231T210000Z
+DTEND:20261231T220000Z
+CATEGORIES:BREAK
+SUMMARY:休息 · 午餐与散步
+DESCRIPTION:离开工位。下午先留一次失败输出。\nhttps://githu
+ b.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/README.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/R
+ EADME.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:banklab-day02-20261231-1400@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20261231T220000Z
+DTEND:20261231T233000Z
+CATEGORIES:STUDY
+SUMMARY:D02 / 04 · 修复 Day02.java
+DESCRIPTION:从 7/10 找到三条失败。每次只改一个判断，保留
+ 修复前后的输出，目标 10/10。\nhttps://github.com/rockybuildinga
+ iweb3-boop/rocky30day/blob/main/DAY2/lesson.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/l
+ esson.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:banklab-day02-20261231-1530@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20261231T233000Z
+DTEND:20261231T234500Z
+CATEGORIES:BREAK
+SUMMARY:休息 · 离屏休息
+DESCRIPTION:站起来走一走。\nhttps://github.com/rockybuildingaiweb3-b
+ oop/rocky30day/blob/main/DAY2/README.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/R
+ EADME.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:banklab-day02-20261231-1545@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20261231T234500Z
+DTEND:20270101T004500Z
+CATEGORIES:STUDY
+SUMMARY:D02 / 05 · 四条边界测试与 Git
+DESCRIPTION:固定余额 1，试扣 -1、0、1、2。让坏条件触发测
+ 试，再还原，核对改动。\nhttps://github.com/rockybuildingaiweb3-
+ boop/rocky30day/blob/main/DAY2/lesson.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/l
+ esson.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:banklab-day02-20261231-1645@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20270101T004500Z
+DTEND:20270101T010000Z
+CATEGORIES:BREAK
+SUMMARY:休息 · 短休息
+DESCRIPTION:准备计时器和录音。\nhttps://github.com/rockybuildingai
+ web3-boop/rocky30day/blob/main/DAY2/README.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/R
+ EADME.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:banklab-day02-20261231-1700@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T020000Z
+CATEGORIES:STUDY
+SUMMARY:D02 / 06 · 五道数理与英文面试
+DESCRIPTION:10 分钟做五题，解释分母与百分点。录两遍 60 
+ 秒英文回答。\nhttps://github.com/rockybuildingaiweb3-boop/rocky30day
+ /blob/main/DAY2/lesson.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/l
+ esson.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:banklab-day02-20261231-1800@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20270101T020000Z
+DTEND:20270101T030000Z
+CATEGORIES:BREAK
+SUMMARY:休息 · 晚餐与放松
+DESCRIPTION:完整留出一小时。19:00 开始竞赛准备。\nhttps://gi
+ thub.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/README.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/R
+ EADME.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:cf959364-03a3-5ccf-bc74-9a7ea72e9088@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20270101T030000Z
+DTEND:20270101T043000Z
+CATEGORIES:PROJECT
+SUMMARY:D02 / 07 · Second Look · 同额交易
+DESCRIPTION:标注 A、B、C，加入 D 做对照。运行 Java 示例和 1
+ 8 项检查，演练五条短路径。\nhttps://github.com/rockybuildingai
+ web3-boop/rocky30day/blob/main/competitions/twilio-voice-ai/day02.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/compet
+ itions/twilio-voice-ai/day02.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:banklab-day02-20261231-2030@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20270101T043000Z
+DTEND:20270101T044500Z
+CATEGORIES:BREAK
+SUMMARY:休息 · 离屏休息
+DESCRIPTION:放下脚本，回来先手写版本变化。\nhttps://github.c
+ om/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/README.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY2/R
+ EADME.md
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:a82e089f-3488-5979-ba2f-c603d06ee431@banklab.local
+DTSTAMP:20261231T060000Z
+DTSTART:20270101T044500Z
+DTEND:20270101T061500Z
+CATEGORIES:PROJECT
+SUMMARY:D02 / 08 · Second Look · 旧确认与重试
+DESCRIPTION:手写状态表，重放改口、拒绝、迟到和重试。录
+ 两遍 30 秒英文开场，导出复盘。\nhttps://github.com/rockybuild
+ ingaiweb3-boop/rocky30day/blob/main/competitions/twilio-voice-ai/day02.md
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/compet
+ itions/twilio-voice-ai/day02.md
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

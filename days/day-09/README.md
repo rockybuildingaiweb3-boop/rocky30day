@@ -1,5 +1,7 @@
 # Day 09 · 接收、校验、拒绝
 
+[本周学习资料](../../resources/README.md#week2) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D08 · 启动 Spring Boot 服务](../../days/day-08/README.md)　·　[日历](../../README.md)　·　[D10 · 把转账接到数据库](../../days/day-10/README.md)
 
 **2027-01-07**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

@@ -1,5 +1,7 @@
 # Day 27 · 客户现场与云部署演练
 
+[本周学习资料](../../resources/README.md#week4) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D26 · 评测和故障演练](../../days/day-26/README.md)　·　[日历](../../README.md)　·　[D28 · 周复盘 04 · 限时交付](../../days/day-28/README.md)
 
 **2027-01-25**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

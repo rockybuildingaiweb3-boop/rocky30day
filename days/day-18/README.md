@@ -1,5 +1,7 @@
 # Day 18 · 交付一份客户能使用的分析
 
+[本周学习资料](../../resources/README.md#week3) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D17 · 从异常定位到业务看板](../../days/day-17/README.md)　·　[日历](../../README.md)　·　[D19 · 部署、回归与考前排错](../../days/day-19/README.md)
 
 **2027-01-16**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

@@ -1,5 +1,7 @@
 # Day 19 · 部署、回归与考前排错
 
+[本周学习资料](../../resources/README.md#week3) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D18 · 交付一份客户能使用的分析](../../days/day-18/README.md)　·　[日历](../../README.md)　·　[D20 · 银行科技模拟面试](../../days/day-20/README.md)
 
 **2027-01-17**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

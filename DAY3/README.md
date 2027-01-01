@@ -1,5 +1,9 @@
 # DAY3 · 钱到了谁的账户？
 
+**[完整离线课堂](BankLab-Day03.html)**　下载原文件后用浏览器打开。展开“开始之前”，可离线取出本日代码、数据和日历。
+
+[全部资料](../resources/README.md) · [工具安装](../resources/setup.md) · [Java 判重推演](../resources/java/README.md) · [SQL 练习与判题](../resources/sql/README.md) · [面试英语](../resources/interview.md)
+
 **2027 年 1 月 1 日，周五 · 洛杉矶时间 PST**　08:00–22:15　｜　主课 8 小时 · 竞赛 3 小时 · 用餐与休息 3 小时 15 分钟
 
 [课程首页](../README.md) · [DAY2](../DAY2/README.md) · [分时讲义](lesson.md) · [分段答案](answers.md) · [竞赛实验](../competitions/twilio-voice-ai/day03.md) · [复盘卡](review.md) · [DAY4](../days/day-04/README.md)

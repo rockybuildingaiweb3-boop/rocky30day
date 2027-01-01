@@ -1,5 +1,7 @@
 # Day 21 · 周复盘 03 · 只修已有问题
 
+[本周学习资料](../../resources/README.md#week3) · [对应练习与讲解](../../resources/interview.md)
+
 [D20 · 银行科技模拟面试](../../days/day-20/README.md)　·　[日历](../../README.md)　·　[D22 · 项目 A · 双语制度问答](../../days/day-22/README.md)
 
 **2027-01-19**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

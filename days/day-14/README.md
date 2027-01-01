@@ -1,5 +1,7 @@
 # Day 14 · 周复盘 02 · 从干净环境重跑
 
+[本周学习资料](../../resources/README.md#week2) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D13 · 谁能看哪一笔账](../../days/day-13/README.md)　·　[日历](../../README.md)　·　[D15 · 从命令行走到可展示的工具](../../days/day-15/README.md)
 
 **2027-01-12**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

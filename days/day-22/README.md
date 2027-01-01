@@ -1,5 +1,7 @@
 # Day 22 · 项目 A · 双语制度问答
 
+[本周学习资料](../../resources/README.md#week4) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D21 · 周复盘 03 · 只修已有问题](../../days/day-21/README.md)　·　[日历](../../README.md)　·　[D23 · 让不同说法找到同一条款](../../days/day-23/README.md)
 
 **2027-01-20**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

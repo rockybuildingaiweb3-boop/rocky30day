@@ -1,5 +1,7 @@
 # Day 02 · 让代码告诉你拒绝原因
 
+[本周学习资料](../../resources/README.md#week1) · [对应练习与讲解](../../resources/java/README.md) · [DAY2 完整离线课堂](../../DAY2/BankLab-Day02.html)
+
 [D01 · 第一笔模拟扣款](../../days/day-01/README.md)　·　[日历](../../README.md)　·　[D03 · 从一笔扣款到两边记账](../../days/day-03/README.md)
 
 **2026-12-31**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

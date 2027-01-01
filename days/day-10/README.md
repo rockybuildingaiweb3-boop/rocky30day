@@ -1,5 +1,7 @@
 # Day 10 · 把转账接到数据库
 
+[本周学习资料](../../resources/README.md#week2) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D09 · 接收、校验、拒绝](../../days/day-09/README.md)　·　[日历](../../README.md)　·　[D11 · 事务失败时钱去哪了](../../days/day-11/README.md)
 
 **2027-01-08**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

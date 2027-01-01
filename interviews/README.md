@@ -1,5 +1,7 @@
 # 岗位与面试训练
 
+[配套英文跟读、五道数理题与交付模板](../resources/interview.md) · [按天查资料](../resources/README.md)
+
 [数理与英文题](../labs/BankLab/drills.md) · [完整版手册](../plans/BankLab-30-Days.pdf) · [返回首页](../README.md)
 
 ## 双路线材料

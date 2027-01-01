@@ -1,5 +1,7 @@
 # Day 30 · 终面模拟与下一步
 
+[本周学习资料](../../resources/README.md#week4) · [对应练习与讲解](../../resources/interview.md)
+
 [D29 · 咨询案例与英文申请材料](../../days/day-29/README.md)　·　[日历](../../README.md)
 
 **2027-01-28**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

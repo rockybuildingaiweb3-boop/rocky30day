@@ -1,5 +1,7 @@
 # Day 08 · 启动 Spring Boot 服务
 
+[本周学习资料](../../resources/README.md#week2) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D07 · 周复盘 01 · 停止增加功能](../../days/day-07/README.md)　·　[日历](../../README.md)　·　[D09 · 接收、校验、拒绝](../../days/day-09/README.md)
 
 **2027-01-06**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

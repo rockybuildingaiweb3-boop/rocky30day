@@ -1,8 +1,10 @@
 # DAY1 · 一笔扣款，一通电话
 
+[30 天学习资料](../resources/README.md) · [环境与排错](../resources/setup.md) · [Java 逐步讲解](../resources/java/README.md) · [做完再看参考版](answer/Day01.java)
+
 **2026 年 12 月 30 日 · 周三 · 洛杉矶时间**　09:00–21:00　｜　学习 8 小时 · 竞赛 3 小时 · 用餐与休息 1 小时
 
-[回到课程首页](../README.md)　·　[原版日课](../days/day-01/README.md)　·　[练习与答案](exercises.md)　·　[竞赛实验](SecondLook/README.md)　·　[收工复盘](review.md)　·　[DAY2](../days/day-02/README.md)
+[回到课程首页](../README.md)　·　[原版日课](../days/day-01/README.md)　·　[练习与答案](exercises.md)　·　[竞赛实验](SecondLook/README.md)　·　[收工复盘](review.md)　·　[DAY2](../DAY2/README.md)
 
 **先手算六笔扣款。** 再跑 Java，找出余额为什么会增加。晚上换成语音场景，验证来电人改口后，旧查询和旧确认都应失效。所有数据均为虚构练习。
 
@@ -63,4 +65,4 @@ java Day01.java
 
 **收工前口答**　余额没变，怎样区分“拒绝了请求”和“成功扣了零元”？来电者改口后，为什么不能直接执行刚到达的确认？
 
-[安装环境](../labs/BankLab/README.md)　·　[复盘模板与自评](review.md)　·　[次日练习](../days/day-02/README.md)
+[安装环境](../labs/BankLab/README.md)　·　[复盘模板与自评](review.md)　·　[次日练习](../DAY2/README.md)

@@ -1,5 +1,7 @@
 # Day 15 · 从命令行走到可展示的工具
 
+[本周学习资料](../../resources/README.md#week2) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D14 · 周复盘 02 · 从干净环境重跑](../../days/day-14/README.md)　·　[日历](../../README.md)　·　[D16 · 项目 C · 用 Python 复核报表](../../days/day-16/README.md)
 
 **2027-01-13**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

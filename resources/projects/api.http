@@ -1,0 +1,40 @@
+# Synthetic contract examples. Send one at a time only to your own local practice service.
+# Assumes a fresh A=10000, B=3000 and one authorized test principal.
+### Day 8 · health
+GET http://127.0.0.1:8080/health
+
+### Day 8 · account A
+GET http://127.0.0.1:8080/accounts/A
+
+### Day 8 · missing
+GET http://127.0.0.1:8080/accounts/X
+
+### Day 9 · a new request
+POST http://127.0.0.1:8080/transfers
+Content-Type: application/json
+
+{"requestId":"R1","from":"A","to":"B","amountCents":2500}
+
+### Day 12 · replay, balance should stay at A=7500
+POST http://127.0.0.1:8080/transfers
+Content-Type: application/json
+
+{"requestId":"R1","from":"A","to":"B","amountCents":2500}
+
+### Day 12 · conflict
+POST http://127.0.0.1:8080/transfers
+Content-Type: application/json
+
+{"requestId":"R1","from":"A","to":"B","amountCents":2501}
+
+### Day 9 · invalid amount
+POST http://127.0.0.1:8080/transfers
+Content-Type: application/json
+
+{"requestId":"R2","from":"A","to":"B","amountCents":0}
+
+### Day 24 · role comes from trusted server context
+POST http://127.0.0.1:8000/ask
+Content-Type: application/json
+
+{"question":"首次响应的时限是多久？"}

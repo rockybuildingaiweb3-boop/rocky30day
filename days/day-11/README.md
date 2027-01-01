@@ -1,5 +1,7 @@
 # Day 11 · 事务失败时钱去哪了
 
+[本周学习资料](../../resources/README.md#week2) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D10 · 把转账接到数据库](../../days/day-10/README.md)　·　[日历](../../README.md)　·　[D12 · 重试与并发](../../days/day-12/README.md)
 
 **2027-01-09**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

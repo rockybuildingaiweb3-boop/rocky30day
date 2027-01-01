@@ -1,5 +1,7 @@
 # Day 25 · 工具调用与人工审核
 
+[本周学习资料](../../resources/README.md#week4) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D24 · 让回答附上可核验的依据](../../days/day-24/README.md)　·　[日历](../../README.md)　·　[D26 · 评测和故障演练](../../days/day-26/README.md)
 
 **2027-01-23**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

@@ -1,5 +1,7 @@
 # 学习资源 · 先按计划读当天一小节
 
+[先按天选资料](../../resources/README.md) · [Windows 安装指南](../../resources/setup.md) · [Java 入门](../../resources/java/README.md) · [SQL 十题自测](../../resources/sql/README.md) · [三项目实操](../../resources/projects/README.md)
+
 - [结构化输出](https://docs.ollama.com/capabilities/structured-outputs)
 - [Embedding](https://docs.ollama.com/capabilities/embeddings)
 - [工具调用](https://docs.ollama.com/capabilities/tool-calling)

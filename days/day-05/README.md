@@ -1,5 +1,7 @@
 # Day 05 · 查出多算的金额
 
+[本周学习资料](../../resources/README.md#week1) · [对应练习与讲解](../../resources/sql/README.md)
+
 [D04 · 给重复请求一个明确结果](../../days/day-04/README.md)　·　[日历](../../README.md)　·　[D06 · 建立对账规则](../../days/day-06/README.md)
 
 **2027-01-03**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

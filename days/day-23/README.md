@@ -1,5 +1,7 @@
 # Day 23 · 让不同说法找到同一条款
 
+[本周学习资料](../../resources/README.md#week4) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D22 · 项目 A · 双语制度问答](../../days/day-22/README.md)　·　[日历](../../README.md)　·　[D24 · 让回答附上可核验的依据](../../days/day-24/README.md)
 
 **2027-01-21**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

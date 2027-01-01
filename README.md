@@ -1,5 +1,9 @@
 # Rocky · 求职训练与竞赛复习
 
+**[进入 30 天学习资料库](resources/README.md)**　·　[Windows 环境与排错](resources/setup.md)　·　[完整下载](https://github.com/rockybuildingaiweb3-boop/rocky30day/archive/refs/heads/main.zip)
+
+**离线课堂**　[DAY1](DAY1/BankLab-Day01.html) · [DAY2](DAY2/BankLab-Day02.html) · [DAY3](DAY3/BankLab-Day03.html)　下载 HTML 原文件后用浏览器打开。支持本地练习，个人进度留在设备上。
+
 **2026.12.30 — 2027.01.28**　·　30 天主课　·　每天学习 8 小时，另有 3 小时竞赛　·　银行科技与 AI 交付
 
 [DAY1 · 课表与练习包](DAY1/README.md)　·　[DAY2 · 扣款判断与语音复核](DAY2/README.md)　·　[DAY3 · 双账户转账与语音授权](DAY3/README.md)　·　[30 天手册](plans/BankLab-30-Days.pdf)　·　[46 天国际赛历](competitions/calendar.md)　·　[竞赛手册](competitions/BankLab-Competition-Guide.pdf)　·　[导入赛历](competitions/BankLab-Competitions.ics)　·　[错题本](review/errors.md)　·　[模拟面试](interviews/README.md)

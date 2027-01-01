@@ -1,5 +1,7 @@
 # Day 04 · 给重复请求一个明确结果
 
+[本周学习资料](../../resources/README.md#week1) · [对应练习与讲解](../../resources/sql/README.md)
+
 [D03 · 从一笔扣款到两边记账](../../days/day-03/README.md)　·　[日历](../../README.md)　·　[D05 · 查出多算的金额](../../days/day-05/README.md)
 
 **2027-01-02**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

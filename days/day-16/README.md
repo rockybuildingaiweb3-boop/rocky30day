@@ -1,5 +1,7 @@
 # Day 16 · 项目 C · 用 Python 复核报表
 
+[本周学习资料](../../resources/README.md#week3) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D15 · 从命令行走到可展示的工具](../../days/day-15/README.md)　·　[日历](../../README.md)　·　[D17 · 从异常定位到业务看板](../../days/day-17/README.md)
 
 **2027-01-14**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

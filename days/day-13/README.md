@@ -1,5 +1,7 @@
 # Day 13 · 谁能看哪一笔账
 
+[本周学习资料](../../resources/README.md#week2) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D12 · 重试与并发](../../days/day-12/README.md)　·　[日历](../../README.md)　·　[D14 · 周复盘 02 · 从干净环境重跑](../../days/day-14/README.md)
 
 **2027-01-11**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

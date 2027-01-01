@@ -1,5 +1,7 @@
 # Day 01 · 第一笔模拟扣款
 
+[本周学习资料](../../resources/README.md#week1) · [对应练习与讲解](../../resources/java/README.md) · [DAY1 完整离线课堂](../../DAY1/BankLab-Day01.html)
+
 > [打开 DAY1 整合版](../../DAY1/README.md) 获取全天课表、交互手册、Java 练习与备赛项目。下方日课已对齐整合版时间，两个版本共用[当天复盘](review.md)。
 
 [日历](../../README.md)　·　[D02 · 让代码告诉你拒绝原因](../../days/day-02/README.md)

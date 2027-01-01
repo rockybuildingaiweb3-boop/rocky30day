@@ -1,5 +1,7 @@
 # Day 20 · 银行科技模拟面试
 
+[本周学习资料](../../resources/README.md#week3) · [对应练习与讲解](../../resources/interview.md)
+
 [D19 · 部署、回归与考前排错](../../days/day-19/README.md)　·　[日历](../../README.md)　·　[D21 · 周复盘 03 · 只修已有问题](../../days/day-21/README.md)
 
 **2027-01-18**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)

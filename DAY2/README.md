@@ -1,5 +1,9 @@
 # DAY2 · 让代码告诉你拒绝原因
 
+**[完整离线课堂](BankLab-Day02.html)** · [仅主课日历](BankLab-Day02-Study.ics) · [全天日历](BankLab-Day02.ics) · [30 天资料库](../resources/README.md) · [Java 讲解](../resources/java/README.md)
+
+请下载 HTML 原文件后用浏览器打开，里面有完整讲义、练习与文件下载。两个日历选一份，已经有竞赛赛历就只选主课版。
+
 **2026 年 12 月 31 日 · 周四 · 洛杉矶时间**　08:00–22:15　｜　主课 8 小时 · 竞赛 3 小时 · 用餐和休息 3 小时 15 分钟
 
 [课程首页](../README.md) · [DAY1](../DAY1/README.md) · [原日课](../days/day-02/README.md) · [分时讲义](lesson.md) · [答案](answers.md) · [竞赛实验](../competitions/twilio-voice-ai/day02.md) · [自评与复习](review.md) · [DAY3](../DAY3/README.md)

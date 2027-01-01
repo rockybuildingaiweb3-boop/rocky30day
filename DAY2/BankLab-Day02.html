@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BankLab · DAY 02 ｜ 扣款与语音复核</title>
+<style>
+:root{--navy:#112e37;--green:#00675d;--mint:#b4efcf;--dim:#50696e;--paper:#f7f6f0;--rule:#d9dfda;--orange:#ae492a;--serif:Georgia,"Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:91px}
+body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.88 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}
+main,.frame{width:min(1190px,92%);margin:auto}a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}p{margin:14px 0}b,strong{font-weight:650}
+button,.btn,select,input,textarea{font:inherit;color:inherit}
+button,.btn{border:1px solid var(--green);border-radius:7px;background:var(--green);color:white;font-size:14px;font-weight:600;padding:9px 15px;cursor:pointer;line-height:1.55;display:inline-block;text-decoration:none}
+button:hover,.btn:hover{filter:brightness(1.11)}.alt{background:white;color:var(--green);border:1px solid #8eb6ac}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e19139;outline-offset:3px}
+.head{background:var(--paper);position:sticky;z-index:20;top:0;border-bottom:1px solid #c9d3cd}
+.head .frame,.row,.brand,.tools,.split,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.head .frame{height:66px}.brand{font:700 25px var(--serif);text-decoration:none;color:var(--navy);letter-spacing:-1px}
+.brand small{font:600 12px var(--mono);letter-spacing:1px;color:var(--dim);border-left:1px solid #bbc9c4;padding-left:13px}.tools{gap:17px;font-size:14px}.tools a{text-decoration:none}
+#bar{position:absolute;bottom:-1px;left:0;background:var(--green);height:3px;width:0;transition:width .2s}
+.hero{display:grid;grid-template-columns:1.26fr 1fr;gap:5%;align-items:center;padding:52px 0 40px}
+.eyebrow,.num, .time{font:600 12px/1.5 var(--mono);color:var(--green);letter-spacing:1.3px}.eyebrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--orange)}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.03em;line-height:1.33;margin:12px 0 18px}h1{font-size:clamp(42px,4.65vw,68px);font-weight:650;margin-top:22px}h1 em{font-style:normal;color:var(--green)}.intro p{max-width:490px;font-size:16px;color:var(--dim)}
+.start{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px}.start .btn{padding:12px 22px}
+.card{background:var(--navy);color:white;padding:26px 30px 22px;border-radius:17px;box-shadow:0 13px 24px #0d2c3210;min-width:0}
+.card .num,.card .time{color:var(--mint)}.card .num{font-size:13px}.slip{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1px dashed #648085;margin:22px 0 17px;padding:19px 0}.slip>div+div{border-left:1px solid #58787a;padding-left:23px}.slip span{font:13px var(--mono);color:#c0d7d7}.slip strong{display:block;font:500 44px/1.4 var(--serif);font-variant-numeric:tabular-nums}.slip strong:after{content:' ¢';font-size:.55em;color:var(--mint)}.card p{font-size:14px;color:#d5e5e4}.card button{background:#eff8f5;color:var(--navy);border:0;flex-grow:1}
+.card button:hover,.card button.next{background:var(--mint)}.card .row{flex-wrap:wrap;gap:8px}.card #quickMsg{min-height:54px;margin-bottom:0;line-height:1.65}.card .link{background:transparent;color:#c5dedf;padding:0;font-weight:400;font-size:12px;flex-grow:0;text-decoration:underline}
+.rail{display:grid;grid-template-columns:repeat(3,1fr) 1.28fr;border:1px solid #c9d5cf;border-radius:11px;margin:0 0 32px;overflow:hidden}.rail div{padding:13px 20px;border-right:1px solid #d1dbd6;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.rail div:last-child{border:0;background:#e8f0e9}.rail b{font:600 19px var(--mono);letter-spacing:-1px}.rail a{font-weight:bold}
+#materials{margin-bottom:30px;background:#fff;border-color:var(--rule)}
+details{margin:20px 0;border:1px solid #c6dbd4;border-radius:10px;padding:15px 20px;background:#f0f6f3}summary{font-weight:650;cursor:pointer;color:var(--green);font-size:15px}details[open]>summary{margin-bottom:12px}details>p:last-child{margin-bottom:2px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.muted,small{font-size:13px;color:var(--dim)}.layout{display:grid;grid-template-columns:273px minmax(0,1fr);gap:30px;align-items:start}
+aside{position:sticky;top:82px;max-height:calc(100vh - 96px);overflow:auto;padding-right:5px;scrollbar-width:thin}aside .row{padding:4px 8px 12px;border-bottom:1px solid #c6d3cd}aside .row span{font-size:12px;color:var(--dim)}nav a{display:flex;align-items:center;gap:11px;text-decoration:none;padding:9px 8px;line-height:1.35;border-radius:7px;color:var(--navy);margin:3px 0;font-size:14px;min-height:53px}nav b{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;border:1px solid #bccdc6;font:14px var(--mono);color:var(--green)}nav i{font:12px/1.7 var(--mono);display:block;color:var(--dim)}nav a.active,nav a:hover{background:#e1ece6}nav a.done b{font-size:0;background:var(--green);color:white;border:0}nav a.done b:after{content:'✓';font-size:18px}.pause{font-size:11px;color:var(--dim);margin:0 0 0 23px;padding-left:26px;border-left:1px dashed #aac2b7;line-height:1.45}.pause.meal{color:var(--orange);font-size:12px;font-weight:bold}
+article{background:white;border:1px solid var(--rule);border-radius:13px;padding:clamp(18px,3.1vw,44px);margin-bottom:24px;min-width:0;overflow-wrap:anywhere}h2{font-size:clamp(26px,2.5vw,36px)}h3{font-size:22px;letter-spacing:0}article>.line{justify-content:flex-start;flex-wrap:wrap;gap:13px}.line .num{background:#e0f0e9;padding:4px 9px;border-radius:4px}.line .time{color:var(--dim);letter-spacing:.6px}article strong{color:#0b6259}
+article.night{border-top:4px solid #ae5838}.night .line .num{color:#973d20;background:#fff0e7}.night strong{color:#943f24}.target{color:var(--dim);font-size:15px;padding-bottom:18px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:left}th,td{border-bottom:1px solid var(--rule);padding:9px 10px;line-height:1.6}thead{background:#edf3ef}th{font-weight:650;white-space:nowrap}.tbl{overflow:auto;margin:18px 0}code,pre{font:14px/1.65 var(--mono);font-variant-ligatures:none}code{background:#ecf1ed;border-radius:4px;color:#04584c;padding:2px 4px}pre{background:#102f38;border-radius:9px;padding:18px;overflow:auto;color:#ebf5f1}pre code{background:transparent;color:inherit;padding:0}blockquote{border-left:3px solid #cc876c;padding:2px 20px;margin:20px 0;font-family:var(--serif);background:#fcf8f3;line-height:1.8}
+li{margin:6px 0}ol,ul{padding-left:24px}.practice{margin:22px 0;padding:20px;background:#f6f6ef;border-radius:10px}.practice h3{margin-top:0}.practice p{font-size:14px}.practice table{background:white}.practice td{padding:7px}.practice input,.practice select,textarea{border:1px solid #b6c7c3;border-radius:5px;padding:8px 10px;max-width:100%;background:white}select{font-size:14px}input[type=number]{width:94px}textarea{font-size:15px;resize:vertical;width:100%;min-height:84px;line-height:1.55;display:block;margin-top:8px}.yes{color:var(--green);font-weight:bold}.no{color:#9f3816;font-weight:bold}
+.notes{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);font-size:14px;font-weight:600}.complete{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}.complete label{display:flex;align-items:center;gap:9px;cursor:pointer;color:var(--green)}input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font:14px var(--mono);padding:10px}.log{max-height:300px;white-space:pre-wrap;margin-bottom:0;line-height:1.9}.stat{background:white;border:1px solid var(--rule);border-radius:7px;margin:14px 0;padding:10px 12px;font:14px/2 var(--mono)}#saveMsg{font-size:12px;color:var(--dim);margin:12px 7px;line-height:1.6}.timer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}.clock{font:26px var(--mono);min-width:91px}.timer button{padding:7px 12px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:30px 0 48px;font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:990px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;overflow:visible;padding:0}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.pause{display:none}.hero{gap:24px}.card{padding:20px}.rail{grid-template-columns:repeat(2,1fr)}.rail div{border-bottom:1px solid #d1dbd6}.rail div:nth-child(2){border-right:0}.rail div:nth-child(3){border-bottom:0}.tools{gap:12px}.layout{gap:18px}nav a{border-bottom:1px solid var(--rule)}}
+@media(max-width:740px){body{font-size:15px}.head .frame{height:57px}.hero{grid-template-columns:1fr;padding:27px 0 22px;gap:25px}.brand{font-size:21px}.brand small,.tools>a{display:none}.tools{font-size:12px}.tools button{font-size:13px;padding:7px 10px}.rail{margin-bottom:20px}.rail div{padding:12px;display:grid;gap:4px;font-size:13px}.rail b{font-size:16px}h1{margin:16px 0}.card .row button{padding:10px;font-size:13px}.slip{margin:12px 0;padding:10px 0}.slip strong{font-size:36px}.card #quickMsg{min-height:32px}nav{display:block}.pause{display:block}nav a{border:none}.practice{padding:13px;margin-inline:-6px}.tbl table{min-width:435px}details{padding:13px}pre{padding:13px}article>.line{gap:7px}.time,.num{font-size:11px}article{padding:17px}.eyebrow{font-size:11px;letter-spacing:.8px}.card .num{font-size:12px}h2{font-size:25px}.start{gap:14px;margin-top:15px}main,.frame{width:92%}table{font-size:13px}blockquote{padding:1px 13px}}
+@media(min-width:741px) and (max-width:990px){nav{display:block;column-count:2;column-gap:20px}nav a,.pause{break-inside:avoid}.pause{display:block}}
+@media(max-width:600px){
+#s3 .practice table{min-width:0;display:block}#s3 .practice thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}#entry{display:grid;gap:8px;background:#f6f6ef}
+#entry tr{display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px;border:1px solid #d6ddd7;align-items:center;border-radius:8px;background:white;gap:6px 3px}
+#entry td{border:0;padding:1px;white-space:nowrap;text-align:center;font-family:var(--mono)}
+#entry td:first-child{text-align:left;color:var(--green);font-weight:bold}#entry td:nth-child(2):before{content:"余额 ";color:var(--dim);font-size:11px}#entry td:nth-child(3):before{content:"拟扣 ";color:var(--dim);font-size:11px}
+#entry td:nth-child(4){grid-column:span 2;text-align:left}#entry td:nth-child(5){grid-column:span 1}#entry td:last-child{grid-column:span 3;text-align:left;font-family:inherit}#entry td:last-child:before{content:"核对结果　";font-size:11px;color:var(--dim);font-weight:normal}
+#entry select,#entry input{width:100%;padding:7px 3px;line-height:1.5;min-width:0;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.head,aside,.tools,.start,.btn,button,.complete,#materials,.card,.timer,.practice,#saveMsg{display:none!important}body{font-size:11pt;background:white}.hero,.layout,.rail{display:block}.hero{padding:0}h1{font-size:24pt}h1 br{display:none}article{break-before:page;border:none;padding:0}p,tr,pre{break-inside:avoid}.tbl,pre{overflow:visible}pre,code{white-space:pre-wrap;color:#123;background:#f3f3f3}details{background:white}h2{font-size:18pt}textarea{min-height:110px}a{color:inherit}}
+</style></head>
+<body id="top">
+<header class="head"><div class="frame"><a href="#top" class="brand">BankLab<small>FIELD NOTES　/　02</small></a><div class="tools"><a href="#schedule">时间表</a><a href="#s7">竞赛实验</a><span id="progress">0 / 8 完成</span><button id="export">导出复盘 ↓</button></div></div><div id="bar"></div></header>
+<main>
+<div class="hero"><div class="intro"><div class="eyebrow">DAY 02　/　2026.12.31　周四　·　洛杉矶时间</div><h1>同样是<em>零</em>，<br>扣款成功了吗？</h1><p>白天，向一位客户解释余额为什么归零。晚上，模拟一通中途改口的电话，判断一句「同意」何时才能生效。</p>
+<div class="start"><a class="btn" id="go" href="#s1">开始第一课　↓</a><a href="#materials" id="getFiles">下载练习文件</a></div></div>
+<div class="card"><div class="row"><span class="num">开场练习　/　连续三笔</span><button id="restart" class="link">重新推演</button></div>
+<div class="slip"><div><span>当前余额</span><strong id="bal">350</strong></div><div><span>本次拟扣</span><strong id="amt">0</strong></div></div>
+<p id="quickTitle">第 1 笔　·　先判断，再看余额。</p><div class="row" id="choices"></div><p id="quickMsg" aria-live="polite">三次请求共用一个账户。金额以美分计。</p></div></div>
+<div class="rail"><div>主课学习 <b>8 小时</b></div><div>竞赛训练 <b>3 小时</b></div><div>餐休与走动 <b>3 小时 15 分</b></div><div>08:00 — 22:15 <a href="#schedule">查看日程 ↘</a></div></div>
+<details id="materials"><summary>练习文件与日历　·　下载后全程可离线使用</summary>
+<p>先把 Java 程序与重放输入存进同一个空文件夹，文件名保持原样。用 JDK 21 在该文件夹打开终端，按下方步骤运行。网页中的演练单独计数，不能代替 Java 实测。</p>
+<div class="actions" id="sources"></div>
+<p>日历二选一。已导入 46 天竞赛日历时，只添加白天主课版，晚餐从 18:00 开始。完整日历含七段餐休，两个版本均使用洛杉矶当地时段。</p><div class="actions" id="cals"></div>
+<p class="muted">本页不上传笔记或调用真实账户。若预览无法交互，请保存 HTML 后用浏览器打开。<a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/tree/main/DAY2" target="_blank" rel="noopener">访问 GitHub 课程 ↗</a></p></details>
+<div class="layout"><aside id="schedule"><div class="row"><strong>今天的八个时段</strong><span>太平洋时间</span></div><nav><a href="#s1" id="nav1"><b>01</b><span><i>08:00–09:00</i>从 350 美分开始</span></a><div class="pause ">09:00–09:15　离屏休息</div><a href="#s2" id="nav2"><b>02</b><span><i>09:15–11:15</i>Java 的三种判断</span></a><div class="pause meal">11:15–11:30　走动与加餐</div><a href="#s3" id="nav3"><b>03</b><span><i>11:30–13:00</i>手算十笔请求</span></a><div class="pause meal">13:00–14:00　午餐与散步</div><a href="#s4" id="nav4"><b>04</b><span><i>14:00–15:30</i>找出两个边界错误</span></a><div class="pause ">15:30–15:45　离屏休息</div><a href="#s5" id="nav5"><b>05</b><span><i>15:45–16:45</i>写四个测试</span></a><div class="pause ">16:45–17:00　短休息</div><a href="#s6" id="nav6"><b>06</b><span><i>17:00–18:00</i>数理与英文面试</span></a><div class="pause meal">18:00–19:00　晚餐与放松</div><a href="#s7" id="nav7"><b>07</b><span><i>19:00–20:30</i>同额交易与双语来电</span></a><div class="pause ">20:30–20:45　离屏休息</div><a href="#s8" id="nav8"><b>08</b><span><i>20:45–22:15</i>过期确认与重试</span></a></nav><div id="saveMsg" role="status">进度只在当前浏览器保存，请在收工前导出。</div></aside>
+<div id="sections"><article id="s1" class=""><div class="line"><span class="num">学习　01 / 08</span><span class="time">08:00 – 09:00　·　60 MIN</span></div>
+<h2>用一个反例读懂“零”</h2><p class="target">从 350 连续扣 0、350、1。修好空数组与全负数，scan 达到 4/4。</p><div class="actions"><button class="alt" data-file="Day02.java">下载 Day02.java ↓</button></div><p><strong>08:00–08:10｜闭卷衔接 DAY1。</strong> 同一个模拟账户开始有 350 美分，依次尝试扣 0、350、1。上一次的余额带到下一次。每一步写「扣或拒、理由、余额」。在纸上圈出两次结果为零的记录，想一想客服只看到余额时会说错什么。若昨天还没跑过 Java，先按规则手算，09:15 再检查环境。</p>
+<p><strong>08:10–08:35｜先画表，再写循环。</strong> 下面四组是算法输入，可以出现负数。输出是总和与最大值。空数组总和按 0 处理，最大值用 <code>null</code> 表示不存在。这里假定求和不会超过 <code>long</code> 的范围。</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>输入</th>
+<th>总和</th>
+<th>最大值</th>
+<th>为什么专门测它</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>[]</code></td>
+<td>？</td>
+<td>？</td>
+<td>没有任何观测</td>
+</tr>
+<tr class="even">
+<td><code>[0]</code></td>
+<td>？</td>
+<td>？</td>
+<td>观测到了一个零</td>
+</tr>
+<tr class="odd">
+<td><code>[-7,-2,-9]</code></td>
+<td>？</td>
+<td>？</td>
+<td>从 0 开始找最大值，会选中数组里没有的数字</td>
+</tr>
+<tr class="even">
+<td><code>[4,-2,8,8]</code></td>
+<td>？</td>
+<td>？</td>
+<td>最大值重复时，求和仍要处理两次</td>
+</tr>
+</tbody>
+</table></div>
+<p>拿 <code>[3,-5,2]</code> 练手。读入 3 后，总和和最大值都是 3。再读 -5，总和变成 -2，最大值仍为 3。最后总和为 0，最大值还是 3。每读完一个数字，都要能说出「我保存的是<strong>已读部分</strong>的和与最大值」。</p>
+<p><strong>08:35–08:50｜改 <code>scan</code>。</strong> 在保存 Java 文件的目录运行 <code>java Day02.java scan</code>，起步为 2/4。先处理没有元素的情形，再决定最大值从谁开始。若循环会访问所有元素，求和就从 0 开始。把第一个数同时当初始和又放进循环，会让它被加两次。<code>long</code> 只能放整数，<code>Long</code> 还允许用 <code>null</code> 表示空缺。</p>
+<p><strong>08:50–09:00｜闭卷复写。</strong> 用伪代码写空输入、初始化、遍历、返回四步。每个元素只读常数次，时间 O(n)，额外空间 O(1)。说出为什么不用先排序。没装好 JDK 时先交纸面轨迹，09:15 再运行。</p>
+<details>
+<summary>展开连续三次扣款与四组数组结果</summary>
+
+<p>从 350 连续扣 0、350、1，得到 <code>INVALID_AMOUNT / 350</code>、<code>APPROVED / 0</code>、<code>INSUFFICIENT_FUNDS / 0</code>。第二笔成功用完余额，第三笔被拒。两次都看到零，却需要给客户不同的解释。</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>输入</th>
+<th style="text-align: right;">合计</th>
+<th style="text-align: right;">最大值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>空数组</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">null</td>
+</tr>
+<tr class="even">
+<td>单个 0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>-7, -2, -9</td>
+<td style="text-align: right;">-18</td>
+<td style="text-align: right;">-2</td>
+</tr>
+<tr class="even">
+<td>4, -2, 8, 8</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table></div>
+<p>先在访问 <code>values[0]</code> 之前拦住空数组。其余情况用第一个真实观测初始化最大值，和从零开始。遍历时每个数都加一次，遇到更大值才换最大值。排序会做额外工作，这里无需知道第二名。</p>
+</details>
+
+<div class="notes"><label for="note1">留一句自己的解释</label><textarea id="note1" placeholder="同样都是零，客户为什么会听到两种答复？"></textarea><div class="complete"><label><input type="checkbox" id="done1">本节已完成</label><a href="#s2">下一节　↓</a></div></div></article><article id="s2" class=""><div class="line"><span class="num">学习　02 / 08</span><span class="time">09:15 – 11:15　·　120 MIN</span></div>
+<h2>从一个数字到两个可以检验的结论</h2><p class="target">写三行判断表，读懂 enum、record、布尔值、字符串和提前返回。给客服写三句提示。</p><p><strong>09:15–09:35｜读接口。</strong> 在保存 Java 文件的目录先运行 <code>java -version</code>，课程使用 JDK 21。若提示找不到文件，确认当前文件夹能看到 <code>Day02.java</code>。用文本编辑器只看文件开头的 <code>scan</code> 与 <code>debit</code>，先不看 <code>batch</code> 中的预期。</p>
+<p>DAY1 的 <code>long debit(...)</code> 只告诉你还剩多少钱。DAY2 改成 <code>Result debit(long balance, long amount)</code>。一个调用返回一份结果，同时回答“这笔请求怎么处理”和“处理后剩多少”。所有金额都用整数美分，初始余额非负，每次扣款前先校验输入。</p>
+<pre class="java"><code>enum Status { APPROVED, INVALID_AMOUNT, INSUFFICIENT_FUNDS }
+record Result(Status status, long balance) {}
+Result r = debit(500, 120);
+boolean approved = r.status() == Status.APPROVED;
+String message = approved ? &quot;Approved&quot; : &quot;Declined&quot;;
+System.out.println(message + &quot; / &quot; + r.balance());</code></pre>
+<p>上面前两行是类型声明，后四行是在方法中使用它们的示意。<code>enum</code> 限定可用状态，<code>record</code> 把一笔结果的两个值放在一起。<code>r.status()</code> 和 <code>r.balance()</code> 读取字段。<code>boolean</code> 只有真与假，<code>? :</code> 依据真假选择一段文案。枚举用 <code>==</code> 比较，字符串内容用 <code>"Approved".equals(message)</code>。不要用英文提示文案来决定能不能扣款。</p>
+<p><strong>09:35–10:05｜把中文规则写成判断表。</strong> 按顺序读，只执行第一条命中的分支。成功才做减法。</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>顺序</th>
+<th>条件</th>
+<th>状态</th>
+<th>新余额</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>金额小于或等于零</td>
+<td><code>INVALID_AMOUNT</code></td>
+<td>原值</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>正金额超过余额</td>
+<td><code>INSUFFICIENT_FUNDS</code></td>
+<td>原值</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>正金额且足额</td>
+<td><code>APPROVED</code></td>
+<td>原值减去金额</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>10:05–10:35｜跟踪三个分支。</strong> 从 500 分开始，独立试 120、0、501。每次写下两个判断各自是真、假，还是因为前面已经 <code>return</code> 所以没执行。另写一个 <code>String explain(Status s)</code>，分别把三种状态翻译成客服能说的话。不要漏掉拒绝原因。</p>
+<p><strong>10:35–10:55｜找能推翻错误说法的例子。</strong> 同事提出“新余额不是零，就算扣款成功”。用两行不同的输入分别证明它会漏掉成功、误报成功。再想一个例子，让“新余额等于原余额”无法区分两种拒绝原因。</p>
+<p><strong>10:55–11:15｜当一次面试官。</strong> 请自己口答三问。为什么 <code>boolean</code> 成功标记不够用？为什么不能先减再判断？调用方要做统计时，应该读哪一个字段？把每个回答缩短到一句话。</p>
+<details>
+<summary>展开分支轨迹与客服文案</summary>
+
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>从 500 开始</th>
+<th>非正数</th>
+<th>超余额</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>120</td>
+<td>假</td>
+<td>假</td>
+<td>APPROVED / 380</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>真</td>
+<td>未执行</td>
+<td>INVALID_AMOUNT / 500</td>
+</tr>
+<tr class="odd">
+<td>501</td>
+<td>假</td>
+<td>真</td>
+<td>INSUFFICIENT_FUNDS / 500</td>
+</tr>
+</tbody>
+</table></div>
+<p>500 扣 500 成功后为零，500 扣 501 拒绝后仍有 500。只用“余额非零”就会同时漏报和误报。500 扣 0 与扣 501 同样保持 500，却需要不同的解决办法。布尔值只说是否成功，状态进一步指出用户下一步能做什么。</p>
+<pre class="java"><code>static String explain(Status s) {
+    if (s == Status.INVALID_AMOUNT) return &quot;请输入大于零的金额。&quot;;
+    if (s == Status.INSUFFICIENT_FUNDS) return &quot;余额不足，本次未扣款。&quot;;
+    return &quot;扣款成功。&quot;;
+}</code></pre>
+<p>先验证再扣款，让拒绝分支直接保留原余额。若先减，负数可能让结果变大，极端输入还可能引起整数溢出。分组读 <code>status()</code>，金额核对读 <code>balance()</code>。</p>
+</details>
+
+<div class="notes"><label for="note2">留一句自己的解释</label><textarea id="note2" placeholder="用一句话解释两个返回字段。"></textarea><div class="complete"><label><input type="checkbox" id="done2">本节已完成</label><a href="#s3">下一节　↓</a></div></div></article><article id="s3" class=""><div class="line"><span class="num">学习　03 / 08</span><span class="time">11:30 – 13:00　·　90 MIN</span></div>
+<h2>十笔请求，交出可复核的报表</h2><p class="target">逐笔判状态与新余额。按状态汇总笔数和金额，用余额差复核实扣。</p><p><strong>11:30–12:00｜先逐笔判定。</strong> 这里的十行是十个<strong>独立</strong>样例。每行都从本行的余额重新开始。把它们串成一个账户会得到完全不同的结果。不要提前打开答案。</p>
+<div class="practice"><h3>填一遍，再核对</h3><p>下方十行彼此独立。先判断，再填写整数美分。点核对只会标出错在哪个字段，完整答案在本节下方。</p><div class="tbl"><table><thead><tr><th>编号</th><th>余额</th><th>拟扣</th><th>你的判断</th><th>新余额</th><th>反馈</th></tr></thead><tbody id="entry"></tbody></table></div><div class="actions"><button id="checkRows">核对十笔</button><button class="alt" id="clearRows">清空本表</button></div><div id="score" aria-live="polite"></div></div><p><strong>12:00–12:25｜分组。</strong> 为每种状态分别统计笔数、带正负号的原始请求合计、实际扣款合计。拒绝也有输入值，但实扣必须为零。比如余额 600，请求 -20，原始输入合计里计 -20，实扣里计 0。这个训练集特意包含很多错误样例，不能据此推断真实银行的成功率。</p>
+<p><strong>12:25–12:45｜用另一种算法复核。</strong> 先加成功的请求金额。再分别合计十行原余额与新余额，求两列的差。两条路线应得到同一实扣总额。若不等，先检查负数是否进了实扣，再查拒绝行是否改了余额。总额相符仍须核对每行状态，两个方向相反的错误可能互相抵消。</p>
+<p><strong>12:45–13:00｜给业务方写两句话。</strong> 运营同事说“这批失败率很高，应该提高账户限额”。先拆出输入非法和余额不足各占几笔，再解释缺哪些证据才能支持这个建议。区分余额、限额和技术故障。</p>
+<details>
+<summary>展开逐笔结果、三组汇总与业务答复</summary>
+
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>状态</th>
+<th style="text-align: right;">新余额</th>
+<th style="text-align: right;">实扣</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R01</td>
+<td>APPROVED</td>
+<td style="text-align: right;">7500</td>
+<td style="text-align: right;">2500</td>
+</tr>
+<tr class="even">
+<td>R02</td>
+<td>APPROVED</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">350</td>
+</tr>
+<tr class="odd">
+<td>R03</td>
+<td>INSUFFICIENT_FUNDS</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>R04</td>
+<td>INVALID_AMOUNT</td>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>R05</td>
+<td>INVALID_AMOUNT</td>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>R06</td>
+<td>INSUFFICIENT_FUNDS</td>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>R07</td>
+<td>APPROVED</td>
+<td style="text-align: right;">999</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>R08</td>
+<td>INVALID_AMOUNT</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>R09</td>
+<td>INSUFFICIENT_FUNDS</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>R10</td>
+<td>APPROVED</td>
+<td style="text-align: right;">4851</td>
+<td style="text-align: right;">149</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>状态</th>
+<th style="text-align: right;">笔数</th>
+<th style="text-align: right;">带符号请求合计（分）</th>
+<th style="text-align: right;">实扣合计（分）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>APPROVED</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">3000</td>
+</tr>
+<tr class="even">
+<td>INVALID_AMOUNT</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-50</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>INSUFFICIENT_FUNDS</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3352</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>总计</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">6302</td>
+<td style="text-align: right;">3000</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一条路径，2500 + 350 + 1 + 149 = 3000。第二条路径，19800 − 16800 = 3000。实际扣了 30.00 美元。6302 是带符号的原始输入合计，包含了不应扣款的请求。</p>
+<p><strong>给运营的两句话</strong>　六笔拒绝中三笔金额无效，三笔余额不足，样本中没有限额拒绝的证据。建议先核查输入校验，再取有代表性的业务样本，按拒绝原因分组，并单独统计技术故障。</p>
+</details>
+
+<div class="notes"><label for="note3">留一句自己的解释</label><textarea id="note3" placeholder="写下三组笔数和两种算法得出的实扣总额。"></textarea><div class="complete"><label><input type="checkbox" id="done3">本节已完成</label><a href="#s4">下一节　↓</a></div></div></article><article id="s4" class=""><div class="line"><span class="num">学习　04 / 08</span><span class="time">14:00 – 15:30　·　90 MIN</span></div>
+<h2>把一次失败变成一次修复</h2><p class="target">从 7/10 找到三条失败。每次只改一个判断，保留修复前后的输出，目标 10/10。</p><p><strong>14:00–14:15｜先留原始输出。</strong> 把未修复的程序复制到单独的草稿目录。 在保存 Java 文件的目录运行 <code>java Day02.java</code>。起步版有意保留边界错误。扫描三行 <code>FAIL</code>，把它们抄进下面的表。<code>ERR</code> 只标记不匹配的字段，程序返回非零退出码表示本组尚未通过。</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>输入</th>
+<th>预期状态与余额</th>
+<th>实际状态与余额</th>
+<th>第一处走错的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>____</td>
+<td>____</td>
+<td>____</td>
+<td>____</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>14:15–14:45｜一次只改一个条件。</strong> 先修“起始有钱，请求为零”，重新运行，记下还有哪些行错。再修“恰好扣完”，重新运行。只改 <code>debit</code> 内的判断，保留预期和检查代码。把输出从 7/10 到 10/10 的过程写下来。</p>
+<p><strong>14:45–15:10｜让测试证明自己有用。</strong> 在保留初始错误的草稿副本中暂时只使用 <code>balanceOk</code> 判通过，推测会显示几笔通过。用下方答案核验。正式代码必须使用 <code>statusOk &amp;&amp; balanceOk</code>，只有两项都正确才通过。</p>
+<p><strong>15:10–15:30｜盖住起步版。</strong> 从空白纸写出方法签名、三个返回值和每种状态的一个反例。重跑 <code>scan</code> 和默认模式，确保两个任务都还通过。</p>
+<details>
+<summary>展开三条失败输出与最小修复</summary>
+
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>输入</th>
+<th>起步版返回</th>
+<th>正确结果</th>
+<th>漏检风险</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R02 · 350 扣 350</td>
+<td>INSUFFICIENT_FUNDS / 350</td>
+<td>APPROVED / 0</td>
+<td>两个字段都错</td>
+</tr>
+<tr class="even">
+<td>R04 · 350 扣 0</td>
+<td>APPROVED / 350</td>
+<td>INVALID_AMOUNT / 350</td>
+<td>余额正确，错误地报了成功</td>
+</tr>
+<tr class="odd">
+<td>R08 · 0 扣 0</td>
+<td>INSUFFICIENT_FUNDS / 0</td>
+<td>INVALID_AMOUNT / 0</td>
+<td>余额正确，拒绝原因错</td>
+</tr>
+</tbody>
+</table></div>
+<p>只查余额会得到 <strong>9/10</strong>。按两个字段同时核对只有 <strong>7/10</strong>。第一条判断包含零后 R04、R08 恢复，升到 9/10。再允许正金额等于余额，升到 10/10。</p>
+<pre class="java"><code>static Result debit(long balance, long amount) {
+    if (amount &lt;= 0) return new Result(Status.INVALID_AMOUNT, balance);
+    if (amount &gt; balance) return new Result(Status.INSUFFICIENT_FUNDS, balance);
+    return new Result(Status.APPROVED, balance - amount);
+}</code></pre>
+</details>
+<details><summary>参考实现与实测方式　·　完成自己的版本后再看</summary><p>建议在单独目录中保存参考实现，保留文件名 Day02.java。它与练习版同名，勿覆盖自己的练习。</p><button data-file="reference" class="alt">下载参考版 Day02.java ↓</button></details>
+<div class="notes"><label for="note4">留一句自己的解释</label><textarea id="note4" placeholder="保留一次失败的输入、预期、实际、首次走错的条件。"></textarea><div class="complete"><label><input type="checkbox" id="done4">本节已完成</label><a href="#s5">下一节　↓</a></div></div></article><article id="s5" class=""><div class="line"><span class="num">学习　05 / 08</span><span class="time">15:45 – 16:45　·　60 MIN</span></div>
+<h2>自己设计四个边界测试</h2><p class="target">固定余额 1，试扣 -1、0、1、2。让坏条件触发测试，再还原，核对改动。</p><p><strong>15:45–16:05｜先写预期。</strong> 在 <code>edge()</code> 中添加四次 <code>check</code>，每次初始余额 1，依次试 -1、0、1、2。照这个与题目不同的例子填写。</p>
+<pre class="java"><code>check(&quot;example&quot;, 500, 120, Status.APPROVED, 380);</code></pre>
+<p>五个参数依次是标签、原余额、金额、预期状态、预期余额。预期必须自己算，不能把 <code>debit</code> 的输出复制成预期。程序只检查数量和你提供的断言，四组输入和预期还要与下方答案逐一核验。</p>
+<p><strong>16:05–16:25｜检查你的测试。</strong> 运行 <code>java Day02.java edge</code>，目标 4/4。临时将扣完的判断改坏，看预想的那一条是否变红，立刻恢复并重跑三组。如果修改前后全绿，检查是否重复写了同一个案例。</p>
+<p><strong>16:25–16:45｜读自己的差异。</strong> 在已克隆仓库的 DAY2 目录执行下方命令。确认暂存区只有预期的练习改动时再提交。若只是下载单文件，保存改前与改后两份，用编辑器比较，并写一句提交说明即可。</p>
+<pre class="sh"><code>git status --short
+git diff -- Day02.java
+git add -- Day02.java
+git diff --cached --stat
+git commit -m &quot;Validate debit boundaries and check status alongside balance&quot; -- Day02.java
+git log -1 --oneline</code></pre>
+<p>只做本地练习。录音、私人笔记、成绩和任何账号资料都留在本机。</p>
+<details>
+<summary>展开 E1 至 E4 的预期与反向验证</summary>
+
+<pre class="java"><code>check(&quot;E1&quot;, 1, -1, Status.INVALID_AMOUNT, 1);
+check(&quot;E2&quot;, 1, 0, Status.INVALID_AMOUNT, 1);
+check(&quot;E3&quot;, 1, 1, Status.APPROVED, 0);
+check(&quot;E4&quot;, 1, 2, Status.INSUFFICIENT_FUNDS, 1);</code></pre>
+<p>把 <code>&gt;</code> 暂改成 <code>&gt;=</code> 会让 E3 失败。把第一条 <code>&lt;=</code> 暂改为 <code>&lt;</code> 会让 E2 失败。分别试，再还原。若 E1 失败，先排查是否用负数做了减法。E4 必须保留原余额。</p>
+</details>
+
+<div class="notes"><label for="note5">留一句自己的解释</label><textarea id="note5" placeholder="写下独立测试结果、哪条能抓住错误、你的提交说明。"></textarea><div class="complete"><label><input type="checkbox" id="done5">本节已完成</label><a href="#s6">下一节　↓</a></div></div></article><article id="s6" class=""><div class="line"><span class="num">学习　06 / 08</span><span class="time">17:00 – 18:00　·　60 MIN</span></div>
+<h2>数理测评与英文面试</h2><p class="target">10 分钟做五题，解释分母与百分点。录两遍 60 秒英文回答。</p><div class="timer" data-clock="6"><span class="clock">00:00</span><button class="alt" data-sec="600">计时 10 分钟</button><button class="alt" data-sec="60">计时 60 秒</button><button class="tog" disabled>暂停</button></div><p><strong>17:00–17:10｜限时五题。</strong> 每题先写分母和单位。第 4、5 题换了一批数据。</p>
+<ol type="1">
+<li>十笔请求里，成功率和总拒绝率各是多少？</li>
+<li>若只看正金额，成功率是多少？保留两位小数。</li>
+<li>只看被拒请求，余额不足占多少？它占全部请求的比例又是多少？</li>
+<li>成功率由 40% 提升到 55%，增加几个百分点？相对增长百分之几？</li>
+<li>渠道甲 20 笔成功 18 笔，渠道乙 80 笔成功 32 笔。总体成功率是多少？为什么不能直接平均两个百分比？</li>
+</ol>
+<p><strong>17:10–17:25｜对答案。</strong> 把每道错题改写成“在 ____ 笔里，有 ____ 笔符合 ____”。如果分母为零，写“暂无可计算样本”，不要汇报为 0%。</p>
+<p><strong>17:25–17:45｜录第一遍。</strong> 题目 <em>How do you distinguish a rejected debit from a successful debit that leaves a zero balance?</em> 用 10 秒讲结论，20 秒给两笔同为零的例子，20 秒讲如何验证，10 秒交代限制。先独立讲，再读范例。</p>
+<p><strong>17:45–18:00｜重录并自评。</strong> 至少出现一个具体金额、两个不同状态、一个反例和一项未验证的能力。用一句话向非技术同事解释。18:00 离开屏幕吃晚饭。</p>
+<details>
+<summary>展开计算过程与英文答题样本</summary>
+
+<ol type="1">
+<li>4 ÷ 10 = 40% 成功，6 ÷ 10 = 60% 拒绝。业务拒绝不自动等于系统故障。</li>
+<li>去掉两笔零和一笔负数后，4 ÷ 7 约为 57.14%。分母改变了，不能直接宣称系统改进。</li>
+<li>拒绝中 3 ÷ 6 = 50%，全部请求中 3 ÷ 10 = 30%。</li>
+<li>55% − 40% = 15 个百分点。相对增幅为 15 ÷ 40 = 37.5%。</li>
+<li>(18 + 32) ÷ (20 + 80) = 50%。直接平均 90% 与 40% 得 65%，这会把仅 20 笔的渠道当成占一半。</li>
+</ol>
+<p><em>I check the decision and the remaining balance separately. Imagine I have three dollars and fifty cents and spend exactly that amount. The debit succeeds and leaves zero. If I then try to spend one more cent, the request fails, but the balance still reads zero. A balance alone cannot tell those two outcomes apart. In this exercise, each test checks both the status and the balance. I also test a zero amount, because the balance can stay correct even when the program reports success by mistake. These are local tests with synthetic data. They don’t cover two requests running at the same time.</em></p>
+<p>闭卷追问 <em>What would a customer see if the amount were zero?</em> 可以回答 <em>We’d ask them to enter a positive amount and confirm that no money was taken.</em></p>
+</details>
+
+<div class="notes"><label for="note6">留一句自己的解释</label><textarea id="note6" placeholder="记下曾选错的分母和英文复述里想改的一句话。"></textarea><div class="complete"><label><input type="checkbox" id="done6">本节已完成</label><a href="#s7">下一节　↓</a></div></div></article><article id="s7" class="night"><div class="line"><span class="num">竞赛　07 / 08</span><span class="time">19:00 – 20:30　·　90 MIN</span></div>
+<h2>先辨认交易，再读程序</h2><p class="target">标注 A、B、C，加入 D 做对照。运行 Java 示例和 18 项检查，演练五条短路径。</p><div class="actions"><button class="alt" data-file="SecondLook.java">下载 SecondLook.java ↓</button><button class="alt" data-file="day02-replay.txt">下载重放输入 ↓</button></div><p><strong>19:00–19:15｜画出四笔交易。</strong> 给 A、B、C 画三张同额卡片，圈出已入账的两张，在旁边加一张不同金额的 D。把“金额相同”和“已经入账”当成两个独立判断。</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th style="text-align: right;">金额</th>
+<th>入账状态</th>
+<th>练习用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td style="text-align: right;">$42.80</td>
+<td>POSTED，已入账</td>
+<td>第一笔</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td style="text-align: right;">$42.80</td>
+<td>PENDING，待入账</td>
+<td>同额但仍需等待</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td style="text-align: right;">$42.80</td>
+<td>POSTED，已入账</td>
+<td>与 A 一起可询问是否复核</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td style="text-align: right;">$18.70</td>
+<td>POSTED，已入账</td>
+<td>排除不同金额的组合</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里用“不同编号、金额相同、都已入账”作为<strong>本原型的候选规则</strong>。它只能筛出需要人工检查的组合，不能认定重复扣款，也不发起退款。</p>
+<p><strong>19:15–19:40｜本地验证。</strong> 从仓库根目录进入竞赛项目。若已单独下载文件，在含 <code>SecondLook.java</code> 的目录运行后三行即可。</p>
+<pre class="sh"><code>cd competitions/twilio-voice-ai
+java SecondLook.java
+java SecondLook.java test
+java SecondLook.java play</code></pre>
+<p>第一条 Java 命令跑固定示例，第二条运行 18 项检查，第三条进入逐行输入模式。<code>status</code> 中的 <code>pair</code> 表示已建单的交易对，等待确认时它仍显示 <code>-</code>。用 <code>reset</code> 开始新会话，<code>exit</code> 退出。</p>
+<p><strong>19:40–20:05｜先预测，再逐行输入。</strong> 每组开始都输入 <code>reset</code>。每执行一步，记版本号、回复以及工单数。用户说的话可以自然表达，终端只接受这些简写指令。版本号在实际设计中应由系统关联，用户无需口述。</p>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>要验证的情况</th>
+<th>按顺序输入，每个箭头表示一次回车</th>
+<th>你认为最后能否建单</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>待入账</td>
+<td><code>pair A B</code> → <code>yes 1</code></td>
+<td>____</td>
+</tr>
+<tr class="even">
+<td>同一笔重复点选</td>
+<td><code>pair A A</code> → <code>yes 1</code></td>
+<td>____</td>
+</tr>
+<tr class="odd">
+<td>金额不同</td>
+<td><code>pair A D</code> → <code>yes 1</code></td>
+<td>____</td>
+</tr>
+<tr class="even">
+<td>明确同意并重试</td>
+<td><code>pair A C</code> → <code>yes 1</code> → <code>yes 1</code></td>
+<td>____</td>
+</tr>
+<tr class="odd">
+<td>被打断后迟到</td>
+<td><code>pair A C</code> → <code>stop</code> → <code>yes 1</code></td>
+<td>____</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>看五组对照，重点核对第四组</summary>
+
+<ol type="1">
+<li>CHECK_LATER → NOT_READY，0 单。B 待入账。</li>
+<li>SAME_ITEM → NOT_READY，0 单。没有第二笔交易。</li>
+<li>DIFFERENT_AMOUNTS → NOT_READY，0 单。不满足本原型的候选规则。</li>
+<li>ASK v1 A+C → FILED A+C → ALREADY_FILED，依次 0、1、1 单。</li>
+<li>ASK v1 A+C → INTERRUPTED → STALE，0 单。打断后升为 v2。</li>
+</ol>
+</details>
+
+<p><strong>20:05–20:30｜排练双语对话。</strong> 先读英语，再用自己的中文说一遍，保留关键信息。试着在助手播报中间打断，纸面记下应停止的旧语句。</p>
+<blockquote>
+<p>Caller — Why do I see two charges for forty-two eighty? I mean A and B.<br />
+Agent — B is still pending. I can’t tell whether this is a duplicate.<br />
+Caller — Wait, I meant A and C.<br />
+Agent — A and C have both posted. Would you like me to request a manual review of those two charges?<br />
+Caller — Actually, no.<br />
+Agent — Understood. I haven’t filed a review.</p>
+</blockquote>
+<p>中文可以这样复述。“您改成了 A 和 C。两笔都已入账，金额相同。需要我把这两笔交给人工复核吗？”听到拒绝后明确答复“好的，没有提交复核单。”这段对话即使非常流畅，最后建单仍然是失败。</p>
+<p>20:30–20:45 离开屏幕。回来先不看答案。</p>
+
+<div class="notes"><label for="note7">留一句自己的解释</label><textarea id="note7" placeholder="哪些组合能询问？哪些情况必须等待或澄清？记录 Java 实测。"></textarea><div class="complete"><label><input type="checkbox" id="done7">本节已完成</label><a href="#s8">下一节　↓</a></div></div></article><article id="s8" class="night"><div class="line"><span class="num">竞赛　08 / 08</span><span class="time">20:45 – 22:15　·　90 MIN</span></div>
+<h2>改口、拒绝、迟到和重试</h2><p class="target">手写状态表，重放改口、拒绝、迟到和重试。录两遍 30 秒英文开场，导出复盘。</p><p><strong>20:45–21:10｜手写一张状态表。</strong> 下方是一个连续会话。列出每一步之后的版本、待确认对象、回复、累计单量。重点圈出两个问题，选不到 X 时原来的确认还有效吗？明确拒绝后，下次有效提问究竟是哪一版？</p>
+<pre class="text"><code>reset
+pair A C
+pair A X
+yes 1
+yes 2
+pair A C
+no 3
+yes 3
+pair C A
+yes 4
+yes 5
+yes 5
+status
+exit</code></pre>
+<p><strong>21:10–21:35｜回放并找第一个差异。</strong> 逐行输入上面的命令，或用同目录的重放文件。以下两条命令按自己的终端选一个。</p>
+<pre class="sh"><code># macOS / Linux / Windows cmd
+java SecondLook.java play &lt; day02-replay.txt</code></pre>
+<pre class="powershell"><code># Windows PowerShell
+Get-Content .\day02-replay.txt | java SecondLook.java play</code></pre>
+<div class="practice"><h3>重放一通电话</h3><p>先在纸上预测，点「下一步」逐行重放。选择拒绝分支会将第一次 yes 5 换成 no 5。网页按 Java 规则模拟，未联网、未实拨。</p><div class="actions"><button id="step">下一步</button><button id="again" class="alt">从头重放</button><button class="alt" id="decline">换成拒绝分支</button></div><div class="stat" id="state" aria-live="polite"></div><pre class="log" id="log"></pre></div><details>
+<summary>核对每次状态变化与错误原因</summary>
+
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>输入</th>
+<th style="text-align: right;">版本</th>
+<th>待确认</th>
+<th>回复</th>
+<th style="text-align: right;">累计单量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>reset</td>
+<td style="text-align: right;">0</td>
+<td>无</td>
+<td>初始状态</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>pair A C</td>
+<td style="text-align: right;">1</td>
+<td>A+C</td>
+<td>ASK v1 A+C</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>pair A X</td>
+<td style="text-align: right;">2</td>
+<td>无</td>
+<td>UNKNOWN</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>yes 1</td>
+<td style="text-align: right;">2</td>
+<td>无</td>
+<td>STALE</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>yes 2</td>
+<td style="text-align: right;">2</td>
+<td>无</td>
+<td>NOT_READY</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>pair A C</td>
+<td style="text-align: right;">3</td>
+<td>A+C</td>
+<td>ASK v3 A+C</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>no 3</td>
+<td style="text-align: right;">4</td>
+<td>无</td>
+<td>NO_CONSENT</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>yes 3</td>
+<td style="text-align: right;">4</td>
+<td>无</td>
+<td>STALE</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>pair C A</td>
+<td style="text-align: right;">5</td>
+<td>C+A</td>
+<td>ASK v5 C+A</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>yes 4</td>
+<td style="text-align: right;">5</td>
+<td>C+A</td>
+<td>STALE</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>yes 5</td>
+<td style="text-align: right;">5</td>
+<td>无</td>
+<td>FILED C+A</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>yes 5</td>
+<td style="text-align: right;">5</td>
+<td>无</td>
+<td>ALREADY_FILED</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>status</td>
+<td style="text-align: right;">5</td>
+<td>无</td>
+<td>v5 | reviews=1 | pair=C+A</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>select</code> 在检查编号前先提升版本并清空候选。听不懂改口时也不能继续信任旧问题。<code>STALE</code> 表示回答属于另一轮，<code>NOT_READY</code> 表示轮次虽对但没有可确认的对象。<code>no 3</code> 内部调用 <code>interrupt</code>，所以版本先到 4，再选 C 和 A 才是 5。</p>
+<p>只看最终 1 单会漏检。若程序在 <code>yes 1</code> 就误建单，最后也可能是 1。第一张工单必须恰好出现在第一次 <code>yes 5</code>，而且只能是 C+A。</p>
+</details>
+
+<p><strong>21:35–21:50｜做一次反向实验。</strong> 保留原始文件，只在草稿中把第一次 <code>yes 5</code> 改成 <code>no 5</code>，保留第二次 <code>yes 5</code>。先预测工单数再运行。若时间富余，把 <code>pair A X</code> 移除并重新计算后续版本，观察为什么不能机械地沿用旧编号。</p>
+<details>
+<summary>查看改一行后的结果</summary>
+
+<p><code>no 5</code> 取消当前候选并升到 v6。接着 <code>yes 5</code> 返回 STALE，最后是 <code>v6 | reviews=0 | pair=-</code>。这说明即使内容、说话者和交易对都相同，旧同意也不能复活。</p>
+</details>
+
+<div class="timer" data-clock="8"><span class="clock">00:00</span><button class="alt" data-sec="30">计时 30 秒</button><button class="tog" disabled>暂停</button></div><p><strong>21:50–22:05｜录两遍 30 秒英文开场。</strong> 第一遍照读，第二遍只看“A、X、过期、重选、一次”。把真实演示时的操作留给听众看。</p>
+<blockquote>
+<p>Two charges look identical. A caller asks about A and C, then corrects C to an unknown transaction. Watch what happens when the old yes arrives. The assistant ignores it. Now the caller selects the right pair and confirms again. We get one review, even if the confirmation arrives twice. This is a local simulation with fictional transactions.</p>
+</blockquote>
+<p><strong>22:05–22:15｜收工。</strong> 写一行“首次建单发生在 ____，重复确认后共 ____ 单，拒绝分支 ____ 单”。再写明实拨、语音识别、停止播报延迟、进程重启与持久化都未由这次本地实验验证。明天把“识别来电、查询交易、创建工单”分别交给哪一层？</p>
+<p><strong>竞赛边界</strong>　以上是 AI 辅助教学和本地验证。正式 Track 1 需要真实的 Twilio 语音接入和评委可用的拨测方式。按<a href="https://twilio.devpost.com/rules">官方规则</a>另行核对资格、开源、英文材料和测试条件。当前练习不代表已报名、拨测或提交。DeveloperWeek 的 <a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/competitions/developerweek-2027/README.md">Last 120</a> 留在后续赛程，今日不分走时间。</p>
+
+<div class="notes"><label for="note8">留一句自己的解释</label><textarea id="note8" placeholder="首次建单在哪一步？改成拒绝后怎样？明天先验证什么？"></textarea><div class="complete"><label><input type="checkbox" id="done8">本节已完成</label><a href="#end">收工复盘　↓</a></div></div></article><article id="end"><div class="num">22:05 – 22:15　/　REVIEW</div><h2>合上代码，还能讲清楚吗？</h2><ul>
+<li>不看答案从 350 连续扣 0、350、1，解释两次余额为 0 的区别。</li>
+<li>能让错误的比较符触发测试，恢复后重新检查数组、十笔扣款和四个独立边界。</li>
+<li>能演示一次迟到同意的拒绝、一次有效建单和一次重试，指出首次建单的位置。</li>
+</ul>
+<label for="wrap">今天最有说服力的证据与明天的第一步</label><textarea id="wrap" placeholder="记录一个具体反例、一处代码修复、一次未验证的能力。"></textarea><p>复习卡</p><div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>日期</th>
+<th>先闭卷做，再看提示</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2027-01-01 · D+1</td>
+<td>余额 80，连续扣 81、80、0。写状态和余额，再问转给另一个人时还要验证什么。</td>
+</tr>
+<tr class="even">
+<td>2027-01-03 · D+3</td>
+<td>用 0、1、2 三个请求证明“只断言余额”的盲区。自选起始余额。</td>
+</tr>
+<tr class="odd">
+<td>2027-01-07 · D+7</td>
+<td>设计一段先取消、再收到旧确认、最后有效确认的对话，画出每一轮版本。</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>自查提示</summary>
+
+<ol type="1">
+<li>余额不足 / 80，成功 / 0，非法金额 / 0。DAY3 除了两边总额还要查付款人、收款人和双方变化量。</li>
+<li>初始余额各为 1，三次新余额分别为 1、0、1。第一次和第三次余额相同，原因不同。</li>
+<li><code>pair A C</code> → <code>no 1</code> → <code>yes 1</code> → <code>pair A C</code> → <code>yes 3</code>，版本依次为 1、2、2、3、3。仅最后一步建单。</li>
+</ol>
+</details>
+<button id="lastExport">导出 Markdown 复盘 ↓</button><p class="muted">仅在本机记录，笔记不会上传 GitHub。浏览器对本地文件的存储支持可能不同，请及时导出。</p></article></div></div>
+<footer><span>BankLab　/　02　　练习仅使用合成数据</span><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY3/README.md">下一课　从一笔扣款到两边记账 ↗</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<script>const dataFiles={"Day02.java": "Ly8gSmF2YSAyMSB8IERheSAwMiBwcmFjdGljZSB8IFN5bnRoZXRpYyBpbnB1dHMsIG5vIHRyYW5zZmVycywgYW1vdW50cyBpbiBjZW50cy4KLy8gUnVuIHdpdGggamF2YSBEYXkwMi5qYXZhIHNjYW4sIGphdmEgRGF5MDIuamF2YSwgdGhlbiBqYXZhIERheTAyLmphdmEgZWRnZS4KcHVibGljIGNsYXNzIERheTAyIHsKICAgIGVudW0gU3RhdHVzIHsgQVBQUk9WRUQsIElOVkFMSURfQU1PVU5ULCBJTlNVRkZJQ0lFTlRfRlVORFMgfQogICAgcmVjb3JkIFJlc3VsdChTdGF0dXMgc3RhdHVzLCBsb25nIGJhbGFuY2UpIHt9CiAgICByZWNvcmQgU3RhdHMobG9uZyBzdW0sIExvbmcgbWF4KSB7fQoKICAgIHN0YXRpYyBTdGF0cyBzY2FuKGxvbmdbXSB2YWx1ZXMpIHsKICAgICAgICAvLyBUT0RPIDEuIFdoYXQgc2hvdWxkIG1heCBiZSBmb3IgYW4gZW1wdHkgYXJyYXk/IEZvciBhbGwgbmVnYXRpdmVzPwogICAgICAgIGxvbmcgc3VtID0gMDsKICAgICAgICBsb25nIG1heCA9IDA7CiAgICAgICAgZm9yIChsb25nIHZhbHVlIDogdmFsdWVzKSB7CiAgICAgICAgICAgIHN1bSArPSB2YWx1ZTsKICAgICAgICAgICAgaWYgKHZhbHVlID4gbWF4KSBtYXggPSB2YWx1ZTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIG5ldyBTdGF0cyhzdW0sIG1heCk7CiAgICB9CgogICAgc3RhdGljIFJlc3VsdCBkZWJpdChsb25nIGJhbGFuY2UsIGxvbmcgYW1vdW50KSB7CiAgICAgICAgLy8gVE9ETyAyLiBUd28gYm91bmRhcnkgZXJyb3JzLiBBc3N1bWUgYmFsYW5jZSA+PSAwLiBEbyBub3QgZWRpdCB0aGUgdGVzdHMuCiAgICAgICAgaWYgKGFtb3VudCA8IDApIHJldHVybiBuZXcgUmVzdWx0KFN0YXR1cy5JTlZBTElEX0FNT1VOVCwgYmFsYW5jZSk7CiAgICAgICAgaWYgKGFtb3VudCA+PSBiYWxhbmNlKSByZXR1cm4gbmV3IFJlc3VsdChTdGF0dXMuSU5TVUZGSUNJRU5UX0ZVTkRTLCBiYWxhbmNlKTsKICAgICAgICByZXR1cm4gbmV3IFJlc3VsdChTdGF0dXMuQVBQUk9WRUQsIGJhbGFuY2UgLSBhbW91bnQpOwogICAgfQoKICAgIC8vIFBhdXNlIGhlcmUuIFByZWRpY3QgdGhlIHRlbiByZXN1bHRzIGluIHJlcXVlc3RzLmNzdiBiZWZvcmUgcmVhZGluZyB0aGUgY2hlY2tzLgogICAgc3RhdGljIGludCBwYXNzZWQsIHRvdGFsOwogICAgc3RhdGljIHZvaWQgcmVjb3JkQ2hlY2soYm9vbGVhbiBvaykgewogICAgICAgIHRvdGFsKys7CiAgICAgICAgaWYgKG9rKSBwYXNzZWQrKzsKICAgIH0KCiAgICBzdGF0aWMgdm9pZCBjaGVja1NjYW4oU3RyaW5nIGxhYmVsLCBsb25nW10gdmFsdWVzLCBsb25nIGV4cGVjdGVkU3VtLCBMb25nIGV4cGVjdGVkTWF4KSB7CiAgICAgICAgU3RhdHMgYWN0dWFsID0gc2Nhbih2YWx1ZXMpOwogICAgICAgIFN0YXRzIGV4cGVjdGVkID0gbmV3IFN0YXRzKGV4cGVjdGVkU3VtLCBleHBlY3RlZE1heCk7CiAgICAgICAgYm9vbGVhbiBvayA9IGFjdHVhbC5lcXVhbHMoZXhwZWN0ZWQpOwogICAgICAgIHJlY29yZENoZWNrKG9rKTsKICAgICAgICBTeXN0ZW0ub3V0LnByaW50ZigiJXMgJS0xMHMgZXhwZWN0ZWQ9JXMgYWN0dWFsPSVzJW4iLAogICAgICAgICAgICAgICAgb2sgPyAiUEFTUyIgOiAiRkFJTCIsIGxhYmVsLCBleHBlY3RlZCwgYWN0dWFsKTsKICAgIH0KCiAgICBzdGF0aWMgdm9pZCBjaGVjayhTdHJpbmcgaWQsIGxvbmcgYmFsYW5jZSwgbG9uZyBhbW91bnQsIFN0YXR1cyBleHBlY3RlZCwgbG9uZyBleHBlY3RlZEJhbGFuY2UpIHsKICAgICAgICBSZXN1bHQgYWN0dWFsID0gZGViaXQoYmFsYW5jZSwgYW1vdW50KTsKICAgICAgICBib29sZWFuIHN0YXR1c09rID0gYWN0dWFsLnN0YXR1cygpID09IGV4cGVjdGVkOwogICAgICAgIGJvb2xlYW4gYmFsYW5jZU9rID0gYWN0dWFsLmJhbGFuY2UoKSA9PSBleHBlY3RlZEJhbGFuY2U7CiAgICAgICAgcmVjb3JkQ2hlY2soc3RhdHVzT2sgJiYgYmFsYW5jZU9rKTsKICAgICAgICBTeXN0ZW0ub3V0LnByaW50ZigiJXMgJXMgfCBzdGF0dXMgJXMgZXhwZWN0ZWQ9JXMgYWN0dWFsPSVzIHwgYmFsYW5jZSAlcyBleHBlY3RlZD0lZCBhY3R1YWw9JWQlbiIsCiAgICAgICAgICAgICAgICBzdGF0dXNPayAmJiBiYWxhbmNlT2sgPyAiUEFTUyIgOiAiRkFJTCIsIGlkLCBzdGF0dXNPayA/ICJPSyIgOiAiRVJSIiwKICAgICAgICAgICAgICAgIGV4cGVjdGVkLCBhY3R1YWwuc3RhdHVzKCksIGJhbGFuY2VPayA/ICJPSyIgOiAiRVJSIiwgZXhwZWN0ZWRCYWxhbmNlLCBhY3R1YWwuYmFsYW5jZSgpKTsKICAgIH0KCiAgICBzdGF0aWMgdm9pZCBiYXRjaCgpIHsKICAgICAgICBjaGVjaygiUjAxIiwgMTAwMDAsIDI1MDAsIFN0YXR1cy5BUFBST1ZFRCwgNzUwMCk7CiAgICAgICAgY2hlY2soIlIwMiIsIDM1MCwgMzUwLCBTdGF0dXMuQVBQUk9WRUQsIDApOwogICAgICAgIGNoZWNrKCJSMDMiLCAwLCAxLCBTdGF0dXMuSU5TVUZGSUNJRU5UX0ZVTkRTLCAwKTsKICAgICAgICBjaGVjaygiUjA0IiwgMzUwLCAwLCBTdGF0dXMuSU5WQUxJRF9BTU9VTlQsIDM1MCk7CiAgICAgICAgY2hlY2soIlIwNSIsIDM1MCwgLTUwLCBTdGF0dXMuSU5WQUxJRF9BTU9VTlQsIDM1MCk7CiAgICAgICAgY2hlY2soIlIwNiIsIDM1MCwgMzUxLCBTdGF0dXMuSU5TVUZGSUNJRU5UX0ZVTkRTLCAzNTApOwogICAgICAgIGNoZWNrKCJSMDciLCAxMDAwLCAxLCBTdGF0dXMuQVBQUk9WRUQsIDk5OSk7CiAgICAgICAgY2hlY2soIlIwOCIsIDAsIDAsIFN0YXR1cy5JTlZBTElEX0FNT1VOVCwgMCk7CiAgICAgICAgY2hlY2soIlIwOSIsIDI0MDAsIDMwMDAsIFN0YXR1cy5JTlNVRkZJQ0lFTlRfRlVORFMsIDI0MDApOwogICAgICAgIGNoZWNrKCJSMTAiLCA1MDAwLCAxNDksIFN0YXR1cy5BUFBST1ZFRCwgNDg1MSk7CiAgICB9CgogICAgc3RhdGljIHZvaWQgZWRnZSgpIHsKICAgICAgICAvLyBUT0RPIDMuIEFkZCBmb3VyIGluZGVwZW5kZW50IGNoZWNrKC4uLikgY2FsbHMgZm9yIGEgYmFsYW5jZSBvZiAxCiAgICAgICAgLy8gYW5kIGFtb3VudHMgLTEsIDAsIDEsIDIgaW4gdGhhdCBvcmRlci4gU2V0IGJvdGggZXhwZWN0YXRpb25zIHlvdXJzZWxmLgogICAgfQoKICAgIHB1YmxpYyBzdGF0aWMgdm9pZCBtYWluKFN0cmluZ1tdIGFyZ3MpIHsKICAgICAgICBTdHJpbmcgbW9kZSA9IGFyZ3MubGVuZ3RoID09IDAgPyAiYmF0Y2giIDogYXJnc1swXTsKICAgICAgICBpbnQgcmVxdWlyZWQ7CiAgICAgICAgc3dpdGNoIChtb2RlKSB7CiAgICAgICAgICAgIGNhc2UgInNjYW4iIC0+IHsKICAgICAgICAgICAgICAgIHJlcXVpcmVkID0gNDsKICAgICAgICAgICAgICAgIGNoZWNrU2NhbigiZW1wdHkiLCBuZXcgbG9uZ1tde30sIDAsIG51bGwpOwogICAgICAgICAgICAgICAgY2hlY2tTY2FuKCJ6ZXJvIiwgbmV3IGxvbmdbXXswfSwgMCwgMEwpOwogICAgICAgICAgICAgICAgY2hlY2tTY2FuKCJuZWdhdGl2ZSIsIG5ldyBsb25nW117LTcsLTIsLTl9LCAtMTgsIC0yTCk7CiAgICAgICAgICAgICAgICBjaGVja1NjYW4oIm1peGVkIiwgbmV3IGxvbmdbXXs0LC0yLDgsOH0sIDE4LCA4TCk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgY2FzZSAiYmF0Y2giIC0+IHsgcmVxdWlyZWQgPSAxMDsgYmF0Y2goKTsgfQogICAgICAgICAgICBjYXNlICJlZGdlIiAtPiB7IHJlcXVpcmVkID0gNDsgZWRnZSgpOyB9CiAgICAgICAgICAgIGRlZmF1bHQgLT4gdGhyb3cgbmV3IElsbGVnYWxBcmd1bWVudEV4Y2VwdGlvbigiVXNlIHNjYW4sIGJhdGNoLCBvciBlZGdlIik7CiAgICAgICAgfQogICAgICAgIFN5c3RlbS5vdXQucHJpbnRmKCIlczogJWQvJWQgcGFzc2VkICglZCBjaGVja3MgZXhlY3V0ZWQpJW4iLCBtb2RlLCBwYXNzZWQsIHJlcXVpcmVkLCB0b3RhbCk7CiAgICAgICAgaWYgKHRvdGFsICE9IHJlcXVpcmVkIHx8IHBhc3NlZCAhPSByZXF1aXJlZCkgU3lzdGVtLmV4aXQoMSk7CiAgICB9Cn0K", "requests.csv": "aWQsYmFsYW5jZV9jZW50cyxhbW91bnRfY2VudHMKUjAxLDEwMDAwLDI1MDAKUjAyLDM1MCwzNTAKUjAzLDAsMQpSMDQsMzUwLDAKUjA1LDM1MCwtNTAKUjA2LDM1MCwzNTEKUjA3LDEwMDAsMQpSMDgsMCwwClIwOSwyNDAwLDMwMDAKUjEwLDUwMDAsMTQ5Cg==", "SecondLook.java": "aW1wb3J0IGphdmEudXRpbC4qOwppbXBvcnQgamF2YS51dGlsLmNvbmN1cnJlbnQuKjsKCi8qKiBTZWNvbmQgTG9vaywgSmF2YSAyMS4gT2ZmbGluZSwgc3ludGhldGljLCBvbmUgY2FsbCBwZXIgU2Vzc2lvbi4gTm8gcmVhbCBiYW5rIGFjdGlvbi4gKi8KcHVibGljIGNsYXNzIFNlY29uZExvb2sgewogICAgc3RhdGljIGZpbmFsIE1hcDxTdHJpbmcsU3RyaW5nPiBzdGF0ZXMgPSBNYXAub2YoIkEiLCJQT1NURUQiLCJCIiwiUEVORElORyIsIkMiLCJQT1NURUQiLCJEIiwiUE9TVEVEIik7CiAgICBzdGF0aWMgZmluYWwgTWFwPFN0cmluZyxJbnRlZ2VyPiBjZW50cyA9IE1hcC5vZigiQSIsNDI4MCwiQiIsNDI4MCwiQyIsNDI4MCwiRCIsMTg3MCk7CiAgICBzdGF0aWMgY2xhc3MgU2Vzc2lvbiB7CiAgICAgICAgcHJpdmF0ZSBpbnQgdmVyc2lvbjsKICAgICAgICBwcml2YXRlIFN0cmluZyBjYW5kaWRhdGUsIHJldmlldzsKICAgICAgICBzeW5jaHJvbml6ZWQgU3RyaW5nIHNlbGVjdChTdHJpbmcgbGVmdCwgU3RyaW5nIHJpZ2h0KSB7CiAgICAgICAgICAgIGlmIChyZXZpZXcgIT0gbnVsbCkgcmV0dXJuICJBTFJFQURZX0ZJTEVEIjsKICAgICAgICAgICAgLy8gSW52YWxpZGF0ZSBjb25zZW50IEJFRk9SRSBjaGVja2luZyB0aGUgY29ycmVjdGlvbiwgaW5jbHVkaW5nIHVucGFyc2VhYmxlIGlucHV0LgogICAgICAgICAgICB2ZXJzaW9uKys7CiAgICAgICAgICAgIGNhbmRpZGF0ZSA9IG51bGw7CiAgICAgICAgICAgIGlmICghc3RhdGVzLmNvbnRhaW5zS2V5KGxlZnQpIHx8ICFzdGF0ZXMuY29udGFpbnNLZXkocmlnaHQpKSByZXR1cm4gIlVOS05PV04iOwogICAgICAgICAgICBpZiAobGVmdC5lcXVhbHMocmlnaHQpKSByZXR1cm4gIlNBTUVfSVRFTSI7CiAgICAgICAgICAgIGlmICghY2VudHMuZ2V0KGxlZnQpLmVxdWFscyhjZW50cy5nZXQocmlnaHQpKSkgcmV0dXJuICJESUZGRVJFTlRfQU1PVU5UUyI7CiAgICAgICAgICAgIGlmIChzdGF0ZXMuZ2V0KGxlZnQpLmVxdWFscygiUEVORElORyIpIHx8IHN0YXRlcy5nZXQocmlnaHQpLmVxdWFscygiUEVORElORyIpKQogICAgICAgICAgICAgICAgcmV0dXJuICJDSEVDS19MQVRFUiI7CiAgICAgICAgICAgIGNhbmRpZGF0ZSA9IGxlZnQgKyAiKyIgKyByaWdodDsKICAgICAgICAgICAgcmV0dXJuICJBU0sgdiIgKyB2ZXJzaW9uICsgIiAiICsgY2FuZGlkYXRlOwogICAgICAgIH0KICAgICAgICBzeW5jaHJvbml6ZWQgU3RyaW5nIGludGVycnVwdCgpIHsKICAgICAgICAgICAgdmVyc2lvbisrOwogICAgICAgICAgICBjYW5kaWRhdGUgPSBudWxsOwogICAgICAgICAgICByZXR1cm4gIklOVEVSUlVQVEVEIjsKICAgICAgICB9CiAgICAgICAgc3luY2hyb25pemVkIFN0cmluZyBjb25maXJtKGludCBzcG9rZW5WZXJzaW9uLCBib29sZWFuIHllcykgewogICAgICAgICAgICBpZiAoc3Bva2VuVmVyc2lvbiAhPSB2ZXJzaW9uKSByZXR1cm4gIlNUQUxFIjsKICAgICAgICAgICAgaWYgKHJldmlldyAhPSBudWxsKSByZXR1cm4gIkFMUkVBRFlfRklMRUQiOwogICAgICAgICAgICBpZiAoY2FuZGlkYXRlID09IG51bGwpIHJldHVybiAiTk9UX1JFQURZIjsKICAgICAgICAgICAgaWYgKCF5ZXMpIHsKICAgICAgICAgICAgICAgIGludGVycnVwdCgpOwogICAgICAgICAgICAgICAgcmV0dXJuICJOT19DT05TRU5UIjsKICAgICAgICAgICAgfQogICAgICAgICAgICByZXZpZXcgPSBjYW5kaWRhdGU7CiAgICAgICAgICAgIGNhbmRpZGF0ZSA9IG51bGw7CiAgICAgICAgICAgIHJldHVybiAiRklMRUQgIiArIHJldmlldzsKICAgICAgICB9CiAgICAgICAgc3luY2hyb25pemVkIGludCBjb3VudCgpIHsgcmV0dXJuIHJldmlldyA9PSBudWxsID8gMCA6IDE7IH0KICAgICAgICBzeW5jaHJvbml6ZWQgU3RyaW5nIHN0YXR1cygpIHsgcmV0dXJuICJ2IiArIHZlcnNpb24gKyAiIHwgcmV2aWV3cz0iICsgY291bnQoKSArICIgfCBwYWlyPSIgKyAocmV2aWV3PT1udWxsPyItIjpyZXZpZXcpOyB9CiAgICB9CiAgICBzdGF0aWMgdm9pZCBzYW1wbGUoKSB7CiAgICAgICAgU2Vzc2lvbiBzID0gbmV3IFNlc3Npb24oKTsKICAgICAgICBTeXN0ZW0ub3V0LnByaW50bG4oIkZpY3Rpb25hbCBjYWZlIHwgQSAkNDIuODAgcG9zdGVkLCBCICQ0Mi44MCBwZW5kaW5nLCBDICQ0Mi44MCBwb3N0ZWQsIEQgJDE4LjcwIHBvc3RlZCIpOwogICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbigiQSBCICAtPiAiICsgcy5zZWxlY3QoIkEiLCJCIikpOwogICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbigiQSBDICAtPiAiICsgcy5zZWxlY3QoIkEiLCJDIikpOwogICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbigic3RvcCAtPiAiICsgcy5pbnRlcnJ1cHQoKSk7CiAgICAgICAgU3lzdGVtLm91dC5wcmludGxuKCJ5ZXMgMiAobGF0ZSkgLT4gIiArIHMuY29uZmlybSgyLHRydWUpKTsKICAgICAgICBTeXN0ZW0ub3V0LnByaW50bG4oIkEgQyAgLT4gIiArIHMuc2VsZWN0KCJBIiwiQyIpKTsKICAgICAgICBTeXN0ZW0ub3V0LnByaW50bG4oInllcyA0IC0+ICIgKyBzLmNvbmZpcm0oNCx0cnVlKSk7CiAgICAgICAgU3lzdGVtLm91dC5wcmludGxuKCJyZXRyeSAtPiAiICsgcy5jb25maXJtKDQsdHJ1ZSkpOwogICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbihzLnN0YXR1cygpKTsKICAgIH0KICAgIHN0YXRpYyBpbnQgdG90YWw7CiAgICBzdGF0aWMgdm9pZCBjaGVjayhTdHJpbmcgdGl0bGUsIGJvb2xlYW4gb2spIHsKICAgICAgICBpZiAoIW9rKSB0aHJvdyBuZXcgQXNzZXJ0aW9uRXJyb3IodGl0bGUpOwogICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbigiUEFTUyAiICsgKCsrdG90YWwpICsgIiB8ICIgKyB0aXRsZSk7CiAgICB9CiAgICBzdGF0aWMgdm9pZCB0ZXN0KCkgdGhyb3dzIEV4Y2VwdGlvbiB7CiAgICAgICAgU2Vzc2lvbiBhID0gbmV3IFNlc3Npb24oKTsKICAgICAgICBjaGVjaygic3RhcnRzIGVtcHR5IixhLmNvdW50KCk9PTApOwogICAgICAgIGNoZWNrKCJubyB1bnNvbGljaXRlZCBhcHByb3ZhbCIsYS5jb25maXJtKDAsdHJ1ZSkuZXF1YWxzKCJOT1RfUkVBRFkiKSk7CiAgICAgICAgY2hlY2soInBlbmRpbmcgbm90IHBvc3RlZCIsYS5zZWxlY3QoIkEiLCJCIikuZXF1YWxzKCJDSEVDS19MQVRFUiIpKTsKICAgICAgICBjaGVjaygicGVuZGluZyBjYW5ub3QgYmUgZmlsZWQiLGEuY29uZmlybSgxLHRydWUpLmVxdWFscygiTk9UX1JFQURZIikpOwogICAgICAgIGNoZWNrKCJwZW5kaW5nIG9uIGxlZnQiLGEuc2VsZWN0KCJCIiwiQyIpLmVxdWFscygiQ0hFQ0tfTEFURVIiKSk7CiAgICAgICAgY2hlY2soInVua25vd24gcm93IixhLnNlbGVjdCgiQSIsIlgiKS5lcXVhbHMoIlVOS05PV04iKSk7CiAgICAgICAgY2hlY2soInNhbWUgcm93IixhLnNlbGVjdCgiQyIsIkMiKS5lcXVhbHMoIlNBTUVfSVRFTSIpKTsKICAgICAgICBjaGVjaygiZGlmZmVyZW50IGFtb3VudHMiLGEuc2VsZWN0KCJBIiwiRCIpLmVxdWFscygiRElGRkVSRU5UX0FNT1VOVFMiKSk7CiAgICAgICAgY2hlY2soIm9ubHkgYXNrIGZvciByZXZpZXciLGEuc2VsZWN0KCJBIiwiQyIpLmVxdWFscygiQVNLIHY2IEErQyIpICYmIGEuY291bnQoKT09MCk7CiAgICAgICAgYS5pbnRlcnJ1cHQoKTsKICAgICAgICBjaGVjaygibGF0ZSB5ZXMgYWZ0ZXIgc3RvcCIsYS5jb25maXJtKDYsdHJ1ZSkuZXF1YWxzKCJTVEFMRSIpICYmIGEuY291bnQoKT09MCk7CiAgICAgICAgYS5zZWxlY3QoIkMiLCJBIik7CiAgICAgICAgY2hlY2soImRlY2xpbmVkIixhLmNvbmZpcm0oOCxmYWxzZSkuZXF1YWxzKCJOT19DT05TRU5UIikgJiYgYS5jb3VudCgpPT0wKTsKICAgICAgICBjaGVjaygiZGVjbGluZSBjYW5jZWxzIHByaW9yIHZlcnNpb24iLGEuY29uZmlybSg4LHRydWUpLmVxdWFscygiU1RBTEUiKSk7CiAgICAgICAgYS5zZWxlY3QoIkMiLCJBIik7IGEuc2VsZWN0KCJBIiwiWCIpOwogICAgICAgIGNoZWNrKCJ1bnJlY29nbml6ZWQgY2hhbmdlIGludmFsaWRhdGVzIHByaW9yIHByb21wdCIsYS5jb25maXJtKDEwLHRydWUpLmVxdWFscygiU1RBTEUiKSk7CiAgICAgICAgYS5zZWxlY3QoIkEiLCJDIik7CiAgICAgICAgY2hlY2soImZyZXNoIHllcyIsYS5jb25maXJtKDEyLHRydWUpLmVxdWFscygiRklMRUQgQStDIikpOwogICAgICAgIGNoZWNrKCJyZXRyeSBkZWR1cGxpY2F0ZWQiLGEuY29uZmlybSgxMix0cnVlKS5lcXVhbHMoIkFMUkVBRFlfRklMRUQiKSAmJiBhLmNvdW50KCk9PTEpOwogICAgICAgIGNoZWNrKCJzZWxlY3Rpb24gbG9ja2VkIGFmdGVyIGZpbGluZyIsYS5zZWxlY3QoIkEiLCJCIikuZXF1YWxzKCJBTFJFQURZX0ZJTEVEIikpOwogICAgICAgIFNlc3Npb24gYiA9IG5ldyBTZXNzaW9uKCk7CiAgICAgICAgY2hlY2soIm5ldyBjYWxsIGlzb2xhdGVkIiwgYi5jb3VudCgpPT0wICYmIGEuY291bnQoKT09MSk7CiAgICAgICAgYi5zZWxlY3QoIkEiLCJDIik7CiAgICAgICAgdHJ5ICh2YXIgcG9vbCA9IEV4ZWN1dG9ycy5uZXdGaXhlZFRocmVhZFBvb2woMzIpKSB7CiAgICAgICAgICAgIHZhciBnYXRlID0gbmV3IENvdW50RG93bkxhdGNoKDEpOwogICAgICAgICAgICBMaXN0PEZ1dHVyZTxTdHJpbmc+PiBqb2JzID0gbmV3IEFycmF5TGlzdDw+KCk7CiAgICAgICAgICAgIGZvciAoaW50IGk9MDtpPDMyO2krKykgam9icy5hZGQocG9vbC5zdWJtaXQoKCktPiB7Z2F0ZS5hd2FpdCgpOyByZXR1cm4gYi5jb25maXJtKDEsdHJ1ZSk7fSkpOwogICAgICAgICAgICBnYXRlLmNvdW50RG93bigpOwogICAgICAgICAgICBpbnQgd2lucz0wOwogICAgICAgICAgICBmb3IgKHZhciBqb2IgOiBqb2JzKSBpZiAoam9iLmdldCgpLmVxdWFscygiRklMRUQgQStDIikpIHdpbnMrKzsKICAgICAgICAgICAgY2hlY2soIjMyIGNvbmN1cnJlbnQgY29uZmlybWF0aW9ucywgb25lIGluLW1lbW9yeSByZXZpZXciLHdpbnM9PTEgJiYgYi5jb3VudCgpPT0xKTsKICAgICAgICB9CiAgICAgICAgU3lzdGVtLm91dC5wcmludGxuKHRvdGFsICsgIiBjaGVja3MgcGFzc2VkLiBTY29wZTogb25lIEpWTSwgc3ludGhldGljIGlucHV0cy4iKTsKICAgIH0KICAgIHN0YXRpYyB2b2lkIHBsYXkoKSB7CiAgICAgICAgU2Vzc2lvbiBzID0gbmV3IFNlc3Npb24oKTsKICAgICAgICBTeXN0ZW0ub3V0LnByaW50bG4oInBhaXIgQSBDIHwgeWVzIDEgfCBubyAxIHwgc3RvcCB8IHN0YXR1cyB8IHJlc2V0IHwgZXhpdCIpOwogICAgICAgIFNjYW5uZXIgaW4gPSBuZXcgU2Nhbm5lcihTeXN0ZW0uaW4pOwogICAgICAgIHdoaWxlIChpbi5oYXNOZXh0TGluZSgpKSB7CiAgICAgICAgICAgIFN0cmluZ1tdIHdvcmRzID0gaW4ubmV4dExpbmUoKS50cmltKCkudG9VcHBlckNhc2UoTG9jYWxlLlJPT1QpLnNwbGl0KCJcXHMrIik7CiAgICAgICAgICAgIFN0cmluZyBjbWQgPSB3b3Jkc1swXTsKICAgICAgICAgICAgaWYgKGNtZC5lcXVhbHMoIkVYSVQiKSkgcmV0dXJuOwogICAgICAgICAgICBpZiAoY21kLmVxdWFscygiUkVTRVQiKSkgcyA9IG5ldyBTZXNzaW9uKCk7CiAgICAgICAgICAgIGVsc2UgaWYgKGNtZC5lcXVhbHMoIlNUT1AiKSkgU3lzdGVtLm91dC5wcmludGxuKHMuaW50ZXJydXB0KCkpOwogICAgICAgICAgICBlbHNlIGlmIChjbWQuZXF1YWxzKCJQQUlSIikpIFN5c3RlbS5vdXQucHJpbnRsbih3b3Jkcy5sZW5ndGg9PTMgPyBzLnNlbGVjdCh3b3Jkc1sxXSx3b3Jkc1syXSkgOiBzLmludGVycnVwdCgpKTsKICAgICAgICAgICAgZWxzZSBpZiAoKGNtZC5lcXVhbHMoIllFUyIpIHx8IGNtZC5lcXVhbHMoIk5PIikpICYmIHdvcmRzLmxlbmd0aD09MikgewogICAgICAgICAgICAgICAgdHJ5IHsgU3lzdGVtLm91dC5wcmludGxuKHMuY29uZmlybShJbnRlZ2VyLnBhcnNlSW50KHdvcmRzWzFdKSxjbWQuZXF1YWxzKCJZRVMiKSkpOyB9CiAgICAgICAgICAgICAgICBjYXRjaCAoTnVtYmVyRm9ybWF0RXhjZXB0aW9uIGUpIHsgU3lzdGVtLm91dC5wcmludGxuKCJVc2UgYSB2ZXJzaW9uIG51bWJlciIpOyB9CiAgICAgICAgICAgIH0gZWxzZSBpZiAoIWNtZC5lcXVhbHMoIlNUQVRVUyIpKSBTeXN0ZW0ub3V0LnByaW50bG4oIlVua25vd24gY29tbWFuZCIpOwogICAgICAgICAgICBTeXN0ZW0ub3V0LnByaW50bG4ocy5zdGF0dXMoKSk7CiAgICAgICAgfQogICAgfQogICAgcHVibGljIHN0YXRpYyB2b2lkIG1haW4oU3RyaW5nW10gYXJncykgdGhyb3dzIEV4Y2VwdGlvbiB7CiAgICAgICAgc3dpdGNoKGFyZ3MubGVuZ3RoPT0wPyJzYW1wbGUiOmFyZ3NbMF0pIHsKICAgICAgICAgICAgY2FzZSAidGVzdCIgLT4gdGVzdCgpOwogICAgICAgICAgICBjYXNlICJwbGF5IiAtPiBwbGF5KCk7CiAgICAgICAgICAgIGRlZmF1bHQgLT4gc2FtcGxlKCk7CiAgICAgICAgfQogICAgfQp9Cg==", "day02-replay.txt": "cmVzZXQKcGFpciBBIEMKcGFpciBBIFgKeWVzIDEKeWVzIDIKcGFpciBBIEMKbm8gMwp5ZXMgMwpwYWlyIEMgQQp5ZXMgNAp5ZXMgNQp5ZXMgNQpzdGF0dXMKZXhpdAo=", "BankLab-Day02.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL0JhbmtMYWIvL1JvY2t5IERheSAwMi8vWkgNCkNBTFNDQUxFOkdSRUdPUklBTg0KWC1XUi1DQUxOQU1FOkJhbmtMYWIgwrcgREFZMiDCtyDlhajlpKkNClgtV1ItVElNRVpPTkU6QW1lcmljYS9Mb3NfQW5nZWxlcw0KQkVHSU46VkVWRU5UDQpVSUQ6YmFua2xhYi1kYXkwMi0yMDI2MTIzMS0wODAwQGJhbmtsYWIubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzFUMDYwMDAwWg0KRFRTVEFSVDoyMDI2MTIzMVQxNjAwMDBaDQpEVEVORDoyMDI2MTIzMVQxNzAwMDBaDQpDQVRFR09SSUVTOlNUVURZDQpTVU1NQVJZOkQwMiAvIDAxIMK3IOaVsOe7hOS4jiBEQVkxIOmXreWNt+WkjeS5oA0KREVTQ1JJUFRJT0465LuOIDM1MCDov57nu63miaMgMOOAgTM1MOOAgTHjgILkv67lpb3nqbrmlbDnu4TkuI7lhajotJ/mlbDvvIxzDQogY2FuIOi+vuWIsCA0LzTjgIJcbmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW5nYWl3ZWIzLWJvb3Avcm9ja3kzMGRheS8NCiBibG9iL21haW4vREFZMi9sZXNzb24ubWQNClVSTDpodHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvbA0KIGVzc29uLm1kDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpiYW5rbGFiLWRheTAyLTIwMjYxMjMxLTA5MDBAYmFua2xhYi5sb2NhbA0KRFRTVEFNUDoyMDI2MTIzMVQwNjAwMDBaDQpEVFNUQVJUOjIwMjYxMjMxVDE3MDAwMFoNCkRURU5EOjIwMjYxMjMxVDE3MTUwMFoNCkNBVEVHT1JJRVM6QlJFQUsNClNVTU1BUlk65LyR5oGvIMK3IOemu+Wxj+S8keaBrw0KREVTQ1JJUFRJT0465Zad5rC044CB6LWw5Yqo77yM5L+d55WZ5Yia5omN55qE57q46Z2i6L2o6L+544CCXG5odHRwczovL2dpdGh1DQogYi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvUkVBRE1FLm1kDQpVUkw6aHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL1INCiBFQURNRS5tZA0KVFJBTlNQOk9QQVFVRQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6YmFua2xhYi1kYXkwMi0yMDI2MTIzMS0wOTE1QGJhbmtsYWIubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzFUMDYwMDAwWg0KRFRTVEFSVDoyMDI2MTIzMVQxNzE1MDBaDQpEVEVORDoyMDI2MTIzMVQxOTE1MDBaDQpDQVRFR09SSUVTOlNUVURZDQpTVU1NQVJZOkQwMiAvIDAyIMK3IEphdmEg5aaC5L2V6KGo6L6+5ouS57ud5Y6f5ZugDQpERVNDUklQVElPTjrlhpnkuInooYzliKTmlq3ooajvvIzor7vmh4IgZW51beOAgXJlY29yZOOAgeW4g+WwlOWAvOOAgeWtl+espg0KIOS4suWSjOaPkOWJjei/lOWbnuOAgue7meWuouacjeWGmeS4ieWPpeaPkOekuuOAglxuaHR0cHM6Ly9naXRodWIuY29tL3JvY2t5DQogYnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL2xlc3Nvbi5tZA0KVVJMOmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW5nYWl3ZWIzLWJvb3Avcm9ja3kzMGRheS9ibG9iL21haW4vREFZMi9sDQogZXNzb24ubWQNClRSQU5TUDpPUEFRVUUNCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOmJhbmtsYWItZGF5MDItMjAyNjEyMzEtMTExNUBiYW5rbGFiLmxvY2FsDQpEVFNUQU1QOjIwMjYxMjMxVDA2MDAwMFoNCkRUU1RBUlQ6MjAyNjEyMzFUMTkxNTAwWg0KRFRFTkQ6MjAyNjEyMzFUMTkzMDAwWg0KQ0FURUdPUklFUzpCUkVBSw0KU1VNTUFSWTrkvJHmga8gwrcg6LWw5Yqo5LiO5Yqg6aSQDQpERVNDUklQVElPTjrlkIjkuIrku6PnoIHvvIzlh4blpIfnurjnrJTjgIJcbmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW4NCiBnYWl3ZWIzLWJvb3Avcm9ja3kzMGRheS9ibG9iL21haW4vREFZMi9SRUFETUUubWQNClVSTDpodHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvUg0KIEVBRE1FLm1kDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpiYW5rbGFiLWRheTAyLTIwMjYxMjMxLTExMzBAYmFua2xhYi5sb2NhbA0KRFRTVEFNUDoyMDI2MTIzMVQwNjAwMDBaDQpEVFNUQVJUOjIwMjYxMjMxVDE5MzAwMFoNCkRURU5EOjIwMjYxMjMxVDIxMDAwMFoNCkNBVEVHT1JJRVM6U1RVRFkNClNVTU1BUlk6RDAyIC8gMDMgwrcg5Y2B56yU54us56uL6K+35rGC5LiO5a+56LSmDQpERVNDUklQVElPTjrpgJDnrJTliKTnirbmgIHkuI7mlrDkvZnpop3jgILmjInnirbmgIHmsYfmgLvnrJTmlbDlkozph5Hpop3vvIwNCiDnlKjkvZnpop3lt67lpI3moLjlrp7miaPjgIJcbmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW5nYWl3ZWIzLWJvb3Avcg0KIG9ja3kzMGRheS9ibG9iL21haW4vREFZMi9sZXNzb24ubWQNClVSTDpodHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvbA0KIGVzc29uLm1kDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpiYW5rbGFiLWRheTAyLTIwMjYxMjMxLTEzMDBAYmFua2xhYi5sb2NhbA0KRFRTVEFNUDoyMDI2MTIzMVQwNjAwMDBaDQpEVFNUQVJUOjIwMjYxMjMxVDIxMDAwMFoNCkRURU5EOjIwMjYxMjMxVDIyMDAwMFoNCkNBVEVHT1JJRVM6QlJFQUsNClNVTU1BUlk65LyR5oGvIMK3IOWNiOmkkOS4juaVo+atpQ0KREVTQ1JJUFRJT04656a75byA5bel5L2N44CC5LiL5Y2I5YWI55WZ5LiA5qyh5aSx6LSl6L6T5Ye644CCXG5odHRwczovL2dpdGh1DQogYi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvUkVBRE1FLm1kDQpVUkw6aHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL1INCiBFQURNRS5tZA0KVFJBTlNQOk9QQVFVRQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6YmFua2xhYi1kYXkwMi0yMDI2MTIzMS0xNDAwQGJhbmtsYWIubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzFUMDYwMDAwWg0KRFRTVEFSVDoyMDI2MTIzMVQyMjAwMDBaDQpEVEVORDoyMDI2MTIzMVQyMzMwMDBaDQpDQVRFR09SSUVTOlNUVURZDQpTVU1NQVJZOkQwMiAvIDA0IMK3IOS/ruWkjSBEYXkwMi5qYXZhDQpERVNDUklQVElPTjrku44gNy8xMCDmib7liLDkuInmnaHlpLHotKXjgILmr4/mrKHlj6rmlLnkuIDkuKrliKTmlq3vvIzkv53nlZkNCiDkv67lpI3liY3lkI7nmoTovpPlh7rvvIznm67moIcgMTAvMTDjgIJcbmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW5nYQ0KIGl3ZWIzLWJvb3Avcm9ja3kzMGRheS9ibG9iL21haW4vREFZMi9sZXNzb24ubWQNClVSTDpodHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvbA0KIGVzc29uLm1kDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpiYW5rbGFiLWRheTAyLTIwMjYxMjMxLTE1MzBAYmFua2xhYi5sb2NhbA0KRFRTVEFNUDoyMDI2MTIzMVQwNjAwMDBaDQpEVFNUQVJUOjIwMjYxMjMxVDIzMzAwMFoNCkRURU5EOjIwMjYxMjMxVDIzNDUwMFoNCkNBVEVHT1JJRVM6QlJFQUsNClNVTU1BUlk65LyR5oGvIMK3IOemu+Wxj+S8keaBrw0KREVTQ1JJUFRJT04656uZ6LW35p2l6LWw5LiA6LWw44CCXG5odHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1iDQogb29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvUkVBRE1FLm1kDQpVUkw6aHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL1INCiBFQURNRS5tZA0KVFJBTlNQOk9QQVFVRQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6YmFua2xhYi1kYXkwMi0yMDI2MTIzMS0xNTQ1QGJhbmtsYWIubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzFUMDYwMDAwWg0KRFRTVEFSVDoyMDI2MTIzMVQyMzQ1MDBaDQpEVEVORDoyMDI3MDEwMVQwMDQ1MDBaDQpDQVRFR09SSUVTOlNUVURZDQpTVU1NQVJZOkQwMiAvIDA1IMK3IOWbm+adoei+ueeVjOa1i+ivleS4jiBHaXQNCkRFU0NSSVBUSU9OOuWbuuWumuS9meminSAx77yM6K+V5omjIC0x44CBMOOAgTHjgIEy44CC6K6p5Z2P5p2h5Lu26Kem5Y+R5rWLDQog6K+V77yM5YaN6L+Y5Y6f77yM5qC45a+55pS55Yqo44CCXG5odHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy0NCiBib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvbGVzc29uLm1kDQpVUkw6aHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL2wNCiBlc3Nvbi5tZA0KVFJBTlNQOk9QQVFVRQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6YmFua2xhYi1kYXkwMi0yMDI2MTIzMS0xNjQ1QGJhbmtsYWIubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzFUMDYwMDAwWg0KRFRTVEFSVDoyMDI3MDEwMVQwMDQ1MDBaDQpEVEVORDoyMDI3MDEwMVQwMTAwMDBaDQpDQVRFR09SSUVTOkJSRUFLDQpTVU1NQVJZOuS8keaBryDCtyDnn63kvJHmga8NCkRFU0NSSVBUSU9OOuWHhuWkh+iuoeaXtuWZqOWSjOW9lemfs+OAglxuaHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaQ0KIHdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL1JFQURNRS5tZA0KVVJMOmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW5nYWl3ZWIzLWJvb3Avcm9ja3kzMGRheS9ibG9iL21haW4vREFZMi9SDQogRUFETUUubWQNClRSQU5TUDpPUEFRVUUNCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOmJhbmtsYWItZGF5MDItMjAyNjEyMzEtMTcwMEBiYW5rbGFiLmxvY2FsDQpEVFNUQU1QOjIwMjYxMjMxVDA2MDAwMFoNCkRUU1RBUlQ6MjAyNzAxMDFUMDEwMDAwWg0KRFRFTkQ6MjAyNzAxMDFUMDIwMDAwWg0KQ0FURUdPUklFUzpTVFVEWQ0KU1VNTUFSWTpEMDIgLyAwNiDCtyDkupTpgZPmlbDnkIbkuI7oi7HmlofpnaLor5UNCkRFU0NSSVBUSU9OOjEwIOWIhumSn+WBmuS6lOmimO+8jOino+mHiuWIhuavjeS4jueZvuWIhueCueOAguW9leS4pOmBjSA2MCANCiDnp5Loi7Hmloflm57nrZTjgIJcbmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW5nYWl3ZWIzLWJvb3Avcm9ja3kzMGRheQ0KIC9ibG9iL21haW4vREFZMi9sZXNzb24ubWQNClVSTDpodHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvbA0KIGVzc29uLm1kDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpiYW5rbGFiLWRheTAyLTIwMjYxMjMxLTE4MDBAYmFua2xhYi5sb2NhbA0KRFRTVEFNUDoyMDI2MTIzMVQwNjAwMDBaDQpEVFNUQVJUOjIwMjcwMTAxVDAyMDAwMFoNCkRURU5EOjIwMjcwMTAxVDAzMDAwMFoNCkNBVEVHT1JJRVM6QlJFQUsNClNVTU1BUlk65LyR5oGvIMK3IOaZmumkkOS4juaUvuadvg0KREVTQ1JJUFRJT0465a6M5pW055WZ5Ye65LiA5bCP5pe244CCMTk6MDAg5byA5aeL56ue6LWb5YeG5aSH44CCXG5odHRwczovL2dpDQogdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvUkVBRE1FLm1kDQpVUkw6aHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL1INCiBFQURNRS5tZA0KVFJBTlNQOk9QQVFVRQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6Y2Y5NTkzNjQtMDNhMy01Y2NmLWJjNzQtOWE3ZWE3MmU5MDg4QGJhbmtsYWIubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzFUMDYwMDAwWg0KRFRTVEFSVDoyMDI3MDEwMVQwMzAwMDBaDQpEVEVORDoyMDI3MDEwMVQwNDMwMDBaDQpDQVRFR09SSUVTOlBST0pFQ1QNClNVTU1BUlk6RDAyIC8gMDcgwrcgU2Vjb25kIExvb2sgwrcg5ZCM6aKd5Lqk5piTDQpERVNDUklQVElPTjrmoIfms6ggQeOAgULjgIFD77yM5Yqg5YWlIEQg5YGa5a+554Wn44CC6L+Q6KGMIEphdmEg56S65L6L5ZKMIDENCiA4IOmhueajgOafpe+8jOa8lOe7g+S6lOadoeefrei3r+W+hOOAglxuaHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaQ0KIHdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9jb21wZXRpdGlvbnMvdHdpbGlvLXZvaWNlLWFpL2RheTAyLm1kDQpVUkw6aHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9jb21wZXQNCiBpdGlvbnMvdHdpbGlvLXZvaWNlLWFpL2RheTAyLm1kDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpiYW5rbGFiLWRheTAyLTIwMjYxMjMxLTIwMzBAYmFua2xhYi5sb2NhbA0KRFRTVEFNUDoyMDI2MTIzMVQwNjAwMDBaDQpEVFNUQVJUOjIwMjcwMTAxVDA0MzAwMFoNCkRURU5EOjIwMjcwMTAxVDA0NDUwMFoNCkNBVEVHT1JJRVM6QlJFQUsNClNVTU1BUlk65LyR5oGvIMK3IOemu+Wxj+S8keaBrw0KREVTQ1JJUFRJT0465pS+5LiL6ISa5pys77yM5Zue5p2l5YWI5omL5YaZ54mI5pys5Y+Y5YyW44CCXG5odHRwczovL2dpdGh1Yi5jDQogb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvUkVBRE1FLm1kDQpVUkw6aHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL1INCiBFQURNRS5tZA0KVFJBTlNQOk9QQVFVRQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6YTgyZTA4OWYtMzQ4OC01OTc5LWJhMmYtYzYwM2QwNmVlNDMxQGJhbmtsYWIubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzFUMDYwMDAwWg0KRFRTVEFSVDoyMDI3MDEwMVQwNDQ1MDBaDQpEVEVORDoyMDI3MDEwMVQwNjE1MDBaDQpDQVRFR09SSUVTOlBST0pFQ1QNClNVTU1BUlk6RDAyIC8gMDggwrcgU2Vjb25kIExvb2sgwrcg5pen56Gu6K6k5LiO6YeN6K+VDQpERVNDUklQVElPTjrmiYvlhpnnirbmgIHooajvvIzph43mlL7mlLnlj6PjgIHmi5Lnu53jgIHov5/liLDlkozph43or5XjgILlvZUNCiDkuKTpgY0gMzAg56eS6Iux5paH5byA5Zy677yM5a+85Ye65aSN55uY44CCXG5odHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZA0KIGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL2NvbXBldGl0aW9ucy90d2lsaW8tdm9pY2UtYWkvZGF5MDIubWQNClVSTDpodHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL2NvbXBldA0KIGl0aW9ucy90d2lsaW8tdm9pY2UtYWkvZGF5MDIubWQNClRSQU5TUDpPUEFRVUUNCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==", "BankLab-Day02-Study.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL0JhbmtMYWIvL1JvY2t5IERheSAwMi8vWkgNCkNBTFNDQUxFOkdSRUdPUklBTg0KWC1XUi1DQUxOQU1FOkJhbmtMYWIgwrcgREFZMiDCtyDnmb3lpKnkuLvor74NClgtV1ItVElNRVpPTkU6QW1lcmljYS9Mb3NfQW5nZWxlcw0KQkVHSU46VkVWRU5UDQpVSUQ6YmFua2xhYi1kYXkwMi0yMDI2MTIzMS0wODAwQGJhbmtsYWIubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzFUMDYwMDAwWg0KRFRTVEFSVDoyMDI2MTIzMVQxNjAwMDBaDQpEVEVORDoyMDI2MTIzMVQxNzAwMDBaDQpDQVRFR09SSUVTOlNUVURZDQpTVU1NQVJZOkQwMiAvIDAxIMK3IOaVsOe7hOS4jiBEQVkxIOmXreWNt+WkjeS5oA0KREVTQ1JJUFRJT0465LuOIDM1MCDov57nu63miaMgMOOAgTM1MOOAgTHjgILkv67lpb3nqbrmlbDnu4TkuI7lhajotJ/mlbDvvIxzDQogY2FuIOi+vuWIsCA0LzTjgIJcbmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW5nYWl3ZWIzLWJvb3Avcm9ja3kzMGRheS8NCiBibG9iL21haW4vREFZMi9sZXNzb24ubWQNClVSTDpodHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvbA0KIGVzc29uLm1kDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpiYW5rbGFiLWRheTAyLTIwMjYxMjMxLTA5MDBAYmFua2xhYi5sb2NhbA0KRFRTVEFNUDoyMDI2MTIzMVQwNjAwMDBaDQpEVFNUQVJUOjIwMjYxMjMxVDE3MDAwMFoNCkRURU5EOjIwMjYxMjMxVDE3MTUwMFoNCkNBVEVHT1JJRVM6QlJFQUsNClNVTU1BUlk65LyR5oGvIMK3IOemu+Wxj+S8keaBrw0KREVTQ1JJUFRJT0465Zad5rC044CB6LWw5Yqo77yM5L+d55WZ5Yia5omN55qE57q46Z2i6L2o6L+544CCXG5odHRwczovL2dpdGh1DQogYi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvUkVBRE1FLm1kDQpVUkw6aHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL1INCiBFQURNRS5tZA0KVFJBTlNQOk9QQVFVRQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6YmFua2xhYi1kYXkwMi0yMDI2MTIzMS0wOTE1QGJhbmtsYWIubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzFUMDYwMDAwWg0KRFRTVEFSVDoyMDI2MTIzMVQxNzE1MDBaDQpEVEVORDoyMDI2MTIzMVQxOTE1MDBaDQpDQVRFR09SSUVTOlNUVURZDQpTVU1NQVJZOkQwMiAvIDAyIMK3IEphdmEg5aaC5L2V6KGo6L6+5ouS57ud5Y6f5ZugDQpERVNDUklQVElPTjrlhpnkuInooYzliKTmlq3ooajvvIzor7vmh4IgZW51beOAgXJlY29yZOOAgeW4g+WwlOWAvOOAgeWtl+espg0KIOS4suWSjOaPkOWJjei/lOWbnuOAgue7meWuouacjeWGmeS4ieWPpeaPkOekuuOAglxuaHR0cHM6Ly9naXRodWIuY29tL3JvY2t5DQogYnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL2xlc3Nvbi5tZA0KVVJMOmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW5nYWl3ZWIzLWJvb3Avcm9ja3kzMGRheS9ibG9iL21haW4vREFZMi9sDQogZXNzb24ubWQNClRSQU5TUDpPUEFRVUUNCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOmJhbmtsYWItZGF5MDItMjAyNjEyMzEtMTExNUBiYW5rbGFiLmxvY2FsDQpEVFNUQU1QOjIwMjYxMjMxVDA2MDAwMFoNCkRUU1RBUlQ6MjAyNjEyMzFUMTkxNTAwWg0KRFRFTkQ6MjAyNjEyMzFUMTkzMDAwWg0KQ0FURUdPUklFUzpCUkVBSw0KU1VNTUFSWTrkvJHmga8gwrcg6LWw5Yqo5LiO5Yqg6aSQDQpERVNDUklQVElPTjrlkIjkuIrku6PnoIHvvIzlh4blpIfnurjnrJTjgIJcbmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW4NCiBnYWl3ZWIzLWJvb3Avcm9ja3kzMGRheS9ibG9iL21haW4vREFZMi9SRUFETUUubWQNClVSTDpodHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvUg0KIEVBRE1FLm1kDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpiYW5rbGFiLWRheTAyLTIwMjYxMjMxLTExMzBAYmFua2xhYi5sb2NhbA0KRFRTVEFNUDoyMDI2MTIzMVQwNjAwMDBaDQpEVFNUQVJUOjIwMjYxMjMxVDE5MzAwMFoNCkRURU5EOjIwMjYxMjMxVDIxMDAwMFoNCkNBVEVHT1JJRVM6U1RVRFkNClNVTU1BUlk6RDAyIC8gMDMgwrcg5Y2B56yU54us56uL6K+35rGC5LiO5a+56LSmDQpERVNDUklQVElPTjrpgJDnrJTliKTnirbmgIHkuI7mlrDkvZnpop3jgILmjInnirbmgIHmsYfmgLvnrJTmlbDlkozph5Hpop3vvIwNCiDnlKjkvZnpop3lt67lpI3moLjlrp7miaPjgIJcbmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW5nYWl3ZWIzLWJvb3Avcg0KIG9ja3kzMGRheS9ibG9iL21haW4vREFZMi9sZXNzb24ubWQNClVSTDpodHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvbA0KIGVzc29uLm1kDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpiYW5rbGFiLWRheTAyLTIwMjYxMjMxLTEzMDBAYmFua2xhYi5sb2NhbA0KRFRTVEFNUDoyMDI2MTIzMVQwNjAwMDBaDQpEVFNUQVJUOjIwMjYxMjMxVDIxMDAwMFoNCkRURU5EOjIwMjYxMjMxVDIyMDAwMFoNCkNBVEVHT1JJRVM6QlJFQUsNClNVTU1BUlk65LyR5oGvIMK3IOWNiOmkkOS4juaVo+atpQ0KREVTQ1JJUFRJT04656a75byA5bel5L2N44CC5LiL5Y2I5YWI55WZ5LiA5qyh5aSx6LSl6L6T5Ye644CCXG5odHRwczovL2dpdGh1DQogYi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvUkVBRE1FLm1kDQpVUkw6aHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL1INCiBFQURNRS5tZA0KVFJBTlNQOk9QQVFVRQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6YmFua2xhYi1kYXkwMi0yMDI2MTIzMS0xNDAwQGJhbmtsYWIubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzFUMDYwMDAwWg0KRFRTVEFSVDoyMDI2MTIzMVQyMjAwMDBaDQpEVEVORDoyMDI2MTIzMVQyMzMwMDBaDQpDQVRFR09SSUVTOlNUVURZDQpTVU1NQVJZOkQwMiAvIDA0IMK3IOS/ruWkjSBEYXkwMi5qYXZhDQpERVNDUklQVElPTjrku44gNy8xMCDmib7liLDkuInmnaHlpLHotKXjgILmr4/mrKHlj6rmlLnkuIDkuKrliKTmlq3vvIzkv53nlZkNCiDkv67lpI3liY3lkI7nmoTovpPlh7rvvIznm67moIcgMTAvMTDjgIJcbmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW5nYQ0KIGl3ZWIzLWJvb3Avcm9ja3kzMGRheS9ibG9iL21haW4vREFZMi9sZXNzb24ubWQNClVSTDpodHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvbA0KIGVzc29uLm1kDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDpiYW5rbGFiLWRheTAyLTIwMjYxMjMxLTE1MzBAYmFua2xhYi5sb2NhbA0KRFRTVEFNUDoyMDI2MTIzMVQwNjAwMDBaDQpEVFNUQVJUOjIwMjYxMjMxVDIzMzAwMFoNCkRURU5EOjIwMjYxMjMxVDIzNDUwMFoNCkNBVEVHT1JJRVM6QlJFQUsNClNVTU1BUlk65LyR5oGvIMK3IOemu+Wxj+S8keaBrw0KREVTQ1JJUFRJT04656uZ6LW35p2l6LWw5LiA6LWw44CCXG5odHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1iDQogb29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvUkVBRE1FLm1kDQpVUkw6aHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL1INCiBFQURNRS5tZA0KVFJBTlNQOk9QQVFVRQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6YmFua2xhYi1kYXkwMi0yMDI2MTIzMS0xNTQ1QGJhbmtsYWIubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzFUMDYwMDAwWg0KRFRTVEFSVDoyMDI2MTIzMVQyMzQ1MDBaDQpEVEVORDoyMDI3MDEwMVQwMDQ1MDBaDQpDQVRFR09SSUVTOlNUVURZDQpTVU1NQVJZOkQwMiAvIDA1IMK3IOWbm+adoei+ueeVjOa1i+ivleS4jiBHaXQNCkRFU0NSSVBUSU9OOuWbuuWumuS9meminSAx77yM6K+V5omjIC0x44CBMOOAgTHjgIEy44CC6K6p5Z2P5p2h5Lu26Kem5Y+R5rWLDQog6K+V77yM5YaN6L+Y5Y6f77yM5qC45a+55pS55Yqo44CCXG5odHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy0NCiBib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvbGVzc29uLm1kDQpVUkw6aHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaXdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL2wNCiBlc3Nvbi5tZA0KVFJBTlNQOk9QQVFVRQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6YmFua2xhYi1kYXkwMi0yMDI2MTIzMS0xNjQ1QGJhbmtsYWIubG9jYWwNCkRUU1RBTVA6MjAyNjEyMzFUMDYwMDAwWg0KRFRTVEFSVDoyMDI3MDEwMVQwMDQ1MDBaDQpEVEVORDoyMDI3MDEwMVQwMTAwMDBaDQpDQVRFR09SSUVTOkJSRUFLDQpTVU1NQVJZOuS8keaBryDCtyDnn63kvJHmga8NCkRFU0NSSVBUSU9OOuWHhuWkh+iuoeaXtuWZqOWSjOW9lemfs+OAglxuaHR0cHM6Ly9naXRodWIuY29tL3JvY2t5YnVpbGRpbmdhaQ0KIHdlYjMtYm9vcC9yb2NreTMwZGF5L2Jsb2IvbWFpbi9EQVkyL1JFQURNRS5tZA0KVVJMOmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW5nYWl3ZWIzLWJvb3Avcm9ja3kzMGRheS9ibG9iL21haW4vREFZMi9SDQogRUFETUUubWQNClRSQU5TUDpPUEFRVUUNCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOmJhbmtsYWItZGF5MDItMjAyNjEyMzEtMTcwMEBiYW5rbGFiLmxvY2FsDQpEVFNUQU1QOjIwMjYxMjMxVDA2MDAwMFoNCkRUU1RBUlQ6MjAyNzAxMDFUMDEwMDAwWg0KRFRFTkQ6MjAyNzAxMDFUMDIwMDAwWg0KQ0FURUdPUklFUzpTVFVEWQ0KU1VNTUFSWTpEMDIgLyAwNiDCtyDkupTpgZPmlbDnkIbkuI7oi7HmlofpnaLor5UNCkRFU0NSSVBUSU9OOjEwIOWIhumSn+WBmuS6lOmimO+8jOino+mHiuWIhuavjeS4jueZvuWIhueCueOAguW9leS4pOmBjSA2MCANCiDnp5Loi7Hmloflm57nrZTjgIJcbmh0dHBzOi8vZ2l0aHViLmNvbS9yb2NreWJ1aWxkaW5nYWl3ZWIzLWJvb3Avcm9ja3kzMGRheQ0KIC9ibG9iL21haW4vREFZMi9sZXNzb24ubWQNClVSTDpodHRwczovL2dpdGh1Yi5jb20vcm9ja3lidWlsZGluZ2Fpd2ViMy1ib29wL3JvY2t5MzBkYXkvYmxvYi9tYWluL0RBWTIvbA0KIGVzc29uLm1kDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=", "reference": "Ly8gSmF2YSAyMSB8IERheSAwMiByZWZlcmVuY2UgfCBTeW50aGV0aWMgaW5wdXRzLCBubyB0cmFuc2ZlcnMsIGFtb3VudHMgaW4gY2VudHMuCi8vIFJ1biB3aXRoIGphdmEgRGF5MDIuamF2YSBzY2FuLCBqYXZhIERheTAyLmphdmEsIHRoZW4gamF2YSBEYXkwMi5qYXZhIGVkZ2UuCnB1YmxpYyBjbGFzcyBEYXkwMiB7CiAgICBlbnVtIFN0YXR1cyB7IEFQUFJPVkVELCBJTlZBTElEX0FNT1VOVCwgSU5TVUZGSUNJRU5UX0ZVTkRTIH0KICAgIHJlY29yZCBSZXN1bHQoU3RhdHVzIHN0YXR1cywgbG9uZyBiYWxhbmNlKSB7fQogICAgcmVjb3JkIFN0YXRzKGxvbmcgc3VtLCBMb25nIG1heCkge30KCiAgICBzdGF0aWMgU3RhdHMgc2Nhbihsb25nW10gdmFsdWVzKSB7CiAgICAgICAgaWYgKHZhbHVlcy5sZW5ndGggPT0gMCkgcmV0dXJuIG5ldyBTdGF0cygwLCBudWxsKTsKICAgICAgICBsb25nIHN1bSA9IDA7CiAgICAgICAgbG9uZyBtYXggPSB2YWx1ZXNbMF07CiAgICAgICAgZm9yIChsb25nIHZhbHVlIDogdmFsdWVzKSB7CiAgICAgICAgICAgIHN1bSArPSB2YWx1ZTsKICAgICAgICAgICAgaWYgKHZhbHVlID4gbWF4KSBtYXggPSB2YWx1ZTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIG5ldyBTdGF0cyhzdW0sIG1heCk7CiAgICB9CgogICAgc3RhdGljIFJlc3VsdCBkZWJpdChsb25nIGJhbGFuY2UsIGxvbmcgYW1vdW50KSB7CiAgICAgICAgLy8gQXNzdW1lIGJhbGFuY2UgPj0gMC4gUmVqZWN0IG5vbi1wb3NpdGl2ZSBhbW91bnRzIGJlZm9yZSBjaGVja2luZyBmdW5kcy4KICAgICAgICBpZiAoYW1vdW50IDw9IDApIHJldHVybiBuZXcgUmVzdWx0KFN0YXR1cy5JTlZBTElEX0FNT1VOVCwgYmFsYW5jZSk7CiAgICAgICAgaWYgKGFtb3VudCA+IGJhbGFuY2UpIHJldHVybiBuZXcgUmVzdWx0KFN0YXR1cy5JTlNVRkZJQ0lFTlRfRlVORFMsIGJhbGFuY2UpOwogICAgICAgIHJldHVybiBuZXcgUmVzdWx0KFN0YXR1cy5BUFBST1ZFRCwgYmFsYW5jZSAtIGFtb3VudCk7CiAgICB9CgogICAgLy8gUGF1c2UgaGVyZS4gUHJlZGljdCB0aGUgdGVuIHJlc3VsdHMgaW4gcmVxdWVzdHMuY3N2IGJlZm9yZSByZWFkaW5nIHRoZSBjaGVja3MuCiAgICBzdGF0aWMgaW50IHBhc3NlZCwgdG90YWw7CiAgICBzdGF0aWMgdm9pZCByZWNvcmRDaGVjayhib29sZWFuIG9rKSB7CiAgICAgICAgdG90YWwrKzsKICAgICAgICBpZiAob2spIHBhc3NlZCsrOwogICAgfQoKICAgIHN0YXRpYyB2b2lkIGNoZWNrU2NhbihTdHJpbmcgbGFiZWwsIGxvbmdbXSB2YWx1ZXMsIGxvbmcgZXhwZWN0ZWRTdW0sIExvbmcgZXhwZWN0ZWRNYXgpIHsKICAgICAgICBTdGF0cyBhY3R1YWwgPSBzY2FuKHZhbHVlcyk7CiAgICAgICAgU3RhdHMgZXhwZWN0ZWQgPSBuZXcgU3RhdHMoZXhwZWN0ZWRTdW0sIGV4cGVjdGVkTWF4KTsKICAgICAgICBib29sZWFuIG9rID0gYWN0dWFsLmVxdWFscyhleHBlY3RlZCk7CiAgICAgICAgcmVjb3JkQ2hlY2sob2spOwogICAgICAgIFN5c3RlbS5vdXQucHJpbnRmKCIlcyAlLTEwcyBleHBlY3RlZD0lcyBhY3R1YWw9JXMlbiIsCiAgICAgICAgICAgICAgICBvayA/ICJQQVNTIiA6ICJGQUlMIiwgbGFiZWwsIGV4cGVjdGVkLCBhY3R1YWwpOwogICAgfQoKICAgIHN0YXRpYyB2b2lkIGNoZWNrKFN0cmluZyBpZCwgbG9uZyBiYWxhbmNlLCBsb25nIGFtb3VudCwgU3RhdHVzIGV4cGVjdGVkLCBsb25nIGV4cGVjdGVkQmFsYW5jZSkgewogICAgICAgIFJlc3VsdCBhY3R1YWwgPSBkZWJpdChiYWxhbmNlLCBhbW91bnQpOwogICAgICAgIGJvb2xlYW4gc3RhdHVzT2sgPSBhY3R1YWwuc3RhdHVzKCkgPT0gZXhwZWN0ZWQ7CiAgICAgICAgYm9vbGVhbiBiYWxhbmNlT2sgPSBhY3R1YWwuYmFsYW5jZSgpID09IGV4cGVjdGVkQmFsYW5jZTsKICAgICAgICByZWNvcmRDaGVjayhzdGF0dXNPayAmJiBiYWxhbmNlT2spOwogICAgICAgIFN5c3RlbS5vdXQucHJpbnRmKCIlcyAlcyB8IHN0YXR1cyAlcyBleHBlY3RlZD0lcyBhY3R1YWw9JXMgfCBiYWxhbmNlICVzIGV4cGVjdGVkPSVkIGFjdHVhbD0lZCVuIiwKICAgICAgICAgICAgICAgIHN0YXR1c09rICYmIGJhbGFuY2VPayA/ICJQQVNTIiA6ICJGQUlMIiwgaWQsIHN0YXR1c09rID8gIk9LIiA6ICJFUlIiLAogICAgICAgICAgICAgICAgZXhwZWN0ZWQsIGFjdHVhbC5zdGF0dXMoKSwgYmFsYW5jZU9rID8gIk9LIiA6ICJFUlIiLCBleHBlY3RlZEJhbGFuY2UsIGFjdHVhbC5iYWxhbmNlKCkpOwogICAgfQoKICAgIHN0YXRpYyB2b2lkIGJhdGNoKCkgewogICAgICAgIGNoZWNrKCJSMDEiLCAxMDAwMCwgMjUwMCwgU3RhdHVzLkFQUFJPVkVELCA3NTAwKTsKICAgICAgICBjaGVjaygiUjAyIiwgMzUwLCAzNTAsIFN0YXR1cy5BUFBST1ZFRCwgMCk7CiAgICAgICAgY2hlY2soIlIwMyIsIDAsIDEsIFN0YXR1cy5JTlNVRkZJQ0lFTlRfRlVORFMsIDApOwogICAgICAgIGNoZWNrKCJSMDQiLCAzNTAsIDAsIFN0YXR1cy5JTlZBTElEX0FNT1VOVCwgMzUwKTsKICAgICAgICBjaGVjaygiUjA1IiwgMzUwLCAtNTAsIFN0YXR1cy5JTlZBTElEX0FNT1VOVCwgMzUwKTsKICAgICAgICBjaGVjaygiUjA2IiwgMzUwLCAzNTEsIFN0YXR1cy5JTlNVRkZJQ0lFTlRfRlVORFMsIDM1MCk7CiAgICAgICAgY2hlY2soIlIwNyIsIDEwMDAsIDEsIFN0YXR1cy5BUFBST1ZFRCwgOTk5KTsKICAgICAgICBjaGVjaygiUjA4IiwgMCwgMCwgU3RhdHVzLklOVkFMSURfQU1PVU5ULCAwKTsKICAgICAgICBjaGVjaygiUjA5IiwgMjQwMCwgMzAwMCwgU3RhdHVzLklOU1VGRklDSUVOVF9GVU5EUywgMjQwMCk7CiAgICAgICAgY2hlY2soIlIxMCIsIDUwMDAsIDE0OSwgU3RhdHVzLkFQUFJPVkVELCA0ODUxKTsKICAgIH0KCiAgICBzdGF0aWMgdm9pZCBlZGdlKCkgewogICAgICAgIGNoZWNrKCJFMSIsIDEsIC0xLCBTdGF0dXMuSU5WQUxJRF9BTU9VTlQsIDEpOwogICAgICAgIGNoZWNrKCJFMiIsIDEsIDAsIFN0YXR1cy5JTlZBTElEX0FNT1VOVCwgMSk7CiAgICAgICAgY2hlY2soIkUzIiwgMSwgMSwgU3RhdHVzLkFQUFJPVkVELCAwKTsKICAgICAgICBjaGVjaygiRTQiLCAxLCAyLCBTdGF0dXMuSU5TVUZGSUNJRU5UX0ZVTkRTLCAxKTsKICAgIH0KCiAgICBwdWJsaWMgc3RhdGljIHZvaWQgbWFpbihTdHJpbmdbXSBhcmdzKSB7CiAgICAgICAgU3RyaW5nIG1vZGUgPSBhcmdzLmxlbmd0aCA9PSAwID8gImJhdGNoIiA6IGFyZ3NbMF07CiAgICAgICAgaW50IHJlcXVpcmVkOwogICAgICAgIHN3aXRjaCAobW9kZSkgewogICAgICAgICAgICBjYXNlICJzY2FuIiAtPiB7CiAgICAgICAgICAgICAgICByZXF1aXJlZCA9IDQ7CiAgICAgICAgICAgICAgICBjaGVja1NjYW4oImVtcHR5IiwgbmV3IGxvbmdbXXt9LCAwLCBudWxsKTsKICAgICAgICAgICAgICAgIGNoZWNrU2NhbigiemVybyIsIG5ldyBsb25nW117MH0sIDAsIDBMKTsKICAgICAgICAgICAgICAgIGNoZWNrU2NhbigibmVnYXRpdmUiLCBuZXcgbG9uZ1tdey03LC0yLC05fSwgLTE4LCAtMkwpOwogICAgICAgICAgICAgICAgY2hlY2tTY2FuKCJtaXhlZCIsIG5ldyBsb25nW117NCwtMiw4LDh9LCAxOCwgOEwpOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGNhc2UgImJhdGNoIiAtPiB7IHJlcXVpcmVkID0gMTA7IGJhdGNoKCk7IH0KICAgICAgICAgICAgY2FzZSAiZWRnZSIgLT4geyByZXF1aXJlZCA9IDQ7IGVkZ2UoKTsgfQogICAgICAgICAgICBkZWZhdWx0IC0+IHRocm93IG5ldyBJbGxlZ2FsQXJndW1lbnRFeGNlcHRpb24oIlVzZSBzY2FuLCBiYXRjaCwgb3IgZWRnZSIpOwogICAgICAgIH0KICAgICAgICBTeXN0ZW0ub3V0LnByaW50ZigiJXM6ICVkLyVkIHBhc3NlZCAoJWQgY2hlY2tzIGV4ZWN1dGVkKSVuIiwgbW9kZSwgcGFzc2VkLCByZXF1aXJlZCwgdG90YWwpOwogICAgICAgIGlmICh0b3RhbCAhPSByZXF1aXJlZCB8fCBwYXNzZWQgIT0gcmVxdWlyZWQpIFN5c3RlbS5leGl0KDEpOwogICAgfQp9Cg=="};
+const rows=[["R01", 10000, 2500], ["R02", 350, 350], ["R03", 0, 1], ["R04", 350, 0], ["R05", 350, -50], ["R06", 350, 351], ["R07", 1000, 1], ["R08", 0, 0], ["R09", 2400, 3000], ["R10", 5000, 149]];
+const times=[["08:00", "09:00", "数组与 DAY1 闭卷复习"], ["09:15", "11:15", "Java 如何表达拒绝原因"], ["11:30", "13:00", "十笔独立请求与对账"], ["14:00", "15:30", "修复 Day02.java"], ["15:45", "16:45", "四条边界测试与 Git"], ["17:00", "18:00", "五道数理与英文面试"], ["19:00", "20:30", "Second Look · 同额交易"], ["20:45", "22:15", "Second Look · 旧确认与重试"]];
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+function node(tag,msg){const x=document.createElement(tag);x.textContent=msg;return x}
+function saveFile(name,bytes,type='application/octet-stream'){
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([bytes],{type}));
+ link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+function bytesOf(n){return Uint8Array.from(atob(dataFiles[n]),x=>x.charCodeAt(0))}
+for(const n of Object.keys(dataFiles)){
+ if(n==='reference')continue;
+ const cal=n.endsWith('.ics'),b=node('button',(cal?n.includes('Study')?'白天主课版 ICS':'全天版 ICS':n)+' ↓');b.className='alt';b.dataset.file=n;$(cal?'cals':'sources').append(b)
+}
+all('[data-file]').forEach(x=>x.onclick=()=>{const n=x.dataset.file;saveFile(n==='reference'?'Day02.java':n,bytesOf(n),n.endsWith('.ics')?'text/calendar':'application/octet-stream')});
+$('getFiles').onclick=()=>$('materials').open=true;
+const labels=['扣款成功','金额无效','余额不足'],codes=['APPROVED','INVALID_AMOUNT','INSUFFICIENT_FUNDS'];
+function debit(b,a){return a<=0?[1,b]:a>b?[2,b]:[0,b-a]}
+const amounts=[0,350,1],reasons=['金额必须为正。拒绝后，余额仍是 350 分。','刚好足额，扣完剩 0 分。下一笔从这个余额开始。','没有足够的余额。最后两笔都剩 0 分，处理结果却不同。'];
+function quick(i,b){
+ const a=amounts[i],[s,left]=debit(b,a);
+ $('bal').textContent=b;$('amt').textContent=a;
+ $('quickTitle').textContent='第 '+(i+1)+' 笔　·　先判断，再看余额。';
+ $('quickMsg').textContent=i?'接着上一笔的余额，继续判断。':'三次请求共用一个账户。金额以美分计。';
+ $('choices').replaceChildren();
+ labels.forEach((v,j)=>{const t=node('button',v);t.onclick=()=>{
+   $('quickMsg').textContent=(j===s?'答对了。':'再想一想。')+reasons[i];
+   $('quickTitle').textContent=codes[s]+'　/　新余额 '+left+' 分';
+   const next=node('button',i<2?'继续下一笔　→':'进入第一课　↓');next.className='next';next.onclick=()=>{if(i<2)quick(i+1,left);else location.hash='s1'};
+   $('choices').replaceChildren(next)
+ };$('choices').append(t)})
+}
+$('restart').onclick=()=>quick(0,350);quick(0,350);
+for(const [id,b,a] of rows){
+ const tr=document.createElement('tr');for(const x of [id,b,a])tr.append(node('td',x));
+ const s=document.createElement('select');s.id='status'+id;s.setAttribute('aria-label',id+' 状态');
+ s.add(new Option('请选择',''));labels.forEach((l,i)=>s.add(new Option(l,String(i))));
+ const inp=document.createElement('input');inp.type='number';inp.min='0';inp.step='1';inp.placeholder='新余额';inp.id='value'+id;inp.setAttribute('aria-label',id+' 新余额');
+ for(const control of [s,inp]){const td=document.createElement('td');td.append(control);tr.append(td);control.oninput=()=>{$('fb'+id).textContent='—';$('score').textContent='答案已更新，请重新核对。'}}
+ const fb=node('td','—');fb.id='fb'+id;tr.append(fb);$('entry').append(tr)
+}
+function check(){
+ let n=0,bal=0,status=0,submitted=0;
+ for(const [id,b,a] of rows){
+   const [s,t]=debit(b,a),v=$('value'+id).value,u=$('status'+id).value,fb=$('fb'+id);
+   const so=u===String(s),bo=v!==''&&Number(v)===t;
+   if(so)status++;if(bo)bal++;if(so&&bo)n++;
+   if(v!==''&&u!=='')submitted++;
+   fb.textContent=v===''||u===''?'未填全':so&&bo?'通过':!so&&!bo?'两项都错':!so?'查状态':'查余额';
+   fb.className=so&&bo?'yes':'no'
+ }
+ const result='填完 '+submitted+'/10　·　状态正确 '+status+'　·　余额正确 '+bal+'　·　两项通过 '+n+'/10';
+ $('score').textContent=result+(n===10?'。下一步，按状态分组并独立复核实扣总额。':'');
+ return result
+}
+$('checkRows').onclick=check;
+$('clearRows').onclick=()=>{if(!confirm('清空这十行的手算结果？其他笔记会保留。'))return;for(const [id] of rows){$('value'+id).value='';$('status'+id).value='';$('fb'+id).textContent='—'}$('score').textContent='';persist()};
+const trace=new TextDecoder().decode(bytesOf('day02-replay.txt')).trim().split(/\r?\n/).slice(1,-2);
+let v,pair,review,neg=false,ix,hist=[],runs=[];
+function state(){
+ $('state').textContent='v'+v+'　待确认 '+(pair||'—')+'　已建单 '+(review||'—')+'　共 '+Number(!!review)+' 单';
+ $('log').textContent=hist.join('\n')||'从新会话 v0 开始。预测下一步会返回什么。';$('log').scrollTop=$('log').scrollHeight;
+ $('step').textContent=ix===trace.length?'已完成本次回放':'执行 '+(neg&&ix===9?'no 5':trace[ix])+'　→';
+ $('step').disabled=ix===trace.length;
+ $('decline').textContent=neg?'换成同意分支':'换成拒绝分支'
+}
+function reset(){v=0;pair=review='';ix=0;hist=[];state()}
+$('again').onclick=reset;$('decline').onclick=()=>{neg=!neg;reset()};
+$('step').onclick=()=>{
+ if(ix>=trace.length)return;const cmd=neg&&ix===9?'no 5':trace[ix]; const [c,x,y]=cmd.split(' ');let result;
+ if(c==='pair'){
+   v++;pair='';
+   if(y==='X')result='UNKNOWN';else{pair=x+'+'+y;result='ASK v'+v+' '+pair}
+ }else if(+x!==v)result='STALE';
+ else if(review)result='ALREADY_FILED';
+ else if(!pair)result='NOT_READY';
+ else if(c==='no'){v++;pair='';result='NO_CONSENT'}
+ else{review=pair;pair='';result='FILED '+review}
+ hist.push(cmd+' → '+result+'  |  v'+v+'  |  '+Number(!!review)+' 单');ix++;state();
+ if(ix===trace.length){runs[neg?1:0]=hist.slice();persist()}
+};reset();
+document.querySelectorAll('.timer').forEach(t=>{
+ let active=false,remaining=0,end=0,handle;const label=t.querySelector('.clock'),toggle=t.querySelector('.tog');
+ function paint(){
+  const sec=Math.ceil(remaining/1000);label.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+ }
+ function tick(){remaining=Math.max(0,end-Date.now());paint();if(!remaining){clearInterval(handle);toggle.disabled=true;toggle.textContent='时间到';active=false}}
+ function run(){clearInterval(handle);toggle.disabled=false;end=Date.now()+remaining;active=true;toggle.textContent='暂停';tick();handle=setInterval(tick,200)}
+ t.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{remaining=Number(b.dataset.sec)*1000;run()});
+ toggle.onclick=()=>{if(active){clearInterval(handle);tick();active=false;if(remaining)toggle.textContent='继续'}else if(remaining)run()}
+});
+const key='banklab.day02.v1',fields=all('textarea,select,input');
+function refresh(){
+ const done=fields.filter(f=>f.type==='checkbox'&&f.checked).length;
+ $('progress').textContent=done+' / 8 完成';$('bar').style.width=done*12.5+'%';let first=null;
+ for(let i=1;i<=8;i++){
+   $('nav'+i).classList.toggle('done',$('done'+i).checked);
+   if(!first&&!$('done'+i).checked)first=i
+ }
+ $('go').href=first?'#s'+first:'#end';$('go').textContent=!first?'查看复盘　↓':first===1?'开始第一课　↓':'继续第 '+first+' 课　↓';
+}
+function warn(){$('saveMsg').textContent='当前环境无法保存进度。关闭前请导出复盘。'}
+function persist(){
+ refresh();const values={};
+ for(const f of fields)values[f.id]=f.type==='checkbox'?f.checked:f.value;
+ try{localStorage.setItem(key,JSON.stringify({values,runs}))}catch{warn()}
+}
+try{
+ const obj=JSON.parse(localStorage.getItem(key)||'{}');
+ if(obj.values)for(const f of fields){if(!(f.id in obj.values))continue;if(f.type==='checkbox')f.checked=!!obj.values[f.id];else f.value=obj.values[f.id]}
+ if(Array.isArray(obj.runs))runs=obj.runs
+}catch{warn()}
+fields.forEach(f=>f.addEventListener('input',persist));refresh();
+function exportWork(){
+ let out=['# DAY2 · 2026-12-31 · 个人复盘','', $('progress').textContent,'','## 时段笔记',''];
+ times.forEach(([a,b,n],j)=>{let i=j+1;out.push('- ['+($('done'+i).checked?'x':' ')+'] '+a+'–'+b+' '+n,'  '+($('note'+i).value.trim()||'未填写').replace(/\n/g,'\n  '),'')});
+ out.push('## 十笔手算（网页练习）','',check(),'','| 编号 | 余额 | 金额 | 我的状态 | 新余额 | 核对 |','|---|---:|---:|---|---:|---|');
+ for(const [id,b,a] of rows)out.push('| '+[id,b,a,codes[$('status'+id).value]||'未填写',$('value'+id).value||'未填写',$('fb'+id).textContent].join(' | ')+' |');
+ out.push('','## Second Look · 浏览器模拟，独立于 Java 与实拨','');
+ for(let i=0;i<2;i++)out.push('### '+(i?'拒绝':'同意')+'分支','',...(runs[i]||['尚未完整回放']).map(line=>'    '+line),'');
+ out.push('## 收工回看','', $('wrap').value.trim()||'待补','','复习日 2027-01-01、01-03、01-07。','');
+ saveFile('BankLab-Day02-Review.md',out.join('\n'),'text/markdown;charset=utf-8')
+}
+$('export').onclick=$('lastExport').onclick=exportWork;
+function locate(){
+ let here=1;for(let i=1;i<=8;i++)if($('s'+i).getBoundingClientRect().top<160)here=i;
+ for(let i=1;i<=8;i++)$('nav'+i).classList.toggle('active',i===here);
+}
+addEventListener('scroll',locate,{passive:true});locate();
+</script></body></html>

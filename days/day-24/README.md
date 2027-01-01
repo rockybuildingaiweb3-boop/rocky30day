@@ -1,5 +1,7 @@
 # Day 24 · 让回答附上可核验的依据
 
+[本周学习资料](../../resources/README.md#week4) · [对应练习与讲解](../../resources/projects/README.md)
+
 [D23 · 让不同说法找到同一条款](../../days/day-23/README.md)　·　[日历](../../README.md)　·　[D25 · 工具调用与人工审核](../../days/day-25/README.md)
 
 **2027-01-22**　·　8 小时　·　[当日复盘](review.md)　·　[竞赛准备](../../competitions/README.md)
