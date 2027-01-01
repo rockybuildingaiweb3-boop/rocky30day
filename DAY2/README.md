@@ -2,7 +2,7 @@
 
 **2026 年 12 月 31 日 · 周四 · 洛杉矶时间**　08:00–22:15　｜　主课 8 小时 · 竞赛 3 小时 · 用餐和休息 3 小时 15 分钟
 
-[课程首页](../README.md) · [DAY1](../DAY1/README.md) · [原日课](../days/day-02/README.md) · [分时讲义](lesson.md) · [答案](answers.md) · [竞赛实验](../competitions/twilio-voice-ai/day02.md) · [自评与复习](review.md) · [DAY3](../days/day-03/README.md)
+[课程首页](../README.md) · [DAY1](../DAY1/README.md) · [原日课](../days/day-02/README.md) · [分时讲义](lesson.md) · [答案](answers.md) · [竞赛实验](../competitions/twilio-voice-ai/day02.md) · [自评与复习](review.md) · [DAY3](../DAY3/README.md)
 
 > 先别开编辑器。从 350 美分开始，连续扣 0、350、1。两次余额都显示 0，能用同一句话向客户解释吗？
 

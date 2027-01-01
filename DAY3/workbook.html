@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAY 03 · 双账户转账 | BankLab</title>
+<style>
+:root{--ink:#102e33;--mid:#476365;--bg:#f3f3ec;--paper:#fffefa;--line:#d5dfd9;--green:#006654;--mint:#deefe9;--gold:#f6d396;--bad:#99390b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}button,input,textarea,select{font:inherit;color:inherit}button,a,input,textarea,select{touch-action:manipulation}a{color:var(--green);text-underline-offset:4px}button,.link{background:var(--green);border:1px solid transparent;color:white;cursor:pointer;padding:8px 16px;border-radius:8px;font-weight:620;text-decoration:none}button:hover,.link:hover{filter:brightness(1.13)}button:disabled{opacity:.4;cursor:default}button.ghost,.link.ghost{background:var(--paper);border-color:#b9cbc6;color:var(--ink)}:focus-visible{outline:3px solid #da962b;outline-offset:3px}header,main,footer{max-width:1220px;padding:0 30px;margin:auto}header,.row,.actions,.bar,.spread{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread,header,.bar{justify-content:space-between}header{padding-top:20px;padding-bottom:20px}.brand{font:600 25px Georgia,serif;letter-spacing:-1px}.mark{background:var(--ink);color:#ecce96;border-radius:7px;font:italic 23px Georgia;display:inline-block;padding:5px 10px;margin-right:9px}.small,.meta,.hint,small{font-size:13px;color:var(--mid)}.caps,.num,time,.counter{font:600 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.1em}.caps{color:var(--green);text-transform:uppercase}.cover{background:linear-gradient(115deg,#0f3337,#12514b);color:#f6f5eb;padding:34px 40px;border-radius:18px;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:30px}.cover .caps,.cover .caption{color:#f7d79f}.cover p{margin:8px 0;color:#d4e7df}.cover h1{font-size:clamp(27px,3vw,42px);line-height:1.24;margin:12px 0;letter-spacing:-.04em}.cover .stats{font-size:13px;color:#d4e7df;margin-top:20px}.stats span+span{margin-left:18px}.stats strong{font:26px Georgia,serif;color:white;margin-right:4px}.visual{background:#10363777;border:1px solid #ffffff30;border-radius:12px;padding:16px 20px}.caption{font-size:12px}.money{font:26px Georgia,serif;white-space:nowrap}.visual .spread{align-items:baseline}.visual svg{width:100%;display:block;height:58px;margin:4px 0}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}aside,article,.journal{background:var(--paper);border:1px solid var(--line);border-radius:16px}aside{padding:20px 14px}.asideHead{padding:0 7px}h2,h3,h4,p{margin:0 0 12px}h2{font-size:26px;line-height:1.35;letter-spacing:-.035em}h3{font-size:18px}.asideHead h3{margin:0}.track{height:6px;border-radius:5px;background:#e6eae3;overflow:hidden;margin:13px 0 17px}.track i{display:block;background:#16846a;height:100%}.slot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;padding:4px 8px;border-radius:10px;margin:1px 0}.slot.current{background:var(--mint);color:#06493e}.slot input,input[type=checkbox]{width:18px;height:18px;accent-color:#007961;cursor:pointer}.slot button{font-size:14px;display:flex;align-items:center;text-align:left;gap:10px;padding:5px 0;line-height:1.55;min-height:50px;width:100%;color:inherit;background:none}.slot time{display:block;color:var(--mid);font-weight:400;letter-spacing:.03em}.slot .num{color:var(--green);font:20px Georgia}.slot.done button{color:#547575}.divider{color:var(--mid);font-size:12px;margin:10px 6px;padding:9px 0;border-block:1px solid var(--line)}article{padding:25px 30px}.bar{margin-bottom:16px}.desc{color:var(--mid);margin-bottom:18px}.actions{margin-top:18px}.actions .hint{flex:1}.box,details,.pale{margin:16px 0;border:1px solid var(--line);border-radius:10px;padding:15px 17px}.box{background:#f4f8f5}.box>:last-child,details>:last-child{margin-bottom:0}.pale{background:#fbf3e4;border-color:#efdaba}summary{font-weight:600;cursor:pointer}details[open] summary{margin-bottom:10px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th{color:var(--mid);font-weight:540}th,td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}td:nth-child(1){font-weight:600}code,.mono{font:14px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}code{background:#eaf1ed;color:#124f44;padding:3px 6px;border-radius:4px}.field{display:grid;gap:6px;margin:12px 0;font-size:14px;font-weight:540}select,input:not([type=checkbox]),textarea{border:1px solid #b8cac4;background:white;padding:9px;border-radius:7px;width:100%;min-width:0}textarea{min-height:95px;resize:vertical;font-weight:400}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.answers{display:grid;gap:8px}.answers label{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,32%);align-items:center;gap:10px;font-size:14px}.judge{margin:14px 0 0;padding:12px 15px;background:#e0f1e6;border-left:3px solid var(--green);white-space:pre-line;border-radius:5px}.judge.miss{background:#fdf0df;color:#79320c;border-color:#ca6e30}.judge:empty{display:none}.index{display:flex;gap:7px;flex-wrap:wrap}.index button{padding:4px 9px;min-width:38px;font:14px/1.7 ui-monospace,monospace;color:var(--ink);background:#f3f4ef;border:1px solid #ccd7d2}.index button.solved{color:#005446;background:var(--mint)}.index button.here{color:white;background:var(--ink)}.footnav{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}.footnav label{display:flex;gap:7px;align-items:center}.journal{margin-top:15px;padding:18px 24px}.journal label{font-weight:600}.journal textarea{margin-top:10px}.counter{font-size:17px;letter-spacing:0}.compact{font-size:13px;padding:6px 12px}.widetext{word-break:break-word;overflow-wrap:anywhere}.chip{color:var(--green);background:var(--mint);font-size:12px;border-radius:5px;padding:3px 8px}.wrong{color:var(--bad);font-weight:bold;background:#fff1de}.hot{background:#e2f2e9}.cell{display:block;padding:8px 10px;background:#f1f5f2;border-radius:7px}.breaks{margin-top:16px}footer{padding-top:20px;padding-bottom:44px}footer a{font-size:13px}ol{padding-left:22px}li+li{margin-top:7px}.amount{font:22px Georgia,serif}.muted{color:var(--mid)}.nowrap{white-space:nowrap}
+@media(max-width:900px){.layout{grid-template-columns:245px minmax(0,1fr);gap:12px}header,main,footer{padding-inline:16px}article{padding:18px}.cover{padding:24px;gap:15px}.visual{padding:14px}.money{font-size:22px}.slot{padding-inline:3px}.slot button{gap:6px}}
+@media(max-width:740px){.layout,.cover{grid-template-columns:1fr}.layout{margin-top:14px}.cover{padding:22px}.cover .stats{margin-top:10px}.cover h1{font-size:29px}.visual svg{height:42px}.slot{margin:0}.slot .num{display:none}.slot time{font-size:10px}.slot button{font-size:13px}#slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.divider{grid-column:1/-1}.slot input{margin:2px}.brand{font-size:22px}.slot{gap:4px}header{padding-block:14px;gap:6px}header .meta{display:none}aside{padding:14px 10px}.bar{gap:8px}article{scroll-margin-top:8px}h2{font-size:23px}.answers label{grid-template-columns:1fr 94px}.footnav{font-size:13px}.footnav button{padding:8px 10px}.journal{padding:15px}.two{gap:8px}.box,details{padding:13px}td,th{padding:7px 3px}table{font-size:13px}}
+@media(max-width:400px){header,main,footer{padding-inline:9px}.cover,article{padding:15px}.slot button{font-size:12px}.slot time{letter-spacing:0}.stats span+span{margin-left:12px}.two{grid-template-columns:1fr}.row{gap:8px}.footnav button{padding:7px}.box{padding:12px}.mark{margin-right:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark">B</span>BankLab</div><div class="meta">项目 B　/　转账与对账　·　第三天</div><div class="row"><span class="small" id="persistence"></span><button id="export" class="ghost compact">导出复盘 ↓</button></div></header>
+<main>
+<section class="cover">
+ <div><div class="caps">Day 03　 /　 01 JAN 2027　 ·　 PST</div><h1>钱到了谁的账户？</h1><p>总额一分没少，为什么仍可能转错？<br>从两条流水，到一通被打断的电话。</p><div class="stats"><span><strong>8</strong> 小时主课</span><span><strong>3</strong> 小时竞赛</span><span><strong>12</strong> 笔练习</span></div></div>
+ <div class="visual"><div class="spread"><span class="caption">01　/　转账前 · 美分</span><span class="caption">合计　13,000</span></div>
+ <div class="spread"><span>账户 A　<span class="money">10,000</span></span><span><span class="money">3,000</span>　账户 B</span></div>
+ <svg aria-hidden="true" viewBox="0 0 360 58"><path d="M4 29H117M243 29H355L347 22M355 29L347 36" stroke="#e7c787" fill="none" stroke-width="1.4"/><circle cx="5" cy="29" r="4" fill="#e7c787"/><rect x="116" y="9" width="128" height="40" rx="20" fill="#f6d396"/><text x="180" y="35" text-anchor="middle" fill="#103937" font-size="17">转出 2,500</text></svg>
+ <div class="spread"><span class="caption">核对付款方 −2,500</span><span class="caption">核对收款方 +2,500</span></div></div>
+</section>
+<div class="layout">
+<aside><div class="asideHead"><div class="spread"><h3>今日进度</h3><span id="count" class="caps"></span></div><div class="track"><i id="progress"></i></div></div><div id="slots"></div><div class="asideHead breaks small">午餐 13:00–14:00　晚餐 18:00–19:00<br>其他相邻任务之间休息 15 分钟。<br>按实际完成情况勾选，练习结果独立保存。</div></aside>
+<div>
+<article id="exercise" tabindex="-1">
+ <div class="bar"><span id="period" class="caps"></span><div class="row"><span id="timer" class="counter">10:00</span><button id="toggle" class="ghost compact">开始计时</button><button id="reset" class="ghost compact">重置</button></div></div>
+ <h2 id="heading"></h2><p id="intro" class="desc"></p>
+ <div id="task"></div><div id="result" role="status" class="judge"></div>
+ <div class="actions"><span class="hint" id="goal"></span><a id="lesson" target="_blank" rel="noopener">分时讲义 ↗</a></div>
+ <div class="footnav"><button class="ghost" id="prev">← 上一节</button><label><input type="checkbox" id="complete">本节已完成</label><button id="next">下一节 →</button></div>
+</article>
+<section class="journal"><div class="spread"><label for="note" id="noteTitle">本节笔记</label><span class="small">仅供自己复习</span></div><textarea id="note" placeholder="我预测了什么？实际看到什么？怎样证明修复有效？"></textarea><div class="spread"><span class="small">只写合成案例，不要记录账号或真实交易。</span><button class="ghost compact" id="save">导出全部笔记 ↓</button></div></section>
+</div>
+</div>
+</main>
+<footer class="spread"><span class="small">离线练习 · 不连接银行、模型或电话服务。计时按小练习设置，切换章节时重置。</span><a href="https://github.com/rockybuildingaiweb3-boop/rocky30day/tree/main/DAY3" target="_blank" rel="noopener">GitHub 资料与日历 ↗</a></footer>
+<noscript>请启用 JavaScript 使用互动练习，或阅读同目录的 README.md。</noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const base='https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/';
+const slots=[
+ ['08:00–09:00','复习与数组判重','三个余额与一组重复编号','从 80 美分开始连续扣款。左列写的是操作，每次接着上一次的结果算。先写余额，再在笔记里写每次的状态。',10,'08:40 独立练习第 217 题。'],
+ ['09:15–11:15','Java 账户','两张卡能代表同一个账户吗？','先读下面三行，再试着在纸上画出引用。错误构造必须尽早拒绝。',15,'运行 java Day03.java account，目标 5/5。'],
+ ['11:30–13:00','数据库与对账单','两张六行表，能对上吗？','这些是 seed.sql 中的合成记录。内部表每笔一行，渠道表每个报告行有自己的序号。金额为美分。',15,'把实际使用的数据库或纸面预览写进笔记。'],
+ ['14:00–15:30','双账户转账','12 笔独立请求','选择处理状态，输入转账后的两个余额。每道题都从题面重新开始。金额为整数美分，长数字也要精确。',15,'先预测，再运行 java Day03.java transfer。'],
+ ['15:45–16:45','故障与断言','总额相同，找到唯一正确的一行','初始 A 10000、B 3000、C 0。请求 A 给 B 转 2500。每个选项的合计都是 13000。',10,'临时改错收款流水编号，再恢复并跑 all。'],
+ ['17:00–18:00','读表与英文面试','10 分钟 · 五道数理题','两组互不重叠。复核单来自已入账请求。每单耗时 8 分钟。数字框中只写数字。',10,'再录 60 秒英文，解释守恒的局限。'],
+ ['19:00–20:30','三层职责','谁有权创建复核单？','两笔同额交易都已入账。来电者在问题中间改口。把每个动作分给负责的一层。',15,'用一句英文重新提问，不要预先承诺退款。'],
+ ['20:45–22:15','迟到的同意','最终只有一单，过程就对了吗？','模拟一通被打断的电话。左侧保留回答的原始版本，右侧故意把旧同意错贴到新提问上。每一步都检查工单数。',10,'22:05 复盘。第 4 步发生了什么？']
+];
+const key='banklab.20270101.v1', empty={page:0,done:[],notes:[],fields:{},results:{},caseNo:0,solved:[],step:0};
+let data={...empty};
+try{const raw=JSON.parse(localStorage.getItem(key));if(raw&&Number.isInteger(raw.page)&&raw.page>=0&&raw.page<8)data={...data,...raw}}catch{}
+let i=data.page, seconds=600, deadline=0, ticker=0;
+function persist(){try{localStorage.setItem(key,JSON.stringify(data));$('persistence').textContent='已存本机'}catch{$('persistence').textContent='仅本页，及时导出'}}
+function duration(){const [a,b]=slots[i][0].split('–').map(x=>x.split(':').map(Number));return (b[0]-a[0])*60+b[1]-a[1]}
+function clock(){ $('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');$('toggle').textContent=ticker?'暂停':seconds===0?'再来一次':seconds===slots[i][4]*60?'开始计时':'继续'}
+function stop(){clearInterval(ticker);ticker=0;clock()}
+function restart(){seconds=slots[i][4]*60;stop()}
+$('reset').onclick=restart;$('toggle').onclick=()=>{if(ticker){stop();return}if(seconds===0)restart();deadline=Date.now()+seconds*1000;ticker=setInterval(()=>{seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(!seconds)stop();else clock()},250);clock()};
+function sync(){
+ let n=0;slots.forEach((_,j)=>{const box=$('done'+j);box.checked=!!data.done[j];n+=Number(box.checked);box.closest('.slot').classList.toggle('done',box.checked)});
+ $('complete').checked=!!data.done[i];$('count').textContent=n+' / 8';$('progress').style.width=n*12.5+'%';persist()
+}
+function menu(){
+ $('slots').innerHTML=slots.map((s,j)=>(j===6?'<div class="divider">18:00　晚餐与休息　·　19:00 竞赛</div>':'')+'<div class="slot '+(i===j?'current':'')+'"><input type="checkbox" aria-label="完成'+s[1]+'" id="done'+j+'"><button id="open'+j+'" '+(i===j?'aria-current="step"':'')+'><span class="num">0'+(j+1)+'</span><span><time>'+s[0]+'</time>'+s[1]+'</span></button></div>').join('');
+ slots.forEach((_,j)=>{$('open'+j).onclick=()=>go(j);$('done'+j).onchange=e=>{data.done[j]=e.target.checked;sync()}});sync()
+}
+$('complete').onchange=e=>{data.done[i]=e.target.checked;sync()};$('prev').onclick=()=>go(i-1);
+$('next').onclick=()=>{if(i===7){download();return}go(i+1)};
+$('note').oninput=()=>{data.notes[i]=$('note').value;persist()};
+function go(j){i=data.page=j;render();$('exercise').focus({preventScroll:true});$('exercise').scrollIntoView({block:'start'})}
+function field(id,label,choices){return '<label>'+label+(choices?'<select id="'+id+'"><option value="">选择</option>'+choices.map(s=>'<option>'+s+'</option>').join('')+'</select>':'<input type="text" inputmode="decimal" autocomplete="off" id="'+id+'">')+'</label>'}
+function panel(){return i===3?'transfer'+data.caseNo:'page'+i}
+function message(txt,ok){$('result').textContent=txt;$('result').classList.toggle('miss',!ok)}
+function saveResult(txt,ok){message(txt,ok);data.results[panel()]={txt,ok};persist()}
+function bind(){
+ const id=panel();for(const f of $('task').querySelectorAll('input,select')){f.value=data.fields[id+'-'+f.id]??'';f.oninput=()=>{data.fields[id+'-'+f.id]=f.value;delete data.results[id];if(i===3){data.solved[data.caseNo]=false;updateCases()}message('',true);persist()}}
+ const r=data.results[id];message(r?.txt||'',r?.ok??true)
+}
+function quiz(before,questions,after,okText){
+ $('task').innerHTML=before+'<div class="answers">'+questions.map(([label,v,opts],j)=>field('q'+j,label,opts)).join('')+'</div><div class="actions"><button id="check">核对答案</button></div>'+after;
+ $('check').onclick=()=>{const errors=[];questions.forEach(([label,want,opts,hint],j)=>{const val=$('q'+j).value.trim();const pass=opts?val===want:/^\d+([.]\d+)?$/.test(val)&&Number(val)===want;if(!pass)errors.push('第 '+(j+1)+' 项 · '+hint)});saveResult(errors.length?errors.join('\n'):okText,!errors.length)}
+}
+const m=9223372036854775807n;
+const cases=[['A',10000n,'B',3000n,2500n],['B',3000n,'A',10000n,125n],['A',10000n,'B',3000n,10000n],['A',10000n,'B',3000n,10001n],['A',10000n,'B',3000n,0n],['A',10000n,'B',3000n,-1n],['A',10000n,'A',10000n,1n],['A',10000n,'A',80n,1n],[null,null,'B',3000n,5n],['A',10000n,null,null,5n],['A',10000n,'B',m-1n,1n],['A',10000n,'B',m,1n]];
+function updateCases(){$('passed').textContent=data.solved.filter(Boolean).length+' / 12';cases.forEach((_,j)=>$('case'+j).classList.toggle('solved',!!data.solved[j]))}
+function transfer(){
+ const j=data.caseNo,[a,x,b,y,n]=cases[j];
+ const status=!a||!b?'UNKNOWN_ACCOUNT':a===b?'SELF':n<=0n?'INVALID_AMOUNT':n>x?'INSUFFICIENT':n>m-y?'OVERFLOW':'POSTED';
+ const success=status==='POSTED', left=success?x-n:x,right=success?y+n:y;
+ let extra=['','','','','','','本题两个参数指向同一张卡。','两张不同的卡，编号文本相同。','','','收款方离上限只差 1。','收款方已经达到上限。'][j];
+ $('task').innerHTML='<div class="spread"><b>独立样本  /  '+(j+1)+'</b><span class="chip" id="passed"></span></div><div class="index">'+cases.map((_,k)=>'<button class="'+(j===k?'here':'')+'" id="case'+k+'">'+String(k+1).padStart(2,'0')+'</button>').join('')+'</div><div class="box widetext"><div class="two"><div>付款方 '+(a??'未找到')+'<br><span class="amount">'+(x??'—')+'</span></div><div>收款方 '+(b??'未找到')+'<br><span class="amount">'+(y??'—')+'</span></div></div><hr style="border:0;border-top:1px solid #ccdbd6"><b>转账金额　'+n+'</b>　'+extra+'</div><div class="field">'+field('status','处理结果',['POSTED','UNKNOWN_ACCOUNT','SELF','INVALID_AMOUNT','INSUFFICIENT','OVERFLOW'])+'</div><div class="two">'+(a?'<div class="field">'+field('left','付款后')+'</div>':'')+(b?'<div class="field">'+field('right','收款后')+'</div>':'')+'</div><div class="actions"><button id="check">核对这一笔</button><button class="ghost" id="another">下一笔 →</button></div><details><summary>查看判断顺序</summary>查找账户 → 编号相同 → 非正金额 → 付款不足 → 收款溢出。整数上限为 <span class="mono">9223372036854775807</span>。拒绝不改变任何余额。</details>';
+ cases.forEach((_,k)=>{$('case'+k).onclick=()=>{data.caseNo=k;task();persist()}});$('another').onclick=()=>{data.caseNo=(j+1)%12;task();persist()};updateCases();
+ $('check').onclick=()=>{const match=(id,target)=>{if(target===null)return true;const v=$(id).value.trim();return /^\d{1,19}$/.test(v)&&BigInt(v)===target};
+ const errors=[];if($('status').value!==status)errors.push('状态需要再检查');if(!match('left',left))errors.push('付款余额有误');if(!match('right',right))errors.push('收款余额有误');
+ data.solved[j]=!errors.length;updateCases();saveResult(errors.length?errors.join(' · '):'正确。'+status+' ｜ '+(success?a+' −'+n+'，'+b+' +'+n:'余额不动，流水为空。'),!errors.length)}
+}
+const events=['pair A C','stop','pair C A','yes 1','yes 3','yes 3'];
+function simulation(mistag){
+ let version=0,candidate='',ticket='';
+ return events.map((ev,j)=>{
+  let [cmd,arg,other]=ev.split(' '),reply;
+  if(cmd==='pair'){version++;candidate=arg+'+'+other;reply='ASK v'+version}
+  else if(cmd==='stop'){version++;candidate='';reply='INTERRUPTED'}
+  else{
+   const source=mistag&&j===3?version:Number(arg);
+   if(source!==version)reply='STALE';
+   else if(ticket)reply='ALREADY_FILED';
+   else if(!candidate)reply='NOT_READY';
+   else{ticket=candidate;candidate='';reply='FILED'}
+  }
+  return {reply,count:ticket?1:0,version}
+ })
+}
+function call(){
+ const pos=data.step,proper=simulation(false),wrong=simulation(true);
+ const cell=({reply,count},style)=>'<td class="'+style+'">'+reply+'<br>'+count+' 单</td>';
+ const story=['先猜哪一步会新建第一张工单。','第一问是 v1。两边都只能询问。','打断把版本推进到 v2，撤销旧问题。','已提出 v3。接下来到达的是属于 v1 的旧回答。','第 4 步最关键。右侧把旧回答错标为 v3，提前建单。左侧仍为 0 单。','来电者现在才同意。左侧首次建单，右侧已无法纠正提前发生的写入。','结局相同，首次建单分别在第 5 步与第 4 步。请把区别写进复盘。'];
+ $('task').innerHTML='<div class="row"><button id="advance" '+(pos===6?'disabled':'')+'>下一事件　'+pos+'/6</button><button id="back" class="ghost" '+(!pos?'disabled':'')+'>退一步</button><button id="again" class="ghost">重放</button></div><div class="box">'+story[pos]+'</div><table class="mono" style="table-layout:fixed;overflow-wrap:anywhere"><thead><tr><th style="width:26%">输入</th><th>保留原版本</th><th>故意错标</th></tr></thead><tbody>'+events.slice(0,pos).map((ev,j)=>'<tr><td>'+ev+'<br><small>v'+proper[j].version+'</small></td>'+cell(proper[j],j===3?'hot':'')+cell(wrong[j],j===3?'wrong':'')+'</tr>').join('')+'</tbody></table><p class="hint">本页只模拟这一条固定路径。另两组在竞赛目录的 Java 回放中验证。</p><details><summary>英文演示提示</summary>Both runs finish with one review. Which one is wrong? Watch the fourth event. 先说观察，再说明模型、实拨和持久化都需要单独验证。</details>';
+ function change(n){data.step=n;task();persist()}
+ $('advance').onclick=()=>change(Math.min(6,pos+1));$('again').onclick=()=>change(0);$('back').onclick=()=>change(Math.max(0,pos-1))
+}
+function task(){
+ const yn=['是','否'],layers=['语音','查询','工单'];
+ switch(i){
+ case 0:quiz('',[
+ ['第一次试扣 81 后的余额',80,null,'余额不足时，手上还有多少钱？'],
+ ['接着试扣 80 后的余额',0,null,'刚好够也允许扣。'],
+ ['再试扣 0 后的余额',0,null,'非法请求不改变余额。'],
+ ['[8, 4, 9, 4] 中有重复吗？','是',yn,'两个 4 是否必须相邻？'],
+ ['4 个不同编号，双循环比较几次？',6,null,'每对不同下标只比较一次，试着算 3 + 2 + 1。']],
+ '<details><summary>动手提示 · 先写双循环</summary>右侧指针从左侧的下一位开始。先跑 <code>java Day03.java ids</code>，再思考用集合换时间。08:40 开始<a target="_blank" rel="noopener" href="https://leetcode.com/problems/contains-duplicate/">独立练习 217</a>。</details>',
+ '5/5。两次余额为 0，分别来自成功和拒绝。找重复编号时还要检查不相邻的位置。');break;
+ case 1:quiz('<div class="box mono">Account a = new Account("A", 10000);<br>Account alias = a;<br>Account copy = new Account(new String("A"), 10000);</div>',[
+ ['a 与 alias 是同一个对象吗？','是',yn,'赋值复制的是引用。'],['a 与 copy 是同一个对象吗？','否',yn,'看 new 出现了几次。'],['a 向 copy 转账，应该拒绝吗？','是',yn,'比较业务编号的内容。'],['允许余额为 0 的新账户吗？','是',yn,'空账户也可以收款。'],['允许全空格的编号吗？','否',yn,'空白不能表示账户身份。']],
+ '<details><summary>继续动手</summary>用 <code>id == null || id.isBlank()</code> 守住构造器边界。先想一想交换左右两项会怎样。</details>','5/5。账户编号用 equals 比较，引用相等与业务身份相同要分开判断。');break;
+ case 2:quiz('<table><tr><th>内部编号</th><th>美分 / 状态</th><th>渠道行 · 编号</th><th>美分</th></tr>'+[['T01','2500','T01','2500'],['T02','1800','T02','1800'],['T03','4000','T02','1800'],['T04','3500','T03','3900'],['T05','999','T06','1200'],['T06','1200','T07','500']].map(([id,x,ref,y],j)=>'<tr><td>'+id+'</td><td>'+x+(j===4?' 拒绝':' 入账')+'</td><td>'+(j+1)+' · '+ref+'</td><td>'+y+'</td></tr>').join('')+'</table><p class="hint">两张表按各自顺序并排。左右同一行不代表同一笔交易。</p>',[
+ ['内部不同交易编号数',6,null,'每笔内部交易只有一行，包含拒绝。'],['渠道不同交易编号数',5,null,'按交易号去重，行号单独看。'],['T02 的渠道金额直接相加是多少美分？',3600,null,'两个 1800。'],['据此能确认实际扣了两次吗？','否',yn,'报告重复，实际扣款还要查结算及账户流水。'],['T03 内部减渠道差多少美分？',100,null,'按交易号匹配。']], '', '5/5。T02 需回查，T03 金额不符。此页只读样本。请把 PostgreSQL 实测单独记录。');break;
+ case 3:transfer();break;
+ case 4:quiz('<table><tr><th>方案</th><th>A / B / C</th><th>流水</th></tr>'+[['甲','7500 / 3000 / 2500','A −2500 · C +2500'],['乙','7499 / 5501 / 0','A −2501 · B +2501'],['丙','7500 / 5500 / 0','A −2500 · C +2500'],['丁','7500 / 5500 / 0','A −2500 · B +2500']].map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table><br>',[
+ ['哪一行完全正确？','丁',['甲','乙','丙','丁'],'同时查变化量、收款人和流水。'],['哪一行余额正确但流水错误？','丙',['甲','乙','丙','丁'],'有两行余额都对。'],['A 成功转出 2500，再转 7501 会成功吗？','否',yn,'用更新后的余额。']], '', '3/3。丙的收款流水写成了 C。把故障复制到 Java 里，确认测试能抓住它。');break;
+ case 5:quiz('<table><tr><th>渠道</th><th>请求</th><th>入账</th><th>复核</th><th>入账美分</th></tr><tr><td>手机</td><td>240</td><td>228</td><td>12</td><td>570000</td></tr><tr><td>网页</td><td>60</td><td>51</td><td>3</td><td>153000</td></tr></table><br>',[
+ ['合计入账率（%）',93,null,'用两组合计入账数除以总请求数。'],['手机入账率高几个百分点？',10,null,'分别算两组入账率后相减。'],['合计已入账金额（美元）',7230,null,'美分换算为美元。'],['每笔已入账均额（美元，两位小数）',25.91,null,'只数入账的 279 笔。'],['一个人完成全部复核要几小时？',2,null,'复核单量乘 8，再把分钟换成小时。']],
+ '<details><summary>英文录音题</summary>What invariants should a transfer preserve? 用 10 秒自我介绍、20 秒正确示例、20 秒反例、10 秒限制。</details>','5/5。合计入账率 93%，两渠道直接平均会得到 90%。复盘时解释差别。');break;
+ case 6:quiz('',[
+ ['听见插话后停止旧播报','语音',layers,'谁与来电者直接对话？'],['核对同额且已入账的两笔交易','查询',layers,'谁可以读取账单状态？'],['把答复关联到原提问','语音',layers,'回答事件需要携带原始关联。'],['拒绝过期确认，防止写单','工单',layers,'最终写入前再检查一次。'],['同一个有效回答重试只建一单','工单',layers,'谁负责实际写入？']],
+ '<details><summary>排练一句中英文追问</summary>还没有提交。您希望我把第三笔和第一笔交给人工复核吗？<br>I haven’t submitted anything. Shall I send the third and first charges for manual review?</details>','5/5。语音保留上下文，查询核对候选，工单层独立验证授权。');break;
+ case 7:call();break;
+ }
+ bind()
+}
+function render(){
+ const s=slots[i];$('period').textContent='0'+(i+1)+' / '+s[0]+' · '+duration()+' MIN';$('heading').textContent=s[2];$('intro').textContent=s[3];$('goal').textContent=s[5];$('noteTitle').textContent='0'+(i+1)+'　'+s[1]+' · 笔记';$('note').value=data.notes[i]||'';$('lesson').href=base+(i<6?'DAY3/lesson.md':'competitions/twilio-voice-ai/day03.md')+'#s'+(i+1);$('next').textContent=i===7?'导出复盘 ↓':'下一节 →';$('prev').disabled=i===0;restart();menu();task()
+}
+function download(){
+ const out=['# BankLab · DAY3 · 2027-01-01 PST','','仅记录本机练习。Java、PostgreSQL、实拨与正式提交需另附自己的证据。',''];
+ slots.forEach((s,j)=>{out.push('## '+s[0]+' '+s[1]+' · '+(data.done[j]?'已勾选':'未勾选'),'');if(j===3){out.push('余额核对 '+data.solved.filter(Boolean).length+'/12');cases.forEach((_,k)=>{const p='transfer'+k;out.push('- '+(k+1)+' / '+['status','left','right'].map(f=>data.fields[p+'-'+f]||'—').join(' / ')+' · '+(data.results[p]?.txt||'未核对'))})}else if(j===7){out.push('本地对照进度 '+data.step+'/6。');for(let k=0;k<data.step;k++){const a=simulation(false)[k],b=simulation(true)[k];out.push('- '+events[k]+' / '+a.reply+' '+a.count+' 单 / '+b.reply+' '+b.count+' 单')}}else{out.push(data.results['page'+j]?.txt||'未核对')}out.push('',data.notes[j]||'笔记待补','')});
+ out.push('复习日 · 1 月 2 日、4 日、8 日','明早 08:00 走查 Second Look 版本，09:15 开始主课。');const url=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='BankLab-Day03-Review.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+$('save').onclick=$('export').onclick=download;render();
+</script>
+</body></html>

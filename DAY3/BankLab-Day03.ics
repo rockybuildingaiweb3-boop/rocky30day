@@ -1,0 +1,113 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BankLab//DAY3//ZH
+CALSCALE:GREGORIAN
+X-WR-TIMEZONE:America/Los_Angeles
+X-WR-CALNAME:BankLab · DAY3 主课与竞赛
+BEGIN:VEVENT
+UID:day03-1-20270101@banklab.local
+DTSTAMP:20261231T170000Z
+DTSTART:20270101T160000Z
+DTEND:20270101T170000Z
+CATEGORIES:STUDY
+SUMMARY:DAY3 · 01 · 闭卷复习与数组判重
+DESCRIPTION:一张比较表、7 组本地检查。08:40 起独立练习第 
+ 217 题。
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY3/l
+ esson.md#s1
+END:VEVENT
+BEGIN:VEVENT
+UID:day03-2-20270101@banklab.local
+DTSTAMP:20261231T170000Z
+DTSTART:20270101T171500Z
+DTEND:20270101T191500Z
+CATEGORIES:STUDY
+SUMMARY:DAY3 · 02 · Java 账户与构造器
+DESCRIPTION:两个账户、一组同编号对象、5 项构造检查。
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY3/l
+ esson.md#s2
+END:VEVENT
+BEGIN:VEVENT
+UID:day03-3-20270101@banklab.local
+DTSTAMP:20261231T170000Z
+DTSTART:20270101T193000Z
+DTEND:20270101T210000Z
+CATEGORIES:STUDY
+SUMMARY:DAY3 · 03 · PostgreSQL 与对账单
+DESCRIPTION:两张表的行数和不同编号数，解释 T02 的两行。
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY3/l
+ esson.md#s3
+END:VEVENT
+BEGIN:VEVENT
+UID:day03-4-20270101@banklab.local
+DTSTAMP:20261231T170000Z
+DTSTART:20270101T220000Z
+DTEND:20270101T233000Z
+CATEGORIES:STUDY
+SUMMARY:DAY3 · 04 · 写转账函数
+DESCRIPTION:依次完成校验、计算、成对流水和余额更新，核
+ 对 12 例。
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY3/l
+ esson.md#s4
+END:VEVENT
+BEGIN:VEVENT
+UID:day03-5-20270101@banklab.local
+DTSTAMP:20261231T170000Z
+DTSTART:20270101T234500Z
+DTEND:20270102T004500Z
+CATEGORIES:STUDY
+SUMMARY:DAY3 · 05 · 让错误收款人暴露出来
+DESCRIPTION:一次故意改错与恢复，连续演示 1 成功、2 拒绝
+ 。
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY3/l
+ esson.md#s5
+END:VEVENT
+BEGIN:VEVENT
+UID:day03-6-20270101@banklab.local
+DTSTAMP:20261231T170000Z
+DTSTART:20270102T010000Z
+DTEND:20270102T020000Z
+CATEGORIES:STUDY
+SUMMARY:DAY3 · 06 · 限时读表与英文面试
+DESCRIPTION:五题写分母与单位，一段 60 秒英文自我介绍和
+ 项目解释。
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/DAY3/l
+ esson.md#s6
+END:VEVENT
+BEGIN:VEVENT
+UID:82888d2a-2913-55c0-b044-9a398fd17799@banklab.local
+DTSTAMP:20261230T090000Z
+DTSTART:20270102T030000Z
+DTEND:20270102T043000Z
+CATEGORIES:PROJECT
+SUMMARY:Second Look · 拆解语音、工具、工单三层职责，定最
+ 小需求
+DESCRIPTION:Day 03 / 46 · 第 1 段\n拆解语音、工具、工单三层
+ 职责，定最小需求\n只用模拟数据。留存可复核的输出、
+ 失败用例或提交回执。
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/compet
+ itions/twilio-voice-ai/day03.md#s7
+END:VEVENT
+BEGIN:VEVENT
+UID:a47430fa-0209-51ec-bc43-1c2a5e503b00@banklab.local
+DTSTAMP:20261230T090000Z
+DTSTART:20270102T044500Z
+DTEND:20270102T061500Z
+CATEGORIES:PROJECT
+SUMMARY:Second Look · 模拟一次用户改口，记录错误确认的后
+ 果
+DESCRIPTION:Day 03 / 46 · 第 2 段\n模拟一次用户改口，记录错
+ 误确认的后果\n只用模拟数据。留存可复核的输出、失败
+ 用例或提交回执。
+TRANSP:OPAQUE
+URL:https://github.com/rockybuildingaiweb3-boop/rocky30day/blob/main/compet
+ itions/twilio-voice-ai/day03.md#s8
+END:VEVENT
+END:VCALENDAR

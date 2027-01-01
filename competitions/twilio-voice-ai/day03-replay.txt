@@ -1,0 +1,18 @@
+pair A C
+stop
+pair C A
+yes 1
+yes 3
+yes 3
+reset
+pair A C
+pair A X
+yes 1
+yes 2
+reset
+pair A C
+stop
+pair C A
+no 3
+yes 3
+exit

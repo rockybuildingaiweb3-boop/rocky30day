@@ -6,6 +6,8 @@
 
 > 过关标准　演示成功一次和拒绝两次，保存初始余额。
 
+[DAY3 完整时间表](../../DAY3/README.md) · [分时讲义](../../DAY3/lesson.md) · [起步练习](../../DAY3/Day03.java) · [晚间实验](../../competitions/twilio-voice-ai/day03.md) · [复盘卡](../../DAY3/review.md)
+
 ## 课前回忆
 
 用前 10 分钟合上资料，重答这些日期的自测题。[D02 · 让代码告诉你拒绝原因](../../days/day-02/README.md)
